@@ -1,0 +1,39 @@
+# Шаблон CI для parts.lab.proto-3.
+# Файл лежит в .github/workflows-updates/ и НЕ активируется автоматически:
+# только пользователь вручную переносит его в .github/workflows/ci.yml (см. AGENTS.md, раздел «CI»).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: partgen-dist
+          path: dist/index.html
