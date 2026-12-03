@@ -1,0 +1,141 @@
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { BASE_CATALOG } from "@/catalog";
+import { auditMesh, buildPart, createManifoldKernel, type BuildDeps, type Catalog, type PartDef } from "@/engine";
+import { boundsOf, meshesOf } from "../helpers/scene";
+
+let deps: BuildDeps;
+
+beforeAll(async () => {
+  deps = { boolean: await createManifoldKernel() };
+});
+
+function build(id: string, params: Record<string, any> = {}, catalog: Catalog = BASE_CATALOG) {
+  const def = catalog.parts[id];
+  if (!def) throw new Error(`нет детали ${id}`);
+  return buildPart(def, params, catalog, deps);
+}
+
+describe("построение деталей каталога", () => {
+  it.each([
+    ["iso4014", { size: "M12", l: 60 }],
+    ["iso4017", { size: "M8", l: 40 }],
+    ["iso4032", { size: "M12" }],
+    ["iso4035", { size: "M10" }],
+    ["iso4762", { size: "M8", l: 30 }],
+    ["iso7089", { size: "M12" }],
+    ["iso2338", { size: "8", l: 40 }],
+    ["iso773", { size: "8", l: 40 }],
+    ["iso15_6000", { size: "6205" }],
+    ["iso15_nu", { size: "NU206" }],
+    ["ball", { d: 5 }],
+    ["roller", { d: 10, l: 14 }],
+  ])("%s: замкнутые тела, масса и обозначение", (id, params) => {
+    const r = build(id, params);
+    expect(r.mass).toBeGreaterThan(0);
+    expect(r.volume).toBeGreaterThan(0);
+    expect(r.triangles).toBeGreaterThan(0);
+    expect(r.designation.length).toBeGreaterThan(0);
+    expect(r.bom.length).toBeGreaterThan(0);
+    expect(r.bom.reduce((s, b) => s + b.mass * b.qty, 0)).toBeCloseTo(r.mass, 6);
+    for (const mesh of meshesOf(r.scene)) {
+      expect(mesh.position.length / 3).toBe(mesh.normal.length / 3);
+      expect(mesh.position.length / 3).toBe(mesh.uv.length / 2);
+      expect(mesh.index.length % 3).toBe(0);
+      for (let i = 0; i < mesh.position.length; i++) expect(Number.isFinite(mesh.position[i])).toBe(true);
+    }
+  });
+
+  it("болт: габариты, резьба и масса по геометрии", () => {
+    const r = build("iso4014", { size: "M12", l: 60 });
+    const size = boundsOf(r.scene).getSize(new THREE.Vector3());
+    // Модель строится вдоль оси Z: длина l, высота головки k = 7,5, размер под ключ s = 18.
+    expect(size.z).toBeCloseTo(60 + 7.5, 1);
+    expect(size.x).toBeCloseTo(18, 1);
+    expect(size.y).toBeCloseTo(18 / Math.cos(Math.PI / 6), 3);
+    expect(r.designation).toBe("Болт M12×60 – 8.8 ISO 4014");
+    expect(r.dims.map((d) => d.id)).toEqual(["d", "P", "s", "k", "dw", "e", "bt", "l", "r"]);
+    // Масса стального болта M12×60 — около 65 г.
+    expect(r.mass).toBeGreaterThan(55);
+    expect(r.mass).toBeLessThan(75);
+  });
+
+  it("гайка: тело с резьбой без самопересечений", () => {
+    const r = build("iso4032", { size: "M12" });
+    expect(r.designation).toBe("Гайка M12 – 8 ISO 4032");
+    expect(r.triangles).toBeGreaterThan(2000);
+    expect(r.mass).toBeCloseTo(15.3, 0);
+  });
+
+  it("подшипник: компоненты, разнесение и спецификация", () => {
+    const r = build("iso15_6000", { size: "6205" });
+    expect(r.bom.length).toBeGreaterThanOrEqual(4);
+    expect(r.bom.some((b) => b.qty > 1)).toBe(true);
+    const exploded = JSON.stringify(r.scene);
+    expect(exploded).toContain('"explode":[0,0,');
+  });
+
+  it("шар: объём близок к аналитическому", () => {
+    const r = build("ball", { Dw: 10 });
+    expect(r.volume).toBeCloseTo((4 / 3) * Math.PI * 125, -1);
+  });
+
+  it("короткий болт M30: фаска не выходит за длину, тело замкнуто", () => {
+    const r = build("iso4014", { size: "M30", l: 4 });
+    const size = boundsOf(r.scene).getSize(new THREE.Vector3());
+    expect(size.z).toBeCloseTo(4 + 18.7, 3);
+    expect(size.x).toBeCloseTo(46, 3);
+    expect(size.y).toBeCloseTo(46 / Math.cos(Math.PI / 6), 3);
+    expect(r.warnings.some((w) => w.includes("вне стандартного диапазона"))).toBe(true);
+  });
+
+  it("неизвестный материал: предупреждение и плотность стали", () => {
+    const catalog: Catalog = { ...BASE_CATALOG, materials: {} };
+    const r = build("iso7089", { size: "M12" }, catalog);
+    expect(r.warnings.some((w) => w.includes("Неизвестный материал"))).toBe(true);
+    expect(r.mass).toBeCloseTo((r.volume * 7850) / 1e6, 6);
+  });
+
+  it("параметры вне стандартного диапазона дают предупреждение", () => {
+    const r = build("iso4014", { size: "M12", l: 300 });
+    expect(r.warnings.some((w) => w.includes("Длина l"))).toBe(true);
+  });
+
+  it("дочерняя деталь получает параметры из аргументов", () => {
+    const def: PartDef = {
+      id: "asm",
+      children: [
+        { ref: "iso4032", args: { size: "'M10'" }, at: [0, 0, 0] },
+        { ref: "iso4032", args: { size: "'M10'" }, at: [0, 0, 20] },
+      ],
+    };
+    const r = buildPart(def, undefined, BASE_CATALOG, deps);
+    expect(r.bom).toHaveLength(1);
+    expect(r.bom[0].qty).toBe(2);
+    expect(r.triangles).toBe(2 * build("iso4032", { size: "M10" }).triangles);
+  });
+
+  it("отсутствующая дочерняя деталь — понятная ошибка", () => {
+    expect(() => buildPart({ id: "asm", children: [{ ref: "nope" }] }, undefined, BASE_CATALOG, deps)).toThrow(/Не найдена деталь/);
+  });
+});
+
+describe("замкнутость сеток", () => {
+  it.each([
+    ["iso4014", { size: "M30", l: 4 }],
+    ["iso4014", { size: "M12", l: 60 }],
+    ["iso4032", { size: "M12" }],
+    ["iso4762", { size: "M8", l: 30 }],
+  ])("%s: нет открытых рёбер", (id, params) => {
+    const r = build(id, params);
+    for (const mesh of meshesOf(r.scene)) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(mesh.position, 3));
+      g.setIndex(new THREE.BufferAttribute(mesh.index, 1));
+      const audit = auditMesh(g);
+      expect(audit.openEdges, id).toBe(0);
+      expect(audit.nonManifoldEdges, id).toBe(0);
+      expect(audit.degenerate, id).toBe(0);
+    }
+  });
+});

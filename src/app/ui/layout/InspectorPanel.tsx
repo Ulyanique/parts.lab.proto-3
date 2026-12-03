@@ -1,0 +1,56 @@
+import { useMemo } from "react";
+import clsx from "clsx";
+import { useBuild } from "../../build/BuildProvider";
+import { useAppState, useDispatch, usePart, usePartParams } from "../../store/StoreProvider";
+import { BuildContent } from "../inspector/BuildContent";
+import { JsonTab } from "../inspector/JsonTab";
+import { PartHeader } from "../inspector/PartHeader";
+import { TabBar } from "../inspector/TabBar";
+
+/** Правая панель: сведения о детали, параметры, размеры, состав и JSON-описание. */
+export function InspectorPanel() {
+  const { tab, partId, custom, overrides } = useAppState();
+  const dispatch = useDispatch();
+  const part = usePart();
+  const params = usePartParams();
+  const { model } = useBuild();
+  const text = useMemo(() => (part ? JSON.stringify(part, null, 2) : ""), [part]);
+
+  return (
+    <aside className="flex min-h-0 flex-col border-l border-line bg-panel">
+      {part && (
+        <PartHeader
+          part={part}
+          custom={!!custom[partId]}
+          modified={!!overrides[partId]}
+          onRemove={() => dispatch({ type: "removePart", id: partId })}
+        />
+      )}
+      <TabBar active={tab} onSelect={(t) => dispatch({ type: "setTab", tab: t })} />
+      <div className={clsx("min-h-0 flex-1 px-4 py-4", tab === "json" ? "overflow-hidden" : "overflow-y-auto")}>
+        {tab === "json" ? (
+          part && (
+            <JsonTab
+              partId={partId}
+              text={text}
+              modified={!!overrides[partId]}
+              onApply={(def) => dispatch({ type: "setOverride", id: partId, def })}
+              onReset={() => dispatch({ type: "clearOverride", id: partId })}
+            />
+          )
+        ) : (
+          <BuildContent
+            tab={tab}
+            canReset={Object.keys(params).length > 0}
+            onParam={(paramId, value) => dispatch({ type: "setParam", partId, paramId, value })}
+            onReset={() => dispatch({ type: "resetParams", partId })}
+          />
+        )}
+      </div>
+      <div className="border-t border-line px-4 py-2 font-mono text-[10px] leading-relaxed text-dim">
+        Единицы — мм · плотность по материалу · экспорт в CAD-ориентации (Z вверх)
+        {model ? "" : " · геометрия строится в фоновом потоке"}
+      </div>
+    </aside>
+  );
+}

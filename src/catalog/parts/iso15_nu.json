@@ -43,10 +43,10 @@
     { "expr": "2*rco", "id": "Ew", "label": "Ew — диаметр дорожки наруж. кольца" }
   ],
   "children": [
-    { "name": "Внутреннее кольцо", "solids": [
+    { "name": "Внутреннее кольцо", "explode": [0, 0, "-1.2*B"], "solids": [
         { "name": "Внутреннее кольцо", "op": "revolve", "material": "bearing",
           "profile": [["d/2", 0, "rr"], ["d/2", "B", "rr"], ["rri", "B", "rr"], ["rri", 0, "rr"]] } ] },
-    { "name": "Наружное кольцо", "solids": [
+    { "name": "Наружное кольцо", "explode": [0, 0, "1.2*B"], "solids": [
         { "name": "Наружное кольцо", "op": "revolve", "material": "bearing",
           "profile": [
             ["D/2", 0, "rr"], ["D/2", "B", "rr"], ["rrib", "B", "rr"], ["rrib", "B-zr", 0.25],
@@ -54,7 +54,7 @@
           ] } ] },
     { "ref": "roller", "name": "Ролик", "args": { "Dw": "Dw", "Lw": "Lw", "mat": "'bearing'" },
       "at": ["Dpw/2", 0, "B/2"], "pattern": { "type": "polar", "count": "Z", "axis": "z" } },
-    { "name": "Сепаратор", "explode": [0, 0, "0.8*B"], "solids": [
+    { "name": "Сепаратор", "solids": [
         { "name": "Сепаратор", "op": "csg", "mode": "subtract", "material": "brass",
           "a": { "op": "revolve",
             "profile": [

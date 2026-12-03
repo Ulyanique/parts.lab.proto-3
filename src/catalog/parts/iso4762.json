@@ -41,6 +41,7 @@
     "x1": "P/2-P/16-(rmaj-rt)*T30",
     "renv": "d/2+0.25*P",
     "rtip": "rt-0.1*P",
+    "ch": "min(renv-rtip, zt1+l)",
     "sd": "t*1.1"
   },
   "show": [
@@ -68,6 +69,6 @@
       "a": { "op": "thread", "pitch": "P", "z0": "-l", "z1": "zt1",
         "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] },
       "b": { "op": "revolve",
-        "profile": [[0, "-l"], ["rtip", "-l"], ["renv", "-l+(renv-rtip)"], ["renv", "zt1"], [0, "zt1"]] } }
+        "profile": [[0, "-l"], ["rtip", "-l"], ["renv", "-l+ch"], { "if": "zt1+l > ch+1e-6", "pts": [["renv", "zt1"]] }, [0, "zt1"]] } }
   ]
 }
