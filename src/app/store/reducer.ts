@@ -1,0 +1,67 @@
+import { DEFAULT_PART } from "@/catalog";
+import type { Action, AppState } from "./types";
+
+export const initialState: AppState = {
+  partId: DEFAULT_PART,
+  params: {},
+  custom: {},
+  overrides: {},
+  query: "",
+  tab: "params",
+  view: { wire: false, rotate: false, explode: 0 },
+};
+
+/** Чистая функция обновления состояния рабочего места. */
+export function reduce(state: AppState, action: Action): AppState {
+  switch (action.type) {
+    case "hydrate":
+      return { ...state, ...action.state };
+    case "selectPart":
+      return state.partId === action.id ? state : { ...state, partId: action.id };
+    case "setParam": {
+      const current = state.params[action.partId] ?? {};
+      if (current[action.paramId] === action.value) return state;
+      return { ...state, params: { ...state.params, [action.partId]: { ...current, [action.paramId]: action.value } } };
+    }
+    case "resetParams": {
+      if (!state.params[action.partId]) return state;
+      const params = { ...state.params };
+      delete params[action.partId];
+      return { ...state, params };
+    }
+    case "setQuery":
+      return { ...state, query: action.query };
+    case "setTab":
+      return { ...state, tab: action.tab };
+    case "setView":
+      return { ...state, view: { ...state.view, ...action.view } };
+    case "importParts": {
+      const custom = { ...state.custom };
+      for (const part of action.parts) custom[part.id] = part;
+      const first = action.parts[0];
+      const params = { ...state.params };
+      if (action.params) params[first.id] = { ...(params[first.id] ?? {}), ...action.params };
+      return { ...state, custom, params, partId: first.id, tab: "params" };
+    }
+    case "removePart": {
+      const custom = { ...state.custom };
+      const overrides = { ...state.overrides };
+      const params = { ...state.params };
+      delete custom[action.id];
+      delete overrides[action.id];
+      delete params[action.id];
+      const partId = state.partId === action.id ? DEFAULT_PART : state.partId;
+      return { ...state, custom, overrides, params, partId };
+    }
+    case "setOverride":
+      return { ...state, overrides: { ...state.overrides, [action.id]: action.def } };
+    case "clearOverride": {
+      if (!state.overrides[action.id]) return state;
+      const overrides = { ...state.overrides };
+      delete overrides[action.id];
+      return { ...state, overrides };
+    }
+    default:
+      return state;
+  }
+}

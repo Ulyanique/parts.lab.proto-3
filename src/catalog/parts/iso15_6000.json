@@ -90,14 +90,14 @@
     { "expr": "2*rso", "id": "D2", "label": "D₂ — буртик наруж. кольца" }
   ],
   "children": [
-    { "name": "Внутреннее кольцо", "solids": [
+    { "name": "Внутреннее кольцо", "explode": [0, 0, "-1.6*B"], "solids": [
         { "name": "Внутреннее кольцо", "op": "revolve", "material": "bearing",
           "profile": [
             ["d/2", 0, "rr"], ["d/2", "B", "rr"], ["rsi", "B", "rr"],
             { "arc": { "c": ["rci", "B/2"], "r": "ri", "a0": "180-deg(beta)", "a1": "180+deg(beta)", "n": 16 } },
             ["rsi", 0, "rr"]
           ] } ] },
-    { "name": "Наружное кольцо", "solids": [
+    { "name": "Наружное кольцо", "explode": [0, 0, "1.6*B"], "solids": [
         { "name": "Наружное кольцо", "op": "revolve", "material": "bearing",
           "profile": [
             ["D/2", 0, "rr"], ["D/2", "B", "rr"], ["rso", "B", "rr"],
@@ -106,7 +106,7 @@
           ] } ] },
     { "ref": "ball", "name": "Шарик", "args": { "Dw": "Dw", "mat": "'bearing'" },
       "at": ["Dpw/2", 0, "B/2"], "pattern": { "type": "polar", "count": "Z", "axis": "z" } },
-    { "name": "Сепаратор", "explode": [0, 0, "-0.55*B"], "solids": [
+    { "name": "Сепаратор", "solids": [
         { "name": "Сепаратор", "op": "csg", "mode": "subtract", "material": "polyamide",
           "a": { "op": "revolve",
             "profile": [
@@ -115,19 +115,19 @@
             ] },
           "b": { "op": "sphere", "r": "0.535*Dw", "seg": 36, "pos": ["Dpw/2", 0, "B/2"],
                  "array": { "type": "polar", "count": "Z", "axis": "z" } } } ] },
-    { "name": "Защитная шайба", "if": "shield>0", "explode": [0, 0, "1.1*B"], "solids": [
+    { "name": "Защитная шайба", "if": "shield>0", "explode": [0, 0, "0.55*B"], "solids": [
         { "name": "Защитная шайба", "op": "revolve", "material": "sheet", "seg": 128,
           "profile": [
             ["rsi+0.3", "B-0.3-tsh", 0.08], ["rso+0.45", "B-0.3-tsh"],
             ["rso+0.45", "B-0.3"], ["rsi+0.3", "B-0.3", 0.08]
           ] } ] },
-    { "name": "Защитная шайба", "if": "shield>0", "at": [0, 0, "B"], "rot": [180, 0, 0], "explode": [0, 0, "-1.1*B"], "solids": [
+    { "name": "Защитная шайба", "if": "shield>0", "at": [0, 0, "B"], "rot": [180, 0, 0], "explode": [0, 0, "-0.55*B"], "solids": [
         { "name": "Защитная шайба", "op": "revolve", "material": "sheet", "seg": 128,
           "profile": [
             ["rsi+0.3", "B-0.3-tsh", 0.08], ["rso+0.45", "B-0.3-tsh"],
             ["rso+0.45", "B-0.3"], ["rsi+0.3", "B-0.3", 0.08]
           ] } ] },
-    { "name": "Уплотнение", "if": "seal>0", "explode": [0, 0, "1.1*B"], "solids": [
+    { "name": "Уплотнение", "if": "seal>0", "explode": [0, 0, "0.55*B"], "solids": [
         { "name": "Уплотнение", "op": "revolve", "material": "rubber", "seg": 128,
           "profile": [
             ["rso+0.45", "B-0.25"], ["rso+0.45", "B-0.25-2*tse"],
@@ -135,7 +135,7 @@
             ["rsi+0.5", "B-0.25-1.8*tse"], ["rsi-0.04", "B-0.25-1.6*tse"],
             ["rsi-0.04", "B-0.25-0.3*tse"], ["rsi+0.4", "B-0.25"]
           ] } ] },
-    { "name": "Уплотнение", "if": "seal>0", "at": [0, 0, "B"], "rot": [180, 0, 0], "explode": [0, 0, "-1.1*B"], "solids": [
+    { "name": "Уплотнение", "if": "seal>0", "at": [0, 0, "B"], "rot": [180, 0, 0], "explode": [0, 0, "-0.55*B"], "solids": [
         { "name": "Уплотнение", "op": "revolve", "material": "rubber", "seg": 128,
           "profile": [
             ["rso+0.45", "B-0.25"], ["rso+0.45", "B-0.25-2*tse"],

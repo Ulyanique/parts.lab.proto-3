@@ -1,0 +1,1 @@
+export { buildScope } from "./buildScope";

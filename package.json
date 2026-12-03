@@ -1,33 +1,49 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "parts-lab-proto-3",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "clsx": "2.1.1",
+    "jsep": "^1.6.0",
+    "manifold-3d": "^3.5.5",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "tailwind-merge": "3.4.0",
     "three": "^0.187.0",
-    "three-bvh-csg": "^0.0.19",
-    "three-mesh-bvh": "^0.10.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "4.1.17",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "5.1.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
     "tailwindcss": "4.1.17",
     "tsx": "^4.23.15",
     "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "7.3.7",
-    "vite-plugin-singlefile": "2.3.0"
-  }
+    "vite-plugin-singlefile": "2.3.0",
+    "vitest": "^5.1.2"
+  },
+  "description": "Процедурный генератор стандартных деталей (ISO · DIN · ГОСТ) с булевой геометрией manifold-3d"
 }
