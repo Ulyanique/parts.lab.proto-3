@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { CatalogGroup } from "@/catalog";
+import { primaryStandard, type CatalogGroup } from "@/catalog";
 import type { PartDef } from "@/engine";
 
 export interface PartListProps {
@@ -21,11 +21,11 @@ export function PartList({ groups, selectedId, onSelect }: PartListProps) {
               key={p.id}
               onClick={() => onSelect(p.id)}
               className={clsx(
-                "block w-full border-l-2 px-3 py-1.5 text-left transition-colors",
+                "block w-full touch-manipulation border-l-2 px-3 py-1.5 text-left transition-colors pointer-coarse:py-3",
                 p.id === selectedId ? "border-acc bg-raise" : "border-transparent hover:bg-raise/60"
               )}
             >
-              <div className={clsx("font-mono text-[11px]", p.id === selectedId ? "text-hi" : "text-ink")}>{p.std ?? p.id}</div>
+              <div className={clsx("font-mono text-[11px]", p.id === selectedId ? "text-hi" : "text-ink")}>{primaryStandard(p)?.code ?? p.id}</div>
               <div className="truncate text-[11px] text-mute">{p.title ?? p.id}</div>
             </button>
           ))}

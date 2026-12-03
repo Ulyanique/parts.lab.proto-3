@@ -3,8 +3,10 @@
   "group": "rolling",
   "title": "Ролик цилиндрический",
   "subtitle": "Тело качения · скруглённые торцы",
-  "std": "Каталожная деталь",
-  "eq": ["ISO 15 (тела качения)"],
+  "standards": [
+    {"code": "DIN 5402-1", "rel": "осн."},
+    {"code": "ISO 15", "rel": "≈", "note": "размеры роликов подшипников серий NU, N, NJ"}
+  ],
   "designation": "Ролик {Dw}×{Lw}",
   "params": [
     { "id": "Dw", "label": "Диаметр Dw", "type": "number", "min": 2, "max": 40, "step": 0.1, "default": 9, "unit": "мм" },

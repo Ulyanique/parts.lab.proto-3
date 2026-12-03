@@ -312,6 +312,42 @@ describe("приложение", () => {
   });
 });
 
+describe("узкий и сенсорный экран", () => {
+  /** Имитация экрана телефона: медиазапросы ширины не выполняются. */
+  const narrow = () =>
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("панели выдвигаются, выбор детали закрывает каталог, Esc закрывает панель", async () => {
+    narrow();
+    render(<App />);
+    await screen.findAllByText(BOLT);
+    const catalog = screen.getByRole("complementary", { name: "Каталог" });
+    const inspector = screen.getByRole("complementary", { name: "Деталь" });
+    expect(catalog.hasAttribute("inert")).toBe(true);
+    expect(inspector.hasAttribute("inert")).toBe(true);
+
+    fireEvent.click(button("Открыть каталог"));
+    expect(catalog.hasAttribute("inert")).toBe(false);
+    fireEvent.click(partButton("ISO 4032"));
+    expect(await screen.findAllByText(NUT)).toHaveLength(2);
+    expect(catalog.hasAttribute("inert")).toBe(true);
+
+    fireEvent.click(button("Открыть параметры детали"));
+    expect(inspector.hasAttribute("inert")).toBe(false);
+    // На телефоне экспорт находится в панели детали.
+    expect(within(inspector).getByRole("button", { name: "STL" })).toBeTruthy();
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(inspector.hasAttribute("inert")).toBe(true));
+  });
+});
+
 describe("ErrorBoundary", () => {
   it("показывает сообщение вместо пустого экрана", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});

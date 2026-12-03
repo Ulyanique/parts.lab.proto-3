@@ -3,8 +3,11 @@
   "group": "fasteners",
   "title": "Винт с цилиндрической головкой и шестигранным углублением",
   "subtitle": "Винт с внутренним шестигранником",
-  "std": "ISO 4762",
-  "eq": ["DIN 912", "ГОСТ Р 52644-2006 (≈)"],
+  "standards": [
+    {"code": "ISO 4762", "rel": "осн."},
+    {"code": "DIN 912", "rel": "≈"},
+    {"code": "ГОСТ 11738-84", "rel": "≈"}
+  ],
   "designation": "Винт {size}×{l} – {grade} ISO 4762",
   "table": "metric",
   "rowParam": "size",

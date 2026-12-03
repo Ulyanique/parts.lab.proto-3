@@ -144,13 +144,32 @@ export interface ChildSpec {
 
 // ───────────────────────── Деталь и каталог ─────────────────────────
 
+/** Связь детали со стандартом: основной, идентичный или близкий с отличиями. Общий формат parts.lab. */
+export type StandardRel = "осн." | "=" | "≈";
+
+/** Ссылка на стандарт в паспорте детали (формат кода — см. STANDARD.md, раздел о каталоге). */
+export interface StandardRef {
+  code: string;
+  rel: StandardRel;
+  note?: string;
+}
+
+/** Отметка о сверке таблиц детали с изданием стандарта. */
+export interface CheckedInfo {
+  date: string;
+  source: string;
+  manual?: string;
+  ignore?: string[];
+}
+
 export interface PartDef {
   id: string;
   group?: string;
   title?: string;
   subtitle?: string;
-  std?: string;
-  eq?: string[];
+  standards?: StandardRef[];
+  checked?: CheckedInfo;
+  notes?: string[];
   designation?: string;
   extends?: string;
   dropRows?: string[];

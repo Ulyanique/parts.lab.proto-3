@@ -3,8 +3,11 @@
   "group": "fasteners",
   "title": "Шайба плоская",
   "subtitle": "Нормальный ряд · исполнение A (с фаской)",
-  "std": "ISO 7089",
-  "eq": ["DIN 125-A", "ГОСТ 11371-78 (≈)"],
+  "standards": [
+    {"code": "ISO 7089", "rel": "осн."},
+    {"code": "DIN 125-1 A", "rel": "≈"},
+    {"code": "ГОСТ 11371-78", "rel": "≈"}
+  ],
   "designation": "Шайба {size} – 200HV ISO 7089",
   "table": "metric",
   "rowParam": "size",

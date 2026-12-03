@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { PartDef } from "@/engine";
 import { Child } from "./child";
 import { Param } from "./param";
+import { Checked, migrateLegacyPassport, StandardRef } from "./passport";
 import { Expr, Row } from "./primitives";
 import { Solid } from "./solid";
 
@@ -15,8 +16,9 @@ const shape = z.looseObject({
   group: z.string().optional(),
   title: z.string().optional(),
   subtitle: z.string().optional(),
-  std: z.string().optional(),
-  eq: z.array(z.string()).optional(),
+  standards: z.array(StandardRef).optional(),
+  checked: Checked.optional(),
+  notes: z.array(z.string()).optional(),
   designation: z.string().optional(),
   extends: z.string().optional(),
   dropRows: z.array(z.string()).optional(),
@@ -31,8 +33,15 @@ const shape = z.looseObject({
   children: z.array(Child).optional(),
 });
 
-/** Полное описание детали каталога. Неизвестные поля сохраняются как есть. */
-export const Part: z.ZodType<PartDef, unknown> = shape.superRefine((def, ctx) => {
+const refined = shape.superRefine((def, ctx) => {
+  const primary = (def.standards ?? []).filter((s) => s.rel === "осн.").length;
+  if (def.standards && def.standards.length > 0 && primary !== 1) {
+    ctx.addIssue({ code: "custom", path: ["standards"], message: "Ровно один стандарт должен быть основным (rel: «осн.»)" });
+  }
+  const codes = (def.standards ?? []).map((s) => s.code);
+  if (new Set(codes).size !== codes.length) {
+    ctx.addIssue({ code: "custom", path: ["standards"], message: "Стандарт указан дважды" });
+  }
   const ids = (def.params ?? []).map((p) => p.id);
   if (def.rowParam && !ids.includes(def.rowParam)) {
     ctx.addIssue({ code: "custom", path: ["rowParam"], message: `Параметр «${def.rowParam}» отсутствует в params` });
@@ -48,3 +57,9 @@ export const Part: z.ZodType<PartDef, unknown> = shape.superRefine((def, ctx) =>
     }
   });
 });
+
+/**
+ * Полное описание детали каталога. Неизвестные поля сохраняются как есть,
+ * устаревшие `std`/`eq` переводятся в `standards`.
+ */
+export const Part: z.ZodType<PartDef, unknown> = z.preprocess(migrateLegacyPassport, refined) as unknown as z.ZodType<PartDef, unknown>;

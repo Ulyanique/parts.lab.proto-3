@@ -24,7 +24,7 @@ export function ViewToolbar({ viewerRef, canExplode }: ViewToolbarProps) {
   const setView = (patch: Partial<typeof view>) => dispatch({ type: "setView", view: patch });
 
   return (
-    <div className="absolute bottom-3 left-4 flex items-center gap-1.5">
+    <div className="absolute inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] flex flex-wrap items-center gap-1.5 md:inset-x-auto md:left-4 md:bottom-3">
       {VIEWS.map((v) => (
         <button key={v.id} className={button} onClick={() => viewerRef.current?.setView(v.id)}>
           {v.label}
@@ -51,7 +51,7 @@ export function ViewToolbar({ viewerRef, canExplode }: ViewToolbarProps) {
             step={0.01}
             value={view.explode}
             onChange={(e) => setView({ explode: Number(e.target.value) })}
-            className="w-28"
+            className="w-28 pointer-coarse:w-40"
           />
         </>
       )}

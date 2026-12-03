@@ -15,6 +15,7 @@ export type {
   BuildResult,
   Catalog,
   CheckDef,
+  CheckedInfo,
   ChildSpec,
   ClipDef,
   DimRow,
@@ -35,6 +36,8 @@ export type {
   Scope,
   ShowItem,
   SolidSpec,
+  StandardRef,
+  StandardRel,
   UVMode,
   Vec3,
 } from "./types";

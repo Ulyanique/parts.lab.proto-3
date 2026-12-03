@@ -3,8 +3,11 @@
   "group": "rolling",
   "title": "Шарик подшипниковый",
   "subtitle": "Тело качения · сфера, классы точности G10…G28",
-  "std": "ISO 3290-1",
-  "eq": ["DIN 5401", "ГОСТ 3722-81"],
+  "standards": [
+    {"code": "ISO 3290-1", "rel": "осн."},
+    {"code": "DIN 5401", "rel": "≈"},
+    {"code": "ГОСТ 3722-2014", "rel": "≈", "note": "заменил ГОСТ 3722-81"}
+  ],
   "designation": "Шарик {Dw} {grade} ISO 3290-1",
   "params": [
     { "id": "Dw", "label": "Диаметр Dw", "type": "number", "min": 1, "max": 50, "step": 0.001, "default": 7.938, "unit": "мм",

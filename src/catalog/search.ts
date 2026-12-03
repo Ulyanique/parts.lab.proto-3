@@ -9,7 +9,7 @@ export interface CatalogGroup {
 
 /** Текст для поиска: название, стандарт, идентификатор, аналоги и обозначения типоразмеров. */
 function searchable(p: PartDef): string {
-  return [p.title, p.subtitle, p.std, p.id, ...(p.eq ?? []), ...Object.keys(p.rows ?? {})].join(" ").toLowerCase();
+  return [p.title, p.subtitle, p.id, ...(p.standards ?? []).map((s) => s.code), ...Object.keys(p.rows ?? {})].join(" ").toLowerCase();
 }
 
 /** Поиск по названию, стандарту, идентификатору, аналогам и типоразмерам. */

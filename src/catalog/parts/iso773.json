@@ -3,8 +3,11 @@
   "group": "pins",
   "title": "Шпонка призматическая",
   "subtitle": "Исполнение A · со скруглёнными торцами",
-  "std": "ISO 773",
-  "eq": ["DIN 6885-A", "ГОСТ 23360-78"],
+  "standards": [
+    {"code": "ISO 773", "rel": "осн."},
+    {"code": "DIN 6885-1 A", "rel": "≈"},
+    {"code": "ГОСТ 23360-78", "rel": "≈"}
+  ],
   "designation": "Шпонка A {b}×{h}×{l} ISO 773",
   "rowParam": "size",
   "rows": {

@@ -11,7 +11,11 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+    "audit": "tsx scripts/audit.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run audit && npm run build",
+    "verify": "npm run check",
+    "crosscheck": "tsx scripts/crosscheck.ts",
+    "visual": "tsx scripts/visual.ts"
   },
   "dependencies": {
     "clsx": "2.1.1",
@@ -24,6 +28,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@sparticuz/chromium": "^158.0.0",
     "@tailwindcss/vite": "4.1.17",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -37,6 +42,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
+    "puppeteer-core": "^26.0.0",
     "tailwindcss": "4.1.17",
     "tsx": "^4.23.15",
     "typescript": "5.9.3",
@@ -45,5 +51,8 @@
     "vite-plugin-singlefile": "2.3.0",
     "vitest": "^5.1.2"
   },
-  "description": "Процедурный генератор стандартных деталей (ISO · DIN · ГОСТ) с булевой геометрией manifold-3d"
+  "description": "Процедурный генератор стандартных деталей (ISO · DIN · ГОСТ) с булевой геометрией manifold-3d",
+  "engines": {
+    "node": ">=22.17"
+  }
 }

@@ -3,8 +3,11 @@
   "group": "seals",
   "title": "Кольцо уплотнительное круглого сечения",
   "subtitle": "O-Ring · резина NBR / FKM",
-  "std": "ISO 3601-1",
-  "eq": ["DIN 3771", "ГОСТ 9833-73 (другой ряд сечений)"],
+  "standards": [
+    {"code": "ISO 3601-1", "rel": "осн."},
+    {"code": "DIN 3771", "rel": "≈"},
+    {"code": "ГОСТ 9833-73", "rel": "≈", "note": "другой ряд сечений"}
+  ],
   "designation": "Кольцо {d1}×{cs} ISO 3601-1",
   "params": [
     { "id": "d1", "label": "Внутренний диаметр d₁", "type": "number", "min": 2, "max": 400, "step": 0.1, "default": 20, "unit": "мм" },

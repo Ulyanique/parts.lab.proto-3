@@ -1,0 +1,40 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import { loadCatalog } from "../../scripts/crosscheck/catalog";
+import { compareCatalogs, formatReport } from "../../scripts/crosscheck/compare";
+
+const own = loadCatalog(join(import.meta.dirname, "..", "..", "src", "catalog"));
+const temp = mkdtempSync(join(tmpdir(), "crosscheck-"));
+afterAll(() => rmSync(temp, { recursive: true, force: true }));
+
+describe("сверка каталогов", () => {
+  it("читает собственный каталог: наследование, таблицы и стандарты", () => {
+    expect(Object.keys(own)).toHaveLength(15);
+    expect(own.iso4017.standards[0]).toBe("ISO 4017");
+    // iso4017 наследует строки iso4014 и таблицу metric (d, P).
+    expect(own.iso4017.rows.M12).toMatchObject({ d: 12, P: 1.75, s: 18, lmin: 25 });
+    expect(own.gost5915.rows.M3).toBeUndefined();
+  });
+
+  it("каталог совпадает сам с собой", () => {
+    expect(compareCatalogs(own, own)).toEqual({ theirPartsOnly: [], parts: [] });
+  });
+
+  it("читает формат с таблицами-ссылками (cols/rows) и designations", () => {
+    const dir = join(temp, "p4");
+    mkdirSync(join(dir, "parts"), { recursive: true });
+    mkdirSync(join(dir, "tables"), { recursive: true });
+    writeFileSync(join(dir, "tables", "hex.json"), JSON.stringify({ id: "hex", cols: ["d", "s"], rows: { M12: [12, 19], M18: [18, 27] } }));
+    writeFileSync(join(dir, "parts", "iso4014.json"), JSON.stringify({ id: "iso4014", designations: ["ISO 4014", "DIN 931"], table: { ref: "hex" }, params: {} }));
+    writeFileSync(join(dir, "parts", "gear.json"), JSON.stringify({ id: "gear", params: {} }));
+    const theirs = loadCatalog(dir);
+    const diff = compareCatalogs(own, theirs);
+    expect(diff.theirPartsOnly).toEqual(["gear"]);
+    const bolt = diff.parts.find((p) => p.id === "iso4014")!;
+    expect(bolt.values).toContainEqual({ row: "M12", col: "s", ours: 18, theirs: 19 });
+    expect(bolt.theirRowsOnly).toEqual(["M18"]);
+    expect(formatReport("proto-x", diff)).toMatch(/M12\.s: у нас 18, у соседа 19/);
+  });
+});

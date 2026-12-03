@@ -4,10 +4,11 @@ import { useAppState, useCatalog, useDispatch } from "../../store/StoreProvider"
 import { parseImport } from "../catalog/importParts";
 import { PartList } from "../catalog/PartList";
 import { button } from "../styles";
+import { Drawer } from "./Drawer";
 
 /** Левая панель: поиск и список деталей каталога, импорт описаний. */
 export function CatalogPanel() {
-  const { partId, query } = useAppState();
+  const { partId, query, panel } = useAppState();
   const dispatch = useDispatch();
   const { catalog, skipped } = useCatalog();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -30,14 +31,15 @@ export function CatalogPanel() {
   };
 
   return (
-    <aside className="flex min-h-0 flex-col border-r border-line bg-panel">
+    <Drawer side="left" title="Каталог" open={panel === "catalog"} onClose={() => dispatch({ type: "setPanel", panel: null })}>
       <div className="border-b border-line p-3">
         <input
           value={query}
           onChange={(e) => dispatch({ type: "setQuery", query: e.target.value })}
           placeholder="Поиск: ISO 4014, DIN 931, 6205…"
           aria-label="Поиск деталей"
-          className="h-7 w-full border border-line2 bg-bg px-2 font-mono text-[11px] text-hi outline-none placeholder:text-dim focus:border-mute"
+          type="search"
+          className="h-7 w-full border border-line2 bg-bg px-2 font-mono text-[11px] text-hi outline-none placeholder:text-dim focus:border-mute pointer-coarse:h-11 pointer-coarse:text-[16px]"
         />
         {importError && <div className="mt-2 font-mono text-[10px] leading-snug text-red-400">{importError}</div>}
         {skipped.length > 0 && (
@@ -54,6 +56,6 @@ export function CatalogPanel() {
         </button>
         <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => void importFile(e.target.files?.[0])} />
       </div>
-    </aside>
+    </Drawer>
   );
 }

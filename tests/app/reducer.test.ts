@@ -17,7 +17,18 @@ describe("reducer", () => {
       query: "",
       tab: "params",
       view: { wire: false, rotate: false, explode: 0 },
+      panel: null,
     });
+  });
+
+  it("setPanel открывает и закрывает выдвижную панель, выбор детали закрывает каталог", () => {
+    const open = reduce(initialState, { type: "setPanel", panel: "catalog" });
+    expect(open.panel).toBe("catalog");
+    expect(reduce(open, { type: "setPanel", panel: "catalog" })).toBe(open);
+    expect(reduce(open, { type: "selectPart", id: "iso4032" })).toMatchObject({ partId: "iso4032", panel: null });
+    expect(reduce(open, { type: "selectPart", id: initialState.partId }).panel).toBeNull();
+    const inspector = reduce(initialState, { type: "setPanel", panel: "inspector" });
+    expect(reduce(inspector, { type: "selectPart", id: "iso4032" }).panel).toBe("inspector");
   });
 
   it("selectPart меняет деталь и не создаёт новое состояние для той же", () => {

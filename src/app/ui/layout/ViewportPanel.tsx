@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { primaryStandard } from "@/catalog";
 import type { Viewer } from "@/viewer";
 import { useBuild } from "../../build/BuildProvider";
 import { fmtDuration, fmtInt, fmtMassText } from "../../format";
@@ -22,23 +23,25 @@ export function ViewportPanel({ viewerRef }: ViewportPanelProps) {
     <main className="relative min-h-0 min-w-0 viewport-bg">
       <Viewport viewerRef={viewerRef} />
 
-      <div className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] tracking-wider text-mute">
-        <div className="text-dim">{part?.std}</div>
-        <div className="mt-0.5 text-[11px] text-ink">{report?.designation}</div>
+      {/* Подписи: на узком экране — одним столбцом слева, на широком — по углам. */}
+      <div className="pointer-events-none absolute inset-x-3 top-2 flex flex-col gap-1 font-mono text-[10px] tracking-wider text-mute md:inset-x-4 md:top-3 md:flex-row md:items-start md:justify-between">
+        <div className="min-w-0">
+          <div className="text-dim">{part && primaryStandard(part)?.code}</div>
+          <div className="mt-0.5 break-words text-[11px] text-ink">{report?.designation}</div>
+        </div>
+        <div className="flex flex-col gap-0.5 md:items-end">
+          {busy && <div className="tracking-widest text-acc blink">ПОСТРОЕНИЕ…</div>}
+          <div className="text-dim">{stats}</div>
+        </div>
       </div>
 
-      {busy && (
-        <div className="pointer-events-none absolute right-4 top-3 font-mono text-[10px] tracking-widest text-acc blink">ПОСТРОЕНИЕ…</div>
-      )}
       {error && (
-        <div className="absolute bottom-14 left-4 right-4 border border-red-500/50 bg-black/70 px-3 py-2 font-mono text-[11px] text-red-300">
+        <div className="absolute bottom-28 left-3 right-3 border border-red-500/50 bg-black/70 px-3 py-2 font-mono text-[11px] text-red-300 md:bottom-14 md:left-4 md:right-4">
           {error}
         </div>
       )}
 
       <ViewToolbar viewerRef={viewerRef} canExplode={explode} />
-
-      <div className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] tracking-wider text-dim">{stats}</div>
     </main>
   );
 }

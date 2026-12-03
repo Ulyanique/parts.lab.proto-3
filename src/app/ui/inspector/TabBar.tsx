@@ -17,7 +17,7 @@ export function TabBar({ active, onSelect }: TabBarProps) {
           role="tab"
           aria-selected={t.id === active}
           className={clsx(
-            "h-8 flex-1 border-b-2 font-mono text-[10px] uppercase tracking-wider transition-colors",
+            "h-8 min-w-0 flex-1 truncate border-b-2 px-1 font-mono text-[10px] uppercase tracking-normal transition-colors pointer-coarse:h-11 xl:tracking-wider",
             t.id === active ? "border-hi text-hi" : "border-transparent text-dim hover:text-mute"
           )}
           onClick={() => onSelect(t.id)}

@@ -3,8 +3,11 @@
   "group": "bearings",
   "title": "Подшипник шариковый радиальный однорядный",
   "subtitle": "Серии 60xx, 62xx, 63xx · сепаратор, шарики, шайбы/уплотнения",
-  "std": "ISO 15",
-  "eq": ["DIN 625-1", "ГОСТ 8338-75"],
+  "standards": [
+    {"code": "ISO 15", "rel": "осн."},
+    {"code": "DIN 625-1", "rel": "≈"},
+    {"code": "ГОСТ 8338-75", "rel": "≈"}
+  ],
   "designation": "Подшипник {size}{suf} ISO 15  (ГОСТ 8338-75: {gost}{gsuf})",
   "rowParam": "size",
   "rows": {
