@@ -1,0 +1,67 @@
+{
+  "id": "iso15_nu",
+  "group": "bearings",
+  "title": "Подшипник роликовый радиальный",
+  "subtitle": "Тип NU · короткие цилиндрические ролики · борта на наружном кольце",
+  "std": "ISO 15",
+  "eq": ["DIN 5412-1", "ГОСТ 8328-75"],
+  "designation": "Подшипник {size} ISO 15  (ГОСТ 8328-75, тип 2000)",
+  "rowParam": "size",
+  "rows": {
+    "NU204": { "d": 20, "D": 47,  "B": 14, "rr": 1,   "Dw": 6,  "Lw": 6,  "Z": 12 },
+    "NU205": { "d": 25, "D": 52,  "B": 15, "rr": 1,   "Dw": 7,  "Lw": 7,  "Z": 12 },
+    "NU206": { "d": 30, "D": 62,  "B": 16, "rr": 1,   "Dw": 9,  "Lw": 9,  "Z": 12 },
+    "NU207": { "d": 35, "D": 72,  "B": 17, "rr": 1.1, "Dw": 10, "Lw": 10, "Z": 12 },
+    "NU208": { "d": 40, "D": 80,  "B": 18, "rr": 1.1, "Dw": 11, "Lw": 11, "Z": 13 },
+    "NU209": { "d": 45, "D": 85,  "B": 19, "rr": 1.1, "Dw": 11, "Lw": 11, "Z": 14 },
+    "NU210": { "d": 50, "D": 90,  "B": 20, "rr": 1.1, "Dw": 12, "Lw": 12, "Z": 14 },
+    "NU211": { "d": 55, "D": 100, "B": 21, "rr": 1.5, "Dw": 13, "Lw": 13, "Z": 14 },
+    "NU212": { "d": 60, "D": 110, "B": 22, "rr": 1.5, "Dw": 14, "Lw": 14, "Z": 14 }
+  },
+  "params": [
+    { "id": "size", "label": "Обозначение", "type": "select", "from": "rows", "default": "NU206" }
+  ],
+  "vars": {
+    "Dpw": "(d+D)/2",
+    "rri": "Dpw/2-Dw/2",
+    "rco": "Dpw/2+Dw/2",
+    "rrib": "rco-0.3*Dw",
+    "zr": "(B-Lw)/2-0.2",
+    "rw": "max(1,0.12*Lw)",
+    "zc": "Lw/2+0.2+rw",
+    "cw": "0.16*Dw"
+  },
+  "show": [
+    { "id": "d", "label": "d — диаметр отверстия" },
+    { "id": "D", "label": "D — наружный диаметр" },
+    { "id": "B", "label": "B — ширина" },
+    { "id": "rr", "label": "r — фаска, мин." },
+    { "id": "Dw", "label": "Dw — диаметр ролика" },
+    { "id": "Lw", "label": "Lw — длина ролика" },
+    { "id": "Z", "label": "Z — число роликов", "unit": "шт" },
+    { "expr": "2*rri", "id": "Fw", "label": "Fw — диаметр дорожки внутр. кольца" },
+    { "expr": "2*rco", "id": "Ew", "label": "Ew — диаметр дорожки наруж. кольца" }
+  ],
+  "children": [
+    { "name": "Внутреннее кольцо", "solids": [
+        { "name": "Внутреннее кольцо", "op": "revolve", "material": "bearing",
+          "profile": [["d/2", 0, "rr"], ["d/2", "B", "rr"], ["rri", "B", "rr"], ["rri", 0, "rr"]] } ] },
+    { "name": "Наружное кольцо", "solids": [
+        { "name": "Наружное кольцо", "op": "revolve", "material": "bearing",
+          "profile": [
+            ["D/2", 0, "rr"], ["D/2", "B", "rr"], ["rrib", "B", "rr"], ["rrib", "B-zr", 0.25],
+            ["rco", "B-zr"], ["rco", "zr"], ["rrib", "zr", 0.25], ["rrib", 0, "rr"]
+          ] } ] },
+    { "ref": "roller", "name": "Ролик", "args": { "Dw": "Dw", "Lw": "Lw", "mat": "'bearing'" },
+      "at": ["Dpw/2", 0, "B/2"], "pattern": { "type": "polar", "count": "Z", "axis": "z" } },
+    { "name": "Сепаратор", "explode": [0, 0, "0.8*B"], "solids": [
+        { "name": "Сепаратор", "op": "csg", "mode": "subtract", "material": "brass",
+          "a": { "op": "revolve",
+            "profile": [
+              ["Dpw/2-cw", "B/2-zc"], ["Dpw/2+cw", "B/2-zc"],
+              ["Dpw/2+cw", "B/2+zc"], ["Dpw/2-cw", "B/2+zc"]
+            ] },
+          "b": { "op": "box", "size": ["Dw", "Dw*1.06", "Lw+0.4"], "pos": ["Dpw/2", 0, "B/2"],
+                 "array": { "type": "polar", "count": "Z", "axis": "z" } } } ] }
+  ]
+}

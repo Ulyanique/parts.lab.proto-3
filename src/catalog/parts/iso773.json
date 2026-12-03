@@ -1,0 +1,41 @@
+{
+  "id": "iso773",
+  "group": "pins",
+  "title": "Шпонка призматическая",
+  "subtitle": "Исполнение A · со скруглёнными торцами",
+  "std": "ISO 773",
+  "eq": ["DIN 6885-A", "ГОСТ 23360-78"],
+  "designation": "Шпонка A {b}×{h}×{l} ISO 773",
+  "rowParam": "size",
+  "rows": {
+    "2×2":   { "b": 2,  "h": 2,  "s": 0.2, "shaft": "6–8",   "lmin": 6,  "lmax": 20 },
+    "3×3":   { "b": 3,  "h": 3,  "s": 0.2, "shaft": "8–10",  "lmin": 6,  "lmax": 36 },
+    "4×4":   { "b": 4,  "h": 4,  "s": 0.2, "shaft": "10–12", "lmin": 8,  "lmax": 45 },
+    "5×5":   { "b": 5,  "h": 5,  "s": 0.2, "shaft": "12–17", "lmin": 10, "lmax": 56 },
+    "6×6":   { "b": 6,  "h": 6,  "s": 0.2, "shaft": "17–22", "lmin": 14, "lmax": 70 },
+    "8×7":   { "b": 8,  "h": 7,  "s": 0.3, "shaft": "22–30", "lmin": 18, "lmax": 90 },
+    "10×8":  { "b": 10, "h": 8,  "s": 0.3, "shaft": "30–38", "lmin": 22, "lmax": 110 },
+    "12×8":  { "b": 12, "h": 8,  "s": 0.3, "shaft": "38–44", "lmin": 28, "lmax": 140 },
+    "14×9":  { "b": 14, "h": 9,  "s": 0.3, "shaft": "44–50", "lmin": 36, "lmax": 160 },
+    "16×10": { "b": 16, "h": 10, "s": 0.3, "shaft": "50–58", "lmin": 45, "lmax": 180 },
+    "18×11": { "b": 18, "h": 11, "s": 0.5, "shaft": "58–65", "lmin": 50, "lmax": 200 },
+    "20×12": { "b": 20, "h": 12, "s": 0.5, "shaft": "65–75", "lmin": 56, "lmax": 220 }
+  },
+  "params": [
+    { "id": "size", "label": "Сечение b×h", "type": "select", "from": "rows", "default": "8×7" },
+    { "id": "l", "label": "Длина l", "type": "number", "min": 6, "max": 250, "step": 1, "default": 40, "unit": "мм",
+      "stdMin": "lmin", "stdMax": "lmax",
+      "series": [6,8,10,12,14,16,18,20,22,25,28,32,36,40,45,50,56,63,70,80,90,100,110,125,140,160,180,200,220] },
+    { "id": "finish", "label": "Материал", "type": "material", "options": ["plain","zinc","black","a2"], "default": "plain" }
+  ],
+  "show": [
+    { "id": "b", "label": "b — ширина" },
+    { "id": "h", "label": "h — высота" },
+    { "id": "l", "label": "l — длина" },
+    { "id": "s", "label": "s — фаска" },
+    { "id": "shaft", "label": "Диаметр вала", "unit": "мм" }
+  ],
+  "solids": [
+    { "name": "Шпонка", "op": "extrude", "shape": "stadium", "w": "l", "h": "b", "depth": "h", "bevel": "s", "material": "$finish" }
+  ]
+}

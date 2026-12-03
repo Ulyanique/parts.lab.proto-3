@@ -1,0 +1,20 @@
+{
+  "id": "iso4035",
+  "extends": "iso4032",
+  "title": "Гайка шестигранная низкая",
+  "subtitle": "Контргайка · двойная фаска",
+  "std": "ISO 4035",
+  "eq": ["DIN 439 (≈)", "ГОСТ 5916-70 (≈)"],
+  "designation": "Гайка {size} низкая – {grade} ISO 4035",
+  "rows": {
+    "M3":  { "m": 1.8 }, "M4":  { "m": 2.2 }, "M5":  { "m": 2.7 }, "M6":  { "m": 3.2 },
+    "M8":  { "m": 4 },   "M10": { "m": 5 },   "M12": { "m": 6 },   "M14": { "m": 7 },
+    "M16": { "m": 8 },   "M20": { "m": 10 },  "M24": { "m": 12 },  "M30": { "m": 15 },
+    "M36": { "m": 18 }
+  },
+  "params": [
+    { "id": "size", "label": "Резьба", "type": "select", "from": "rows", "default": "M12" },
+    { "id": "grade", "label": "Класс прочности", "type": "select", "options": ["04","05"], "default": "04" },
+    { "id": "finish", "label": "Материал / покрытие", "type": "material", "options": ["zinc","zinc_yellow","black","plain","a2","brass"], "default": "zinc" }
+  ]
+}

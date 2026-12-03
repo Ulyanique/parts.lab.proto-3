@@ -1,0 +1,22 @@
+{
+  "id": "ball",
+  "group": "rolling",
+  "title": "Шарик подшипниковый",
+  "subtitle": "Тело качения · сфера, классы точности G10…G28",
+  "std": "ISO 3290-1",
+  "eq": ["DIN 5401", "ГОСТ 3722-81"],
+  "designation": "Шарик {Dw} {grade} ISO 3290-1",
+  "params": [
+    { "id": "Dw", "label": "Диаметр Dw", "type": "number", "min": 1, "max": 50, "step": 0.001, "default": 7.938, "unit": "мм",
+      "series": [1.5,2,2.5,3,3.175,3.969,4,4.763,5,5.556,5.953,6,6.35,6.747,7,7.144,7.938,8,8.731,9,9.525,10,11.112,12,12.7,14.288,15,15.875,17.463,19.05,20,25.4] },
+    { "id": "grade", "label": "Класс точности", "type": "select", "options": ["G10","G16","G28","G40"], "default": "G10" },
+    { "id": "mat", "label": "Материал", "type": "material", "options": ["bearing","a2","ceramic","brass"], "default": "bearing" }
+  ],
+  "show": [
+    { "id": "Dw", "label": "Dw — диаметр шарика" },
+    { "expr": "PI*Dw*Dw", "id": "A", "label": "Площадь поверхности", "unit": "мм²" }
+  ],
+  "solids": [
+    { "name": "Шарик", "op": "sphere", "r": "Dw/2", "seg": 64, "material": "$mat" }
+  ]
+}

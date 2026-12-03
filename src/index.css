@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --color-bg: #0c0d0e;
+  --color-panel: #111214;
+  --color-raise: #17191b;
+  --color-line: #232629;
+  --color-line2: #2e3236;
+  --color-mute: #7d8389;
+  --color-dim: #565b60;
+  --color-ink: #d8dbde;
+  --color-hi: #f3f4f5;
+  --color-acc: #ff6a1a;
+  --color-warn: #e0a43a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e3236 transparent;
+}
+
+::selection {
+  background: #ff6a1a55;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
+
+input[type="range"] {
+  accent-color: #d8dbde;
+  height: 2px;
+}
+
+select,
+input,
+textarea,
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.viewport-bg {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 42%, #44474c 0%, #2c2e32 48%, #17181a 100%);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.blink {
+  animation: blink 1s steps(2, start) infinite;
+}

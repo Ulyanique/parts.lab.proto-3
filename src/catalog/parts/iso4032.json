@@ -1,0 +1,63 @@
+{
+  "id": "iso4032",
+  "group": "fasteners",
+  "title": "Гайка шестигранная",
+  "subtitle": "Тип 1 · двойная фаска · классы точности A, B",
+  "std": "ISO 4032",
+  "eq": ["DIN 934 (≈)", "ГОСТ 5915-70 (см. отдельную позицию)"],
+  "designation": "Гайка {size} – {grade} ISO 4032",
+  "table": "metric",
+  "rowParam": "size",
+  "rows": {
+    "M3":  { "m": 2.4,  "s": 5.5, "dw": 4.6 },
+    "M4":  { "m": 3.2,  "s": 7,   "dw": 5.9 },
+    "M5":  { "m": 4.7,  "s": 8,   "dw": 6.9 },
+    "M6":  { "m": 5.2,  "s": 10,  "dw": 8.9 },
+    "M8":  { "m": 6.8,  "s": 13,  "dw": 11.6 },
+    "M10": { "m": 8.4,  "s": 16,  "dw": 14.6 },
+    "M12": { "m": 10.8, "s": 18,  "dw": 16.6 },
+    "M14": { "m": 12.8, "s": 21,  "dw": 19.6 },
+    "M16": { "m": 14.8, "s": 24,  "dw": 22.5 },
+    "M20": { "m": 18,   "s": 30,  "dw": 27.7 },
+    "M24": { "m": 21.5, "s": 36,  "dw": 33.2 },
+    "M30": { "m": 25.6, "s": 46,  "dw": 42.7 },
+    "M36": { "m": 31,   "s": 55,  "dw": 51.1 }
+  },
+  "params": [
+    { "id": "size", "label": "Резьба", "type": "select", "from": "rows", "default": "M12" },
+    { "id": "grade", "label": "Класс прочности", "type": "select", "options": ["5","8","10","12"], "default": "8" },
+    { "id": "finish", "label": "Материал / покрытие", "type": "material", "options": ["zinc","zinc_yellow","black","plain","a2","brass"], "default": "zinc" }
+  ],
+  "vars": {
+    "rc": "s/SQRT3",
+    "re": "rc+0.12",
+    "e": "2*rc",
+    "rb": "d/2-0.54127*P",
+    "rcs": "d/2+0.1*P",
+    "csd": "(rcs-rb)*T30",
+    "rmaj": "d/2",
+    "rt": "rb-0.06*P",
+    "x1": "P/2-P/16-(rmaj-rt)*T30"
+  },
+  "show": [
+    { "id": "d", "label": "D — резьба" },
+    { "id": "P", "label": "P — шаг резьбы" },
+    { "id": "s", "label": "s — размер под ключ" },
+    { "id": "m", "label": "m — высота, макс." },
+    { "id": "dw", "label": "dw — опорный диаметр, мин." },
+    { "id": "e", "label": "e — по углам (расч.)" },
+    { "expr": "2*rb", "id": "D1", "label": "D₁ — внутр. диаметр резьбы" }
+  ],
+  "solids": [
+    { "name": "Гайка", "op": "csg", "mode": "subtract", "material": "$finish",
+      "a": { "op": "revolve",
+        "clip": { "sides": 6, "af": "s", "n": 16 },
+        "profile": [
+          ["rb", "m-csd"], ["rcs", "m"], ["dw/2", "m", 0.2],
+          ["re", "m-(re-dw/2)*T30"], ["re", "(re-dw/2)*T30"],
+          ["dw/2", 0, 0.2], ["rcs", 0], ["rb", "csd"]
+        ] },
+      "b": { "op": "thread", "pitch": "P", "z0": "-2*P", "z1": "m+2*P",
+        "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] } }
+  ]
+}

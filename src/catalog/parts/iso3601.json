@@ -1,0 +1,25 @@
+{
+  "id": "iso3601",
+  "group": "seals",
+  "title": "Кольцо уплотнительное круглого сечения",
+  "subtitle": "O-Ring · резина NBR / FKM",
+  "std": "ISO 3601-1",
+  "eq": ["DIN 3771", "ГОСТ 9833-73 (другой ряд сечений)"],
+  "designation": "Кольцо {d1}×{cs} ISO 3601-1",
+  "params": [
+    { "id": "d1", "label": "Внутренний диаметр d₁", "type": "number", "min": 2, "max": 400, "step": 0.1, "default": 20, "unit": "мм" },
+    { "id": "cs", "label": "Сечение d₂", "type": "select", "options": ["1.5","1.78","2","2.5","2.62","3","3.53","5.33","6.99"], "default": "2.62" },
+    { "id": "mat", "label": "Материал", "type": "material", "options": ["rubber","fkm"], "default": "rubber" }
+  ],
+  "vars": { "w": "Number(cs)" },
+  "checks": [ { "if": "d1 < 5*w", "msg": "d₁ < 5·d₂ — малый диаметр для данного сечения" } ],
+  "show": [
+    { "id": "d1", "label": "d₁ — внутренний диаметр" },
+    { "id": "w", "label": "d₂ — сечение" },
+    { "expr": "d1+2*w", "id": "D", "label": "Наружный диаметр" }
+  ],
+  "solids": [
+    { "name": "Кольцо", "op": "revolve", "material": "$mat", "seg": 128,
+      "profile": [ { "arc": { "c": ["d1/2+w/2", 0], "r": "w/2", "a0": 0, "a1": 360, "n": 40 } } ] }
+  ]
+}

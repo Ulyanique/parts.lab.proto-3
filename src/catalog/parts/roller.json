@@ -1,0 +1,23 @@
+{
+  "id": "roller",
+  "group": "rolling",
+  "title": "Ролик цилиндрический",
+  "subtitle": "Тело качения · скруглённые торцы",
+  "std": "Каталожная деталь",
+  "eq": ["ISO 15 (тела качения)"],
+  "designation": "Ролик {Dw}×{Lw}",
+  "params": [
+    { "id": "Dw", "label": "Диаметр Dw", "type": "number", "min": 2, "max": 40, "step": 0.1, "default": 9, "unit": "мм" },
+    { "id": "Lw", "label": "Длина Lw", "type": "number", "min": 2, "max": 60, "step": 0.1, "default": 9, "unit": "мм" },
+    { "id": "mat", "label": "Материал", "type": "material", "options": ["bearing","a2","ceramic"], "default": "bearing" }
+  ],
+  "vars": { "f": "0.12*Dw" },
+  "show": [
+    { "id": "Dw", "label": "Dw — диаметр" },
+    { "id": "Lw", "label": "Lw — длина" }
+  ],
+  "solids": [
+    { "name": "Ролик", "op": "revolve", "material": "$mat", "seg": 96,
+      "profile": [[0, "-Lw/2"], ["Dw/2", "-Lw/2", "f"], ["Dw/2", "Lw/2", "f"], [0, "Lw/2"]] }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "iso4762",
+  "group": "fasteners",
+  "title": "Винт с цилиндрической головкой и шестигранным углублением",
+  "subtitle": "Винт с внутренним шестигранником",
+  "std": "ISO 4762",
+  "eq": ["DIN 912", "ГОСТ Р 52644-2006 (≈)"],
+  "designation": "Винт {size}×{l} – {grade} ISO 4762",
+  "table": "metric",
+  "rowParam": "size",
+  "rows": {
+    "M3":  { "dk": 5.5, "k": 3,  "s": 2.5, "t": 1.3,  "r": 0.1,  "lmin": 5,  "lmax": 40 },
+    "M4":  { "dk": 7,   "k": 4,  "s": 3,   "t": 2,    "r": 0.2,  "lmin": 6,  "lmax": 60 },
+    "M5":  { "dk": 8.5, "k": 5,  "s": 4,   "t": 2.5,  "r": 0.2,  "lmin": 8,  "lmax": 80 },
+    "M6":  { "dk": 10,  "k": 6,  "s": 5,   "t": 3,    "r": 0.25, "lmin": 10, "lmax": 100 },
+    "M8":  { "dk": 13,  "k": 8,  "s": 6,   "t": 4,    "r": 0.4,  "lmin": 12, "lmax": 120 },
+    "M10": { "dk": 16,  "k": 10, "s": 8,   "t": 5,    "r": 0.4,  "lmin": 16, "lmax": 140 },
+    "M12": { "dk": 18,  "k": 12, "s": 10,  "t": 6,    "r": 0.6,  "lmin": 20, "lmax": 160 },
+    "M14": { "dk": 21,  "k": 14, "s": 12,  "t": 7,    "r": 0.6,  "lmin": 25, "lmax": 160 },
+    "M16": { "dk": 24,  "k": 16, "s": 14,  "t": 8,    "r": 0.6,  "lmin": 25, "lmax": 200 },
+    "M20": { "dk": 30,  "k": 20, "s": 17,  "t": 10,   "r": 0.8,  "lmin": 30, "lmax": 200 },
+    "M24": { "dk": 36,  "k": 24, "s": 19,  "t": 12,   "r": 0.8,  "lmin": 40, "lmax": 200 },
+    "M30": { "dk": 45,  "k": 30, "s": 22,  "t": 15.5, "r": 1.0,  "lmin": 45, "lmax": 200 },
+    "M36": { "dk": 54,  "k": 36, "s": 27,  "t": 19,   "r": 1.0,  "lmin": 55, "lmax": 200 }
+  },
+  "params": [
+    { "id": "size", "label": "Резьба", "type": "select", "from": "rows", "default": "M8" },
+    { "id": "l", "label": "Длина l", "type": "number", "min": 4, "max": 300, "step": 1, "default": 30, "unit": "мм",
+      "stdMin": "lmin", "stdMax": "lmax",
+      "series": [5,6,8,10,12,16,20,25,30,35,40,45,50,55,60,65,70,80,90,100,110,120,130,140,150,160,180,200] },
+    { "id": "grade", "label": "Класс прочности", "type": "select", "options": ["8.8","10.9","12.9"], "default": "12.9" },
+    { "id": "finish", "label": "Материал / покрытие", "type": "material", "options": ["black","zinc","zinc_yellow","plain","a2"], "default": "black" }
+  ],
+  "vars": {
+    "b": "l<=125 ? 2*d+12 : (l<=200 ? 2*d+25 : 2*d+38)",
+    "bt": "min(b,l)",
+    "zn": "-2.2*r",
+    "zt1": "(l-b) > -zn+0.01 ? -(l-b) : zn",
+    "rmaj": "d/2",
+    "rt": "d/2-0.625*0.8660254*P",
+    "x1": "P/2-P/16-(rmaj-rt)*T30",
+    "renv": "d/2+0.25*P",
+    "rtip": "rt-0.1*P",
+    "sd": "t*1.1"
+  },
+  "show": [
+    { "id": "d", "label": "d — номинальный диаметр" },
+    { "id": "P", "label": "P — шаг резьбы (крупный)" },
+    { "id": "dk", "label": "dk — диаметр головки" },
+    { "id": "k", "label": "k — высота головки" },
+    { "id": "s", "label": "s — шестигранник" },
+    { "id": "t", "label": "t — глубина шестигранника, мин." },
+    { "id": "bt", "label": "b — длина резьбы" },
+    { "id": "l", "label": "l — длина" }
+  ],
+  "solids": [
+    { "name": "Головка", "op": "csg", "mode": "subtract", "material": "$finish",
+      "a": { "op": "revolve",
+        "profile": [
+          [0, "k"], ["dk/2", "k", "0.07*k"], ["dk/2", 0, "0.03*k"],
+          ["d/2", 0, "r"], ["d/2", "zn"], [0, "zn"]
+        ] },
+      "b": { "op": "revolve", "clip": { "sides": 6, "af": "s", "n": 10 },
+        "profile": [[0, "k+1"], ["s", "k+1"], ["s", "k-sd"], [0, "k-sd-0.3*s"]] } },
+    { "name": "Гладкий стержень", "op": "revolve", "material": "$finish", "if": "(l-b) > -zn+0.01",
+      "profile": [[0, "zn"], ["d/2", "zn"], ["d/2", "zt1"], [0, "zt1"]] },
+    { "name": "Резьба", "op": "csg", "mode": "intersect", "material": "$finish",
+      "a": { "op": "thread", "pitch": "P", "z0": "-l", "z1": "zt1",
+        "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] },
+      "b": { "op": "revolve",
+        "profile": [[0, "-l"], ["rtip", "-l"], ["renv", "-l+(renv-rtip)"], ["renv", "zt1"], [0, "zt1"]] } }
+  ]
+}

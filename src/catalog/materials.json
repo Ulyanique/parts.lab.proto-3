@@ -1,0 +1,114 @@
+{
+  "zinc": {
+    "name": "Сталь, цинк Zn (белый)",
+    "density": 7850,
+    "color": "#b4bbc1",
+    "metalness": 1.0,
+    "roughness": 0.34,
+    "tex": "turned",
+    "bump": 0.05
+  },
+  "zinc_yellow": {
+    "name": "Сталь, цинк жёлтый (хромат)",
+    "density": 7850,
+    "color": "#cfa93a",
+    "metalness": 1.0,
+    "roughness": 0.3,
+    "tex": "turned",
+    "bump": 0.05
+  },
+  "black": {
+    "name": "Сталь, чернение (оксид)",
+    "density": 7850,
+    "color": "#34363a",
+    "metalness": 0.85,
+    "roughness": 0.36,
+    "tex": "turned",
+    "bump": 0.08
+  },
+  "plain": {
+    "name": "Сталь без покрытия",
+    "density": 7850,
+    "color": "#8c9095",
+    "metalness": 1.0,
+    "roughness": 0.4,
+    "tex": "turned",
+    "bump": 0.1
+  },
+  "a2": {
+    "name": "Нержавеющая сталь A2 (AISI 304)",
+    "density": 7900,
+    "color": "#cdd0d3",
+    "metalness": 1.0,
+    "roughness": 0.27,
+    "tex": "turned",
+    "bump": 0.06
+  },
+  "brass": {
+    "name": "Латунь Л63",
+    "density": 8440,
+    "color": "#e3b660",
+    "metalness": 1.0,
+    "roughness": 0.22,
+    "tex": "turned",
+    "bump": 0.04
+  },
+  "bearing": {
+    "name": "Подшипниковая сталь ШХ15 (100Cr6)",
+    "density": 7830,
+    "color": "#d9dbde",
+    "metalness": 1.0,
+    "roughness": 0.12,
+    "tex": "turned",
+    "bump": 0.02
+  },
+  "sheet": {
+    "name": "Сталь листовая 08кп",
+    "density": 7850,
+    "color": "#a9aeb3",
+    "metalness": 1.0,
+    "roughness": 0.3,
+    "tex": "turned",
+    "bump": 0.04
+  },
+  "ceramic": {
+    "name": "Керамика Si₃N₄",
+    "density": 3200,
+    "color": "#25272b",
+    "metalness": 0.0,
+    "roughness": 0.1,
+    "clearcoat": 0.6,
+    "clearcoatRoughness": 0.08,
+    "tex": "none"
+  },
+  "polyamide": {
+    "name": "Полиамид PA66-GF25",
+    "density": 1320,
+    "color": "#c9a566",
+    "metalness": 0.0,
+    "roughness": 0.52,
+    "uv": "iso",
+    "tex": "iso",
+    "bump": 0.25
+  },
+  "rubber": {
+    "name": "Резина NBR 70 Shore A",
+    "density": 1250,
+    "color": "#141414",
+    "metalness": 0.0,
+    "roughness": 0.78,
+    "uv": "iso",
+    "tex": "iso",
+    "bump": 0.35
+  },
+  "fkm": {
+    "name": "Фторкаучук FKM",
+    "density": 1800,
+    "color": "#3a2616",
+    "metalness": 0.0,
+    "roughness": 0.7,
+    "uv": "iso",
+    "tex": "iso",
+    "bump": 0.3
+  }
+}
