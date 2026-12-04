@@ -7,5 +7,9 @@
     { "id": "proto-2", "url": "https://github.com/Ulyanique/parts.lab.proto-2", "catalog": "src/catalog" },
     { "id": "proto-3", "url": "https://github.com/Ulyanique/parts.lab.proto-3", "catalog": "src/catalog" },
     { "id": "proto-4", "url": "https://github.com/Ulyanique/parts.lab.proto-4", "catalog": "src/catalog" }
+  ],
+  "related": [
+    { "id": "mat.lab.proto-1", "url": "https://github.com/Ulyanique/mat.lab.proto-1", "role": "процедурные PBR-материалы (matgen)" },
+    { "id": "mat.lab.proto-2", "url": "https://github.com/Ulyanique/mat.lab.proto-2", "role": "процедурные PBR-материалы (procmat)" }
   ]
 }

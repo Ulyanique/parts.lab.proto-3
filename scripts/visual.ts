@@ -8,7 +8,7 @@
  * Проверяется на каждом экране:
  *  - нет ошибок JavaScript на странице, ошибок компиляции шейдеров (console.error от three.js)
  *    и предупреждений three.js об устаревших свойствах;
- *  - сцена (canvas) отрисована и занимает место;
+ *  - сцена (canvas) отрисована и занимает место, в центре вьюпорта видна модель (локальные перепады яркости);
  *  - ни один видимый элемент не выходит за правый край экрана (нет горизонтальной прокрутки);
  *  - на сенсорных экранах видимые кнопки не ниже 44 px (зона касания).
  * Код выхода ненулевой, если хоть одна проверка не прошла.
@@ -16,6 +16,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { preview } from "vite";
+import type { Page } from "puppeteer-core";
 
 // Вне AWS Lambda пакет не распаковывает свои библиотеки (libnspr4 и др.), пока не увидит
 // переменную среды Lambda. Задаётся до импорта пакета.
@@ -38,6 +39,47 @@ const SCREENS: Screen[] = [
   { name: "desktop-1440x900", width: 1440, height: 900, touch: false },
   { name: "desktop-1920x1080", width: 1920, height: 1080, touch: false },
 ];
+
+/** Минимальная доля «деталированных» пикселей в центре вьюпорта: иначе модель не нарисована. */
+const MIN_MODEL_SHARE = 0.01;
+
+/**
+ * Доля пикселей центральной трети canvas с заметным локальным перепадом яркости (края, грани, витки).
+ * Размер PNG (как в mat.lab.proto-2) не ловит пустую сцену с интерфейсом вокруг, а сравнение с цветом угла
+ * ошибается на градиентном фоне студии. Фон плавный: перепад между пикселями в 2 px у него почти нулевой,
+ * у модели — нет. Снимок области декодируется в самой странице (createImageBitmap), Node-зависимостей
+ * для PNG не нужно. `null` — canvas не найден (об этом сообщает другая проверка).
+ */
+async function modelPixels(page: Page): Promise<number | null> {
+  const box = await page.evaluate(() => {
+    const r = document.querySelector("canvas")?.getBoundingClientRect();
+    return r && r.width > 30 && r.height > 30 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
+  });
+  if (!box) return null;
+  const png = await page.screenshot({ clip: box, encoding: "base64" });
+  return page.evaluate(async (b64: string) => {
+    const blob = await (await fetch(`data:image/png;base64,${b64}`)).blob();
+    const img = await createImageBitmap(blob);
+    const c = new OffscreenCanvas(img.width, img.height);
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, img.width, img.height).data;
+    const lum = (x: number, y: number) => {
+      const i = (y * img.width + x) * 4;
+      return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    };
+    let edges = 0;
+    let total = 0;
+    for (let y = Math.floor(img.height / 3); y < (2 * img.height) / 3; y += 2) {
+      for (let x = Math.floor(img.width / 3); x < (2 * img.width) / 3; x += 2) {
+        const l = lum(x, y);
+        if (Math.max(Math.abs(lum(x + 2, y) - l), Math.abs(lum(x, y + 2) - l)) > 6) edges++;
+        total++;
+      }
+    }
+    return edges / total;
+  }, png);
+}
 
 const outIndex = process.argv.indexOf("--out");
 const outDir = outIndex > 0 ? process.argv[outIndex + 1] : join(import.meta.dirname, "..", ".visual");
@@ -95,14 +137,20 @@ try {
       };
     }, screen.touch);
 
+    const pixels = await modelPixels(page);
+
     const problems = [
       ...errors.map((e) => `ошибка на странице: ${e}`),
       ...(report.canvas ? [] : ["сцена не отрисована"]),
+      ...(pixels === null || pixels >= MIN_MODEL_SHARE
+        ? []
+        : [`модель не видна: перепады яркости только в ${(pixels * 100).toFixed(1)} % центра вьюпорта (нужно ≥ ${MIN_MODEL_SHARE * 100} %)`]),
       ...report.overflow.map((e) => `выходит за край экрана: ${e}`),
       ...report.small.map((e) => `кнопка меньше 44 px: ${e}`),
       ...(screen.touch && !report.coarse ? ["эмуляция сенсорного экрана не включила (pointer: coarse)"] : []),
     ];
-    console.log(`${problems.length ? "✗" : "✓"} ${screen.name}${problems.map((p) => `\n    ${p}`).join("")}`);
+    const share = pixels === null ? "" : ` (детали модели — ${(pixels * 100).toFixed(1)} % центра)`;
+    console.log(`${problems.length ? "✗" : "✓"} ${screen.name}${share}${problems.map((p) => `\n    ${p}`).join("")}`);
     failures.push(...problems.map((p) => `${screen.name}: ${p}`));
     await page.close();
   }

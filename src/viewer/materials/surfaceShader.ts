@@ -39,6 +39,16 @@ float sNoise1(float x, float seed) {
 // Гашение частоты f (1/мм) при размере пикселя fw (мм): без муара на мелких деталях.
 // Период короче ~3 пикселей уже не рисуется: рельеф через dFdx на нём даёт «песок» и муар.
 float sFade(float f, float fw) { return 1.0 - smoothstep(0.15, 0.4, f * fw); }
+// Пятна материала (fBm из трёх октав, как «smudge» в mat.lab.proto-1/2): одна октава value-noise
+// даёт заметно регулярные «капли», три октавы с частотами f, 2f, 4f — естественную неоднородность.
+// Октавы только вверх от f: крупных пятен не добавляется (ср. жалобу «цинк пятнистый», итерация 7).
+// Делитель 0.655 = sqrt(0.57² + 0.29² + 0.14²) сохраняет разброс одной октавы, т. е. прежнюю силу mottleAmp.
+float sFbm3(vec3 p, float f, float fw) {
+  float a = (sNoise(p * f) - 0.5) * 0.57 * sFade(f, fw)
+          + (sNoise(p * f * 2.03 + 3.7) - 0.5) * 0.29 * sFade(f * 2.03, fw)
+          + (sNoise(p * f * 4.11 + 8.3) - 0.5) * 0.14 * sFade(f * 4.11, fw);
+  return a / 0.655;
+}
 // Рисунок процесса: x — вариация шероховатости, y — высота; обе примерно в −1…1.
 vec2 sPattern(int kind, vec3 p, float v, float freq, float feed, float fwP, float fwV) {
   if (kind == 1) {
@@ -84,7 +94,7 @@ if (uMicro.x > 0.0) {
   sGrain = (sNoise(vMicroPos * uMicro.x) - 0.5) * 2.0 * sFade(uMicro.x, sFwP)
          + (sNoise(vMicroPos * uMicro.x * 2.7 + 17.3) - 0.5) * sFade(uMicro.x * 2.7, sFwP);
 }
-float sMottle = uMicro.w > 0.0 ? sNoise(vMicroPos * uMicro.w) - 0.5 : 0.0;
+float sMottle = uMicro.w > 0.0 ? sFbm3(vMicroPos, uMicro.w, sFwP) : 0.0;
 roughnessFactor = clamp(roughnessFactor + sW * (sA.x + sB.x * sPat.x) + uMicro.z * sGrain * 0.5 + uMicro2.x * sMottle, 0.03, 1.0);
 diffuseColor.rgb *= 1.0 + uMicro2.y * sMottle * 2.0;
 float sHeight = sW * sB.z * sPat.y + uMicro.y * sGrain;

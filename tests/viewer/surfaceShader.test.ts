@@ -24,6 +24,15 @@ describe("шейдер микрорельефа", () => {
     expect(fragment).not.toContain("material.iridescenceThickness = iridescenceThicknessMaximum;");
   });
 
+  it("пятна материала — fBm из трёх октав, каждая гаснет по размеру пикселя (без муара вдали)", () => {
+    const fbm = /float sFbm3\([^)]*\) \{([\s\S]*?)\n\}/.exec(patchShader(THREE.ShaderLib.physical.vertexShader, THREE.ShaderLib.physical.fragmentShader).fragment)?.[1] ?? "";
+    expect(fbm.match(/sNoise\(/g)).toHaveLength(3);
+    expect(fbm.match(/sFade\(/g)).toHaveLength(3);
+    // Нормировка сохраняет разброс одной октавы: прежние mottleAmp дают ту же силу пятен.
+    const div = Number(/return a \/ ([\d.]+);/.exec(fbm)?.[1]);
+    expect(div).toBeCloseTo(Math.hypot(0.57, 0.29, 0.14), 3);
+  });
+
   it("анизотропия поперёк окружности мала: иначе цилиндр отражает одну точку и становится плоским", () => {
     for (const [name, look] of Object.entries(PROCESS_LOOKS)) {
       if (look.across === "circumference") expect(look.aniso, name).toBeLessThanOrEqual(0.12);
