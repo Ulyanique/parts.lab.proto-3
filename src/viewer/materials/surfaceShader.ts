@@ -15,12 +15,13 @@ import { PROCESS_SLOTS, processTable } from "./processLooks";
  * мельче пикселя плавно гасятся по `fwidth` и не дают муара.
  * `vUv.y` — длина вдоль образующей в мм (`computeUv`, режим «turned»), `vUv.x` — угол.
  */
-export const SURFACE_SHADER_KEY = "parts-surface-v1";
+export const SURFACE_SHADER_KEY = "parts-surface-v2";
 
 const COMMON_GLSL = /* glsl */ `
 varying vec3 vMicroPos;
 varying float vSurf;
 varying vec3 vCirc;
+varying vec3 vAxis;
 uniform vec4 uMicro;
 uniform vec4 uMicro2;
 uniform vec4 uProcA[${PROCESS_SLOTS}];
@@ -36,7 +37,8 @@ float sNoise1(float x, float seed) {
   return mix(sHash(vec3(i, seed, 0.0)), sHash(vec3(i + 1.0, seed, 0.0)), f);
 }
 // Гашение частоты f (1/мм) при размере пикселя fw (мм): без муара на мелких деталях.
-float sFade(float f, float fw) { return 1.0 - smoothstep(0.25, 0.7, f * fw); }
+// Период короче ~3 пикселей уже не рисуется: рельеф через dFdx на нём даёт «песок» и муар.
+float sFade(float f, float fw) { return 1.0 - smoothstep(0.15, 0.4, f * fw); }
 // Рисунок процесса: x — вариация шероховатости, y — высота; обе примерно в −1…1.
 vec2 sPattern(int kind, vec3 p, float v, float freq, float feed, float fwP, float fwV) {
   if (kind == 1) {
@@ -87,7 +89,12 @@ roughnessFactor = clamp(roughnessFactor + sW * (sA.x + sB.x * sPat.x) + uMicro.z
 diffuseColor.rgb *= 1.0 + uMicro2.y * sMottle * 2.0;
 float sHeight = sW * sB.z * sPat.y + uMicro.y * sGrain;
 float sAniso = sW * sA.y;
+// Торец (нормаль вдоль оси): круговые риски сходятся в центре, и полная анизотропия рисует резкую
+// «звезду». На реальном торце она едва заметна — ослабляем в пять раз.
+sAniso *= 1.0 - 0.8 * smoothstep(0.7, 0.95, abs(dot(normalize(vNormal), normalize(vAxis))));
 float sAcross = sA.z;
+// Толщина плёнки покрытия (хромат) плавно гуляет пятнами: отсюда радужные переливы жёлтого цинка.
+float sFilm = clamp(0.5 + (sNoise(vMicroPos * 0.12 + 4.1) - 0.5) * 1.6 + (sNoise(vMicroPos * 0.5 + 11.7) - 0.5) * 0.4, 0.0, 1.0);
 `;
 
 // Наклон нормали по высоте микрорельефа через производные в экранном пространстве (как bump map).
@@ -129,6 +136,10 @@ const FRAME_TO = /* glsl */ `
 }
 `;
 
+// Без карты толщины three.js берёт максимум диапазона; берём точку диапазона по пятнам sFilm.
+const FILM_FROM = "material.iridescenceThickness = iridescenceThicknessMaximum;";
+const FILM_TO = "material.iridescenceThickness = mix(iridescenceThicknessMinimum, iridescenceThicknessMaximum, sFilm);";
+
 /** Чанк освещения с анизотропией по процессу поверхности. Бросает ошибку, если three.js изменил чанк. */
 export function patchedLightsChunk(): string {
   let chunk = THREE.ShaderChunk.lights_physical_fragment;
@@ -136,6 +147,8 @@ export function patchedLightsChunk(): string {
     if (!chunk.includes(from)) throw new Error(`three.js: в lights_physical_fragment нет «${from}»`);
   }
   chunk = chunk.replace(ANISO_FROM, ANISO_TO).replace(FRAME_FROM[0], FRAME_TO).replace(FRAME_FROM[1], "");
+  if (!chunk.includes(FILM_FROM)) throw new Error(`three.js: в lights_physical_fragment нет «${FILM_FROM}»`);
+  chunk = chunk.replace(FILM_FROM, FILM_TO);
   return chunk;
 }
 
@@ -145,11 +158,11 @@ export function patchShader(vertex: string, fragment: string): { vertex: string;
     if (!src.includes(from)) throw new Error(`three.js: в шейдере нет ${from}`);
     return src.replace(from, to);
   };
-  let v = swap(vertex, "#include <common>", "#include <common>\nattribute float surface;\nvarying vec3 vMicroPos;\nvarying float vSurf;\nvarying vec3 vCirc;");
+  let v = swap(vertex, "#include <common>", "#include <common>\nattribute float surface;\nvarying vec3 vMicroPos;\nvarying float vSurf;\nvarying vec3 vCirc;\nvarying vec3 vAxis;");
   v = swap(
     v,
     "#include <begin_vertex>",
-    "#include <begin_vertex>\nvMicroPos = position;\nvSurf = surface;\nvCirc = (modelViewMatrix * vec4(-position.y, position.x, 0.0, 0.0)).xyz;"
+    "#include <begin_vertex>\nvMicroPos = position;\nvSurf = surface;\nvCirc = (modelViewMatrix * vec4(-position.y, position.x, 0.0, 0.0)).xyz;\nvAxis = (modelViewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz;"
   );
   let f = swap(fragment, "#include <common>", "#include <common>\n" + COMMON_GLSL);
   f = swap(f, "#include <roughnessmap_fragment>", ROUGHNESS_GLSL);

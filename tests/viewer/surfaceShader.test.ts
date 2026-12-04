@@ -18,6 +18,16 @@ describe("шейдер микрорельефа", () => {
     expect(fragment).not.toContain("vec2 anisotropyV = anisotropyVector;");
     expect(fragment).not.toContain("tbn[ 1 ] * anisotropyV.x");
     expect(vertex).toContain("vCirc =");
+    expect(vertex).toContain("vAxis =");
+    // Толщина плёнки хромата по пятнам, а не максимум диапазона.
+    expect(fragment).toContain("mix(iridescenceThicknessMinimum, iridescenceThicknessMaximum, sFilm)");
+    expect(fragment).not.toContain("material.iridescenceThickness = iridescenceThicknessMaximum;");
+  });
+
+  it("анизотропия поперёк окружности мала: иначе цилиндр отражает одну точку и становится плоским", () => {
+    for (const [name, look] of Object.entries(PROCESS_LOOKS)) {
+      if (look.across === "circumference") expect(look.aniso, name).toBeLessThanOrEqual(0.12);
+    }
   });
 
   it("у каждого процесса есть внешний вид, таблица занимает все слоты", () => {

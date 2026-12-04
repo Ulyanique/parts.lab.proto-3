@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { disposeObject } from "@/viewer/core/disposeObject";
 import { createEnvironment, type PmremLike } from "@/viewer/environment/createEnvironment";
-import { buildStudio } from "@/viewer/environment/studio";
+import { buildStudio, STUDIO_DOME } from "@/viewer/environment/studio";
 
 /** Сколько раз освобождён каждый ресурс сцены. */
 function trackDisposals(root: THREE.Object3D): Map<object, number> {
@@ -66,6 +66,23 @@ describe("createEnvironment", () => {
   it("студия собирается из сеток с собственными ресурсами", () => {
     const studio = buildStudio();
     expect(trackDisposals(studio).size).toBeGreaterThan(10);
+    disposeObject(studio);
+  });
+
+  it("студия мягкая: софтбоксы ярче фона не более чем в 20 раз, вертикальные панели уходят ниже горизонта", () => {
+    const studio = buildStudio();
+    const horizon = Math.max(...STUDIO_DOME.horizon);
+    const boxes = studio.children.filter(
+      (o): o is THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial> => o instanceof THREE.Mesh && o.geometry instanceof THREE.PlaneGeometry,
+    );
+    expect(boxes.length).toBeGreaterThan(5);
+    for (const b of boxes) {
+      const c = b.material.uniforms.uColor.value as THREE.Color;
+      expect(Math.max(c.r, c.g, c.b) / horizon).toBeLessThanOrEqual(20);
+    }
+    // Камера смотрит сверху: вертикальная стенка отражает направление вниз, там тоже нужны блики.
+    const low = boxes.filter((b) => b.position.y - b.geometry.parameters.height / 2 < -15);
+    expect(low.length).toBeGreaterThanOrEqual(4);
     disposeObject(studio);
   });
 });

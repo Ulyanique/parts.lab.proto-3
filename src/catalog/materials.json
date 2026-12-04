@@ -13,14 +13,14 @@
   "zinc_yellow": {
     "name": "Сталь, цинк жёлтый (хромат)",
     "density": 7850,
-    "color": "#d6b04a",
+    "color": "#cdb56e",
     "metalness": 1.0,
     "roughness": 0.27,
     "clearcoat": 0.2,
     "clearcoatRoughness": 0.3,
-    "iridescence": 0.35,
+    "iridescence": 0.5,
     "iridescenceIOR": 1.5,
-    "iridescenceThickness": [180, 520],
+    "iridescenceThickness": [300, 420],
     "micro": {"scale": 22, "bump": 0.004, "rough": 0.08, "mottle": 2.42, "mottleAmp": 0.054, "tint": 0.05},
     "cover": 0.6
   },
@@ -65,7 +65,7 @@
   "brass": {
     "name": "Латунь Л63",
     "density": 8440,
-    "color": "#e3b660",
+    "color": "#d9bf7c",
     "metalness": 1.0,
     "roughness": 0.22,
     "micro": {"scale": 36, "bump": 0.0025, "rough": 0.06, "mottle": 4.84, "mottleAmp": 0.023, "tint": 0.015},
@@ -74,7 +74,7 @@
   "bearing": {
     "name": "Подшипниковая сталь ШХ15 (100Cr6)",
     "density": 7830,
-    "color": "#cdd0d4",
+    "color": "#bcc0c4",
     "metalness": 1.0,
     "roughness": 0.26,
     "micro": {"scale": 60, "bump": 0.0008, "rough": 0.025, "mottle": 4, "mottleAmp": 0.015},
