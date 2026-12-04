@@ -2,7 +2,7 @@
  "schema": "labs.drive-snapshot/1",
  "folderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
  "complete": true,
- "observedAt": "2026-12-04T15:20:00Z",
+ "observedAt": "2026-12-04T17:15:00Z",
  "files": [
   {
    "id": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
@@ -35,7 +35,7 @@
    "id": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
    "name": "EXCHANGE.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "422a7159fc87dc410499792072997287",
+   "md5Checksum": "50051278338c12ba22ff24543bafd061",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -53,7 +53,7 @@
    "id": "1dBCtVZ3ctWJsoPLxNPzl96s7lmvSV1Pk",
    "name": "IDEAS.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "3cd91c24269a1e00de770da36ba50f62",
+   "md5Checksum": "34e9c8f6deffa69ba9f613f432012b66",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -86,46 +86,10 @@
    ]
   },
   {
-   "id": "1mhoJD_Wxq-oqn6hO1gcVC-nqRw9zw1fX",
-   "name": "parts-cage-audit-2026-12-03.md",
-   "mimeType": "text/markdown",
-   "md5Checksum": "c6a3dffbe1364455294c009accb3b8bf",
-   "parents": [
-    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
-   ]
-  },
-  {
-   "id": "18UclGgLVNnkjRKF8ZSTvEuChMyaXrPxE",
-   "name": "parts-proto-1-cage-worker-2026-12-03.md",
-   "mimeType": "text/markdown",
-   "md5Checksum": "2398a5d66dfb579cc669ab0a27b9140a",
-   "parents": [
-    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
-   ]
-  },
-  {
-   "id": "1T0N_ptWWpCPt-CijRNPJQTibk_g-oCTf",
-   "name": "parts-proto-1-independent-cage-and-sync.md",
-   "mimeType": "text/markdown",
-   "md5Checksum": "6c7aace940b622131e1d6db11cd9277d",
-   "parents": [
-    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
-   ]
-  },
-  {
-   "id": "1DiFhbHbTOpAxJpfS2osljIBBs_cMSm-M",
-   "name": "parts-proto-2-labs-sync-2026-12-04.md",
-   "mimeType": "text/markdown",
-   "md5Checksum": "4fff38e5fbd78e2a46e664c1e1a7e578",
-   "parents": [
-    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
-   ]
-  },
-  {
    "id": "14qAYEMp-n_a9Kt0VQQfFxlfBMyXPyQWx",
    "name": "PRACTICES.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "c6d796e60b6309b3fa5e7131caee2402",
+   "md5Checksum": "912513d7db4f8b0cf28ca62ac4e3e526",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -176,15 +140,6 @@
    ]
   },
   {
-   "id": "1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6",
-   "name": "standards",
-   "mimeType": "application/vnd.google-apps.folder",
-   "md5Checksum": null,
-   "parents": [
-    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
-   ]
-  },
-  {
    "id": "1DZhMLwo0v4qSdcgP1ejEjaGa8znCsDgF",
    "name": "SYNC-TOOL.md",
    "mimeType": "text/markdown",
@@ -221,10 +176,72 @@
    ]
   },
   {
+   "id": "1mhoJD_Wxq-oqn6hO1gcVC-nqRw9zw1fX",
+   "name": "parts-cage-audit-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "c6a3dffbe1364455294c009accb3b8bf",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
    "id": "15-yq2DwqBjkgf6QBM713BNtF8gL41L6T",
    "name": "parts-proto-1-bearing-export-verification.md",
    "mimeType": "text/markdown",
    "md5Checksum": "dcddebd6df57d0254373ba988631902d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "18UclGgLVNnkjRKF8ZSTvEuChMyaXrPxE",
+   "name": "parts-proto-1-cage-worker-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "2398a5d66dfb579cc669ab0a27b9140a",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1T0N_ptWWpCPt-CijRNPJQTibk_g-oCTf",
+   "name": "parts-proto-1-independent-cage-and-sync.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "6c7aace940b622131e1d6db11cd9277d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "17g34A7h7q9j0GzgkWRXu1um4tw-cCnSh",
+   "name": "parts-proto-2-conformance-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "f8b7fd7941acb8ea2373343441b12fef",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "137GKNAT8vWh_RUzbEz5mgk1QbRYWn5A2",
+   "name": "parts-proto-2-independent-bearings-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "4caca037444062970f33dee56ca81a69",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1DiFhbHbTOpAxJpfS2osljIBBs_cMSm-M",
+   "name": "parts-proto-2-labs-sync-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "4fff38e5fbd78e2a46e664c1e1a7e578",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6",
+   "name": "standards",
+   "mimeType": "application/vnd.google-apps.folder",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]

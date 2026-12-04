@@ -84,12 +84,14 @@ export function checkTokens(page: Page, spec: TokenSpec, touch: boolean): Promis
       const radii = new Map<string, string>();
       const heights = new Map<string, string>();
       for (const el of document.querySelectorAll("body *")) {
+        // svg/canvas — графика; [data-content-color] — фон из данных (образец материала), не из темы.
         if (el.closest("svg") || el.tagName === "CANVAS") continue;
+        const content = el.hasAttribute("data-content-color");
         const r = el.getBoundingClientRect();
         const cs = getComputedStyle(el);
         if (r.width === 0 || r.height === 0 || cs.visibility === "hidden" || cs.display === "none" || el.closest("[inert]")) continue;
         const ownText = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim());
-        const probes: [string, string][] = [["background-color", cs.backgroundColor]];
+        const probes: [string, string][] = content ? [] : [["background-color", cs.backgroundColor]];
         if (ownText) probes.push(["color", cs.color]);
         for (const side of ["top", "right", "bottom", "left"] as const) {
           if (parseFloat(cs.getPropertyValue(`border-${side}-width`)) > 0 && cs.getPropertyValue(`border-${side}-style`) !== "none") {
@@ -152,16 +154,30 @@ export const BASELINE_DIR = join(root, "tests/visual-baseline");
 /** Доля отличающихся пикселей интерфейса, после которой снимок считается изменённым. */
 export const MAX_DIFF_SHARE = 0.002;
 
-export type BaselineResult = { status: "ok" | "updated" | "created"; share: number } | { status: "changed"; share: number; diff: string };
+export type BaselineResult =
+  | { status: "ok" | "updated" | "created" | "missing"; share: number }
+  | { status: "changed"; share: number; diff: string };
+
+/**
+ * Режим эталонов: `compare` — только сравнить, отсутствующий эталон — провал (CI: эталон
+ * обязан быть в репозитории, иначе проверка молча «создаёт» его и ничего не сравнивает);
+ * `create` — создать недостающие (локально); `update` — перезаписать все. Приём parts.lab.proto-2.
+ */
+export type BaselineMode = "compare" | "create" | "update";
 
 /**
  * Снимок без сцены WebGL сравнивается с эталоном tests/visual-baseline/<name>.png.
  * `update` — перезаписать эталон (после намеренного изменения интерфейса).
  */
-export async function compareBaseline(page: Page, name: string, outDir: string, update: boolean): Promise<BaselineResult> {
+export async function compareBaseline(page: Page, name: string, outDir: string, mode: BaselineMode): Promise<BaselineResult> {
   // Градиент фона вьюпорта — часть сцены и плохо сжимается в PNG; в эталоне он заменён ровным цветом.
+  // [data-volatile] — значения, которые меняются от запуска к запуску (время построения).
   const style = await page.addStyleTag({
-    content: "canvas { visibility: hidden !important } .viewport-bg { background: var(--lab-color-viewport-mid) !important }",
+    content: [
+      "[data-viewport-state] canvas { visibility: hidden !important }",
+      "[data-viewport-state] { background: var(--lab-color-viewport-mid) !important }",
+      "[data-volatile] { visibility: hidden !important }",
+    ].join("\n"),
   });
   // Каретка и анимации не должны попадать в эталон.
   const calm = await page.addStyleTag({ content: "*, *::before, *::after { caret-color: transparent !important; transition: none !important; animation: none !important }" });
@@ -169,11 +185,12 @@ export async function compareBaseline(page: Page, name: string, outDir: string, 
   await page.evaluate((a: Element, b: Element) => (a.remove(), b.remove()), style, calm);
 
   const file = join(BASELINE_DIR, `${name}.png`);
-  if (update || !existsSync(file)) {
+  if (mode === "update" || (mode === "create" && !existsSync(file))) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, PNG.sync.write(shot));
-    return { status: update ? "updated" : "created", share: 0 };
+    return { status: mode === "update" ? "updated" : "created", share: 0 };
   }
+  if (!existsSync(file)) return { status: "missing", share: 0 };
   const base = PNG.sync.read(readFileSync(file));
   if (base.width !== shot.width || base.height !== shot.height) {
     return { status: "changed", share: 1, diff: `размер ${shot.width}×${shot.height} вместо ${base.width}×${base.height}` };

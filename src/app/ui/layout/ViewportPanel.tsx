@@ -17,10 +17,12 @@ export function ViewportPanel({ viewerRef }: ViewportPanelProps) {
   const part = usePart();
   const report = model?.report;
   const busy = status === "pending" || status === "building";
-  const stats = report && model ? `${fmtInt(report.triangles)}${NBSP}треуг.  ·  ${fmtMassText(report.mass)}  ·  ${fmtDuration(model.ms)}` : "";
+  const stats = report ? `${fmtInt(report.triangles)}${NBSP}треуг.  ·  ${fmtMassText(report.mass)}` : "";
+  // Состояние сцены для автоматических проверок (LABS QA-06): ждать «ready», а не текст индикатора.
+  const state = error ? "error" : busy || !model ? "busy" : "ready";
 
   return (
-    <main className="relative min-h-0 min-w-0 viewport-bg">
+    <main className="relative min-h-0 min-w-0 viewport-bg" data-viewport-state={state}>
       <Viewport viewerRef={viewerRef} />
 
       {/* Подписи: на узком экране — одним столбцом слева, на широком — по углам. */}
@@ -31,12 +33,19 @@ export function ViewportPanel({ viewerRef }: ViewportPanelProps) {
         </div>
         <div className="flex flex-col gap-0.5 md:items-end">
           {busy && <div className="tracking-label text-accent blink">ПОСТРОЕНИЕ…</div>}
-          <div className="text-ink-faint">{stats}</div>
+          <div className="whitespace-pre text-ink-faint">
+            {stats}
+            {/* Время построения меняется от запуска к запуску — эталон снимка его не видит (data-volatile). */}
+            {model && <span data-volatile="">{`  ·  ${fmtDuration(model.ms)}`}</span>}
+          </div>
         </div>
       </div>
 
       {error && (
-        <div className="absolute bottom-28 left-3 right-3 border border-danger/60 bg-scrim px-3 py-2 font-mono text-small text-danger md:bottom-14 md:left-4 md:right-4">
+        <div
+          role="alert"
+          className="absolute bottom-28 left-3 right-3 border border-danger/60 bg-scrim px-3 py-2 font-mono text-small text-danger md:bottom-14 md:left-4 md:right-4"
+        >
           {error}
         </div>
       )}

@@ -17,12 +17,13 @@
  * Код выхода ненулевой, если хоть одна проверка не прошла.
  *
  *   npm run visual -- --update-baseline        # перезаписать эталоны после намеренного изменения UI
+ *   CI=1 npm run visual                        # отсутствующий эталон — провал, а не «создан»
  */
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { preview } from "vite";
 import type { Page } from "puppeteer-core";
-import { checkA11y, checkTokens, compareBaseline, tokenSpec } from "./visualChecks";
+import { checkA11y, checkTokens, compareBaseline, tokenSpec, type BaselineMode } from "./visualChecks";
 
 // Вне AWS Lambda пакет не распаковывает свои библиотеки (libnspr4 и др.), пока не увидит
 // переменную среды Lambda. Задаётся до импорта пакета.
@@ -96,7 +97,7 @@ async function modelPixels(page: Page): Promise<number | null> {
 const outIndex = process.argv.indexOf("--out");
 const outDir = outIndex > 0 ? process.argv[outIndex + 1] : join(import.meta.dirname, "..", ".visual");
 mkdirSync(outDir, { recursive: true });
-const updateBaseline = process.argv.includes("--update-baseline");
+const baselineMode: BaselineMode = process.argv.includes("--update-baseline") ? "update" : process.env.CI ? "compare" : "create";
 
 const server = await preview({ preview: { port: 0, host: "127.0.0.1" }, logLevel: "silent" });
 const url = server.resolvedUrls?.local[0];
@@ -122,8 +123,11 @@ try {
     });
     await page.setViewport({ width: screen.width, height: screen.height, hasTouch: screen.touch, isMobile: screen.touch });
     await page.goto(url, { waitUntil: "networkidle0" });
-    // Ждём первую модель: исчезает индикатор построения.
-    await page.waitForFunction(() => !document.body.textContent?.includes("ПОСТРОЕНИЕ"), { timeout: 30_000 }).catch(() => {});
+    // Ждём первую модель: вьюпорт сообщает состояние атрибутом (ready / error), а не текстом индикатора.
+    const settled = await page
+      .waitForSelector('[data-viewport-state="ready"], [data-viewport-state="error"]', { timeout: 30_000 })
+      .then(() => page.evaluate(() => document.querySelector("[data-viewport-state]")?.getAttribute("data-viewport-state")))
+      .catch(() => "timeout");
     await new Promise((r) => setTimeout(r, 500));
     await page.screenshot({ path: join(outDir, `${screen.name}.png`) });
 
@@ -156,7 +160,7 @@ try {
     const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
     const tokens = await checkTokens(page, tokenSpec(screen.theme ?? "dark"), screen.touch);
     const a11y = await checkA11y(page);
-    const baseline = await compareBaseline(page, screen.name, outDir, updateBaseline);
+    const baseline = await compareBaseline(page, screen.name, outDir, baselineMode);
 
     let keys: string[] = [];
     if (screen.keys) {
@@ -170,6 +174,8 @@ try {
 
     const problems = [
       ...errors.map((e) => `ошибка на странице: ${e}`),
+      ...(settled === "ready" ? [] : [`сцена не готова: data-viewport-state = ${settled}`]),
+      ...(baseline.status === "missing" ? [`нет эталона tests/visual-baseline/${screen.name}.png (CI); создать — npm run visual без CI`] : []),
       ...(report.canvas ? [] : ["сцена не отрисована"]),
       ...(pixels === null || pixels >= MIN_MODEL_SHARE
         ? []
@@ -187,7 +193,7 @@ try {
         ? [`интерфейс отличается от эталона на ${(baseline.share * 100).toFixed(2)} % (${baseline.diff}); если так и задумано — npm run visual -- --update-baseline`]
         : []),
     ];
-    const base = baseline.status === "ok" ? `, эталон ${(baseline.share * 100).toFixed(2)} %` : baseline.status === "changed" ? "" : `, эталон ${baseline.status === "created" ? "создан" : "обновлён"}`;
+    const base = baseline.status === "ok" ? `, эталон ${(baseline.share * 100).toFixed(2)} %` : baseline.status === "changed" || baseline.status === "missing" ? "" : `, эталон ${baseline.status === "created" ? "создан" : "обновлён"}`;
     const share = pixels === null ? "" : ` (детали модели — ${(pixels * 100).toFixed(1)} % центра${base})`;
     console.log(`${problems.length ? "✗" : "✓"} ${screen.name}${share}${problems.map((p) => `\n    ${p}`).join("")}`);
     failures.push(...problems.map((p) => `${screen.name}: ${p}`));

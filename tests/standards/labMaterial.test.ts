@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import Ajv from "ajv";
 import { describe, expect, it } from "vitest";
 import { BASE_CATALOG } from "@/catalog";
-import { fromLabMaterial, parseLabMaterial, toLabMaterial } from "@/catalog/labMaterial";
+import { fromLabMaterial, parseLabMaterial, SHARED_DIALECT, toLabMaterial } from "@/catalog/labMaterial";
 
 const schema = JSON.parse(readFileSync("standards/schemas/lab-material.schema.json", "utf8"));
 const validate = new Ajv({ strict: false }).compile(schema);
@@ -72,6 +72,23 @@ describe("lab.material/1 (LABS MT-10 … MT-15)", () => {
     if (!r.ok) return;
     expect(r.def).toMatchObject({ color: "#cdb56e", metalness: 1, roughness: 0.27, density: 7850, iridescenceThickness: [300, 420] });
     expect(r.losses.join(" ")).toContain("parts-lab.proto-4/material");
+  });
+
+  it("общий диалект parts-lab/material (LABS-023) читается без потерь, как родной", () => {
+    const doc = structuredClone(toLabMaterial("zinc", BASE_CATALOG.materials.zinc));
+    doc.native!.dialect = SHARED_DIALECT;
+    doc.source = { project: "parts.lab.proto-2" };
+    expect(validate(doc), JSON.stringify(validate.errors)).toBe(true);
+    const r = fromLabMaterial(doc);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.losses).toEqual([]);
+    expect(r.def).toEqual(BASE_CATALOG.materials.zinc);
+    // Те же правила, что у родного: без engineering схема и читатель отклоняют документ одинаково.
+    const bare = structuredClone(doc);
+    delete bare.engineering;
+    expect(validate(bare)).toBe(false);
+    expect(fromLabMaterial(bare).ok).toBe(false);
   });
 
   it("родной документ, расходящийся с переносимыми секциями, отклоняется (7.85 против 7850)", () => {

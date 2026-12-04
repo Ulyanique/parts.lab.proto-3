@@ -71,6 +71,7 @@
 | --- | --- | --- | --- |
 | `parts-lab.proto-4/material` | `MaterialDef` proto-4 (плотность в кг/м³) | parts.lab.proto-4 | через `appearance` и `engineering` |
 | `parts-lab.proto-3/material` | `MaterialDef` proto-3 (+ `uv`) | parts.lab.proto-3 | без потерь |
+| `parts-lab/material` | общий `MaterialDef` parts.lab (= proto-3, LABS-023) | proto-2, proto-3 — после регистрации у proto-4 | без потерь |
 | `matgen/graph` | граф mat.lab.proto-1 | mat.lab.proto-1 | только `appearance` |
 | `procmat/graph` | граф mat.lab.proto-2 | mat.lab.proto-2 | только `appearance` |
 

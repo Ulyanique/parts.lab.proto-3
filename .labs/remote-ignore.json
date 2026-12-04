@@ -36,6 +36,21 @@
       "driveId": "1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6",
       "name": "standards",
       "reason": "подпапка нормативного пакета: сверяется с standards/ по manifest.json, не с shared/"
+    },
+    {
+      "driveId": "137GKNAT8vWh_RUzbEz5mgk1QbRYWn5A2",
+      "name": "parts-proto-2-independent-bearings-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "17g34A7h7q9j0GzgkWRXu1um4tw-cCnSh",
+      "name": "parts-proto-2-conformance-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1Rt3k8myjbMY0tusasTBagY67C9kfEPGu",
+      "name": "parts-proto-3-assembly-integrity-2026-12-04.md",
+      "reason": "отчёт обмена proto-3 (итерация 15): читается, но не зеркалируется (standards/README.md)"
     }
   ]
 }

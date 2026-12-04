@@ -74,6 +74,8 @@
     "tsh": "max(0.3,0.035*B)",
     "tse": "max(0.3,0.03*B)",
     "tcl": "max(shield*(0.3+tsh), seal*(0.25+2.2*tse))",
+    "gr": "0.5",
+    "gz": "max(shield*(0.4+tsh), seal*(0.35+2*tse))",
     "czt": "min(0.72*Dw, B/2-tcl-0.3)",
     "cw": "0.22*Dw"
   },
@@ -100,12 +102,20 @@
             { "arc": { "c": ["rci", "B/2"], "r": "ri", "a0": "180-deg(beta)", "a1": "180+deg(beta)", "n": 16 } },
             ["rsi", 0, "rr"]
           ] } ] },
-    { "name": "Наружное кольцо", "explode": [0, 0, "1.6*B"], "solids": [
+    { "name": "Наружное кольцо", "if": "shield+seal==0", "explode": [0, 0, "1.6*B"], "solids": [
         { "name": "Наружное кольцо", "op": "revolve", "surface": "ground", "material": "bearing",
           "profile": [
             ["D/2", 0, "rr"], ["D/2", "B", "rr"], ["rso", "B", "rr"],
             { "arc": { "c": ["rco", "B/2"], "r": "ri", "a0": "deg(beta)", "a1": "-deg(beta)", "n": 16 } },
             ["rso", 0, "rr"]
+          ] } ] },
+    { "name": "Наружное кольцо", "if": "shield+seal>0", "explode": [0, 0, "1.6*B"], "solids": [
+        { "name": "Наружное кольцо", "op": "revolve", "surface": "ground", "material": "bearing",
+          "profile": [
+            ["D/2", 0, "rr"], ["D/2", "B", "rr"],
+            ["rso+gr", "B"], ["rso+gr", "B-gz"], ["rso", "B-gz"],
+            { "arc": { "c": ["rco", "B/2"], "r": "ri", "a0": "deg(beta)", "a1": "-deg(beta)", "n": 16 } },
+            ["rso", "gz"], ["rso+gr", "gz"], ["rso+gr", 0]
           ] } ] },
     { "ref": "ball", "name": "Шарик", "args": { "Dw": "Dw", "mat": "'bearing'" },
       "at": ["Dpw/2", 0, "B/2"], "pattern": { "type": "polar", "count": "Z", "axis": "z" } },
@@ -135,16 +145,16 @@
           "profile": [
             ["rso+0.45", "B-0.25"], ["rso+0.45", "B-0.25-2*tse"],
             ["rso-0.3", "B-0.25-1.3*tse"], ["(rsi+rso)/2", "B-0.25-tse"],
-            ["rsi+0.5", "B-0.25-1.8*tse"], ["rsi-0.04", "B-0.25-1.6*tse"],
-            ["rsi-0.04", "B-0.25-0.3*tse"], ["rsi+0.4", "B-0.25"]
+            ["rsi+0.5", "B-0.25-1.8*tse"], ["rsi+0.02", "B-0.25-1.6*tse"],
+            ["rsi+0.02", "B-0.25-0.3*tse"], ["rsi+0.4", "B-0.25"]
           ] } ] },
     { "name": "Уплотнение", "if": "seal>0", "at": [0, 0, "B"], "rot": [180, 0, 0], "explode": [0, 0, "-0.55*B"], "solids": [
         { "name": "Уплотнение", "op": "revolve", "surface": "molded", "material": "rubber", "seg": 128,
           "profile": [
             ["rso+0.45", "B-0.25"], ["rso+0.45", "B-0.25-2*tse"],
             ["rso-0.3", "B-0.25-1.3*tse"], ["(rsi+rso)/2", "B-0.25-tse"],
-            ["rsi+0.5", "B-0.25-1.8*tse"], ["rsi-0.04", "B-0.25-1.6*tse"],
-            ["rsi-0.04", "B-0.25-0.3*tse"], ["rsi+0.4", "B-0.25"]
+            ["rsi+0.5", "B-0.25-1.8*tse"], ["rsi+0.02", "B-0.25-1.6*tse"],
+            ["rsi+0.02", "B-0.25-0.3*tse"], ["rsi+0.4", "B-0.25"]
           ] } ] }
   ]
 }

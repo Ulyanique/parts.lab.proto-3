@@ -20,8 +20,17 @@ import type { MaterialDef } from "@/engine";
 
 export const LAB_MATERIAL = "lab.material/1";
 export const NATIVE_DIALECT = "parts-lab.proto-3/material";
+/**
+ * Общий диалект parts.lab (LABS-023, предложение proto-2): тот же `MaterialDef`, что у proto-2 и proto-3,
+ * под одним именем вместо имени на каждый проект. Читается без потерь уже сейчас; экспорт переходит на него,
+ * когда диалект появится в реестре владельца оболочки (proto-4, набор `material-v1`) — иначе наш файл
+ * отклонят читатели, которые его ещё не знают (MT-15: неизвестный диалект отклоняется).
+ */
+export const SHARED_DIALECT = "parts-lab/material";
 /** Диалекты реестра LABS (MT-15). Неизвестный диалект отклоняется. */
-export const DIALECTS = ["parts-lab.proto-4/material", NATIVE_DIALECT, "matgen/graph", "procmat/graph"] as const;
+export const DIALECTS = ["parts-lab.proto-4/material", NATIVE_DIALECT, SHARED_DIALECT, "matgen/graph", "procmat/graph"] as const;
+/** Диалекты, документ которых — наш `MaterialDef` целиком: читаются без потерь. */
+const LOSSLESS: ReadonlySet<string> = new Set([NATIVE_DIALECT, SHARED_DIALECT]);
 
 /** Лимиты разбора, как в proto-4: размер, глубина, число значений (LABS ST-22). */
 export const MATERIAL_LIMITS = { bytes: 500_000, depth: 48, items: 50_000 } as const;
@@ -91,6 +100,7 @@ const native4DocSchema = z.strictObject({
 /** Диалекты с описанным родным документом: для них схема требует и appearance, и engineering. */
 const NATIVE_DOCS: Partial<Record<(typeof DIALECTS)[number], z.ZodType<Record<string, unknown>>>> = {
   [NATIVE_DIALECT]: nativeDocSchema,
+  [SHARED_DIALECT]: nativeDocSchema,
   "parts-lab.proto-4/material": native4DocSchema,
 };
 
@@ -226,7 +236,7 @@ export function fromLabMaterial(input: unknown): FromLabResult {
     // Родной документ и переносимые секции должны говорить одно и то же.
     const conflict = nativeConflict(doc, nd.data);
     if (conflict) return fail(conflict);
-    if (native.dialect === NATIVE_DIALECT) return { ok: true, id: doc.id, def: nd.data as MaterialDef, doc, losses: [] };
+    if (LOSSLESS.has(native.dialect)) return { ok: true, id: doc.id, def: nd.data as MaterialDef, doc, losses: [] };
   }
 
   if (!appearance) return fail(`диалект ${native?.dialect} без appearance: нужен адаптер графа`);
