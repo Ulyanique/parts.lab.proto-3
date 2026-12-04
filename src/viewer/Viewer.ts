@@ -4,6 +4,7 @@ import { CameraRig } from "./camera/CameraRig";
 import type { ViewName } from "./camera/views";
 import { createRenderer } from "./core/createRenderer";
 import { observeSize } from "./core/observeSize";
+import { PostPipeline } from "./core/PostPipeline";
 import { RenderLoop } from "./core/RenderLoop";
 import { disposeObject } from "./core/disposeObject";
 import { createEnvironment } from "./environment/createEnvironment";
@@ -26,6 +27,7 @@ export class Viewer {
   private readonly ground: THREE.Mesh;
   private readonly env: THREE.WebGLRenderTarget;
   private readonly loop: RenderLoop;
+  private readonly post: PostPipeline;
   private readonly stopObserving: () => void;
   private radius = 30;
   private lastRadius = 0;
@@ -44,6 +46,7 @@ export class Viewer {
     this.ground = createGround();
     this.stage = new ModelStage(this.lib);
     this.scene.add(this.lights.key, this.lights.key.target, this.lights.top, this.lights.top.target, this.ground, this.stage.stage);
+    this.post = new PostPipeline(this.renderer, this.scene, this.rig.camera);
 
     this.stopObserving = observeSize(container, (w, h) => this.resize(w, h));
   }
@@ -61,6 +64,7 @@ export class Viewer {
     this.radius = this.lastRadius = metrics.radius;
     fitGround(this.ground, metrics.radius);
     fitLights(this.lights, metrics.radius, metrics.height);
+    this.post.fit(metrics.radius);
     this.rig.fitLimits(metrics.radius);
     if (keepCamera) this.rig.retarget(metrics.target);
     else this.rig.setView("iso", metrics.radius, metrics.target);
@@ -81,6 +85,7 @@ export class Viewer {
 
   setWireframe(on: boolean): void {
     this.lib.setWireframe(on);
+    this.post.setEnabled(!on);
     this.loop.request();
   }
 
@@ -96,7 +101,7 @@ export class Viewer {
 
   /** Снимок текущего кадра в PNG (data URL). */
   snapshot(): string {
-    this.renderer.render(this.scene, this.rig.camera);
+    this.post.render();
     return this.renderer.domElement.toDataURL("image/png");
   }
 
@@ -109,6 +114,7 @@ export class Viewer {
     this.rig.dispose();
     this.stage.dispose();
     this.lib.dispose();
+    this.post.dispose();
     this.scene.environment = null;
     this.env.dispose();
     disposeObject(this.ground);
@@ -122,6 +128,7 @@ export class Viewer {
 
   private resize(width: number, height: number): void {
     this.renderer.setSize(width, height, false);
+    this.post.setSize(width, height);
     this.rig.setAspect(width, height);
     this.loop.request();
   }
@@ -133,7 +140,7 @@ export class Viewer {
 
   private renderFrame = (): void => {
     const moving = this.rig.update();
-    this.renderer.render(this.scene, this.rig.camera);
+    this.post.render();
     if (moving) this.loop.request();
   };
 }

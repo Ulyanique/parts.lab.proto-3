@@ -44,7 +44,8 @@ function physical(d: MaterialDef): THREE.MeshPhysicalMaterial {
     clearcoatRoughness: d.clearcoatRoughness ?? 0.1,
     iridescence: d.iridescence ?? 0,
     iridescenceIOR: d.iridescenceIOR ?? 1.3,
-    iridescenceThicknessRange: [tmin, tmax],
+    iridescenceThicknessMinimum: tmin,
+    iridescenceThicknessMaximum: tmax,
     envMapIntensity: 1,
   });
 }

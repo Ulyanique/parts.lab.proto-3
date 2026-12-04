@@ -6,7 +6,8 @@
  *   npm run visual -- --out /tmp/shots         # другой каталог
  *
  * Проверяется на каждом экране:
- *  - нет ошибок JavaScript на странице и ошибок компиляции шейдеров (console.error от three.js);
+ *  - нет ошибок JavaScript на странице, ошибок компиляции шейдеров (console.error от three.js)
+ *    и предупреждений three.js об устаревших свойствах;
  *  - сцена (canvas) отрисована и занимает место;
  *  - ни один видимый элемент не выходит за правый край экрана (нет горизонтальной прокрутки);
  *  - на сенсорных экранах видимые кнопки не ниже 44 px (зона касания).
@@ -59,6 +60,8 @@ try {
     // Ошибки компиляции шейдеров three.js не бросает, а пишет в console.error — ловим и их.
     page.on("console", (m) => {
       if (m.type() === "error" && /THREE|shader|WebGL/i.test(m.text())) errors.push(m.text().slice(0, 300));
+      // Устаревшие API three.js: сегодня предупреждение, в следующей версии — молча сломанный материал.
+      if (m.type() === "warn" && /THREE/.test(m.text()) && /deprecated|has been replaced|renamed/i.test(m.text())) errors.push(m.text().slice(0, 300));
     });
     await page.setViewport({ width: screen.width, height: screen.height, hasTouch: screen.touch, isMobile: screen.touch });
     await page.goto(url, { waitUntil: "networkidle0" });
