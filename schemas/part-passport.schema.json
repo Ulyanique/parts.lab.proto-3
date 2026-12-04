@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parts.lab/schemas/part-passport/v1.json",
+  "title": "Паспорт детали parts.lab",
+  "description": "Общие для всех репозиториев parts.lab поля описания детали: идентификатор, стандарты, отметка о сверке, примечания. Ровно один стандарт должен иметь rel «осн.»; это правило проверяется приложением и аудитом (в JSON Schema не выражается без потери читаемости).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "standards": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^(ISO|IEC|EN|EN ISO|DIN|DIN ISO|DIN EN|DIN EN ISO|ГОСТ|ГОСТ Р|ГОСТ ISO|ГОСТ Р ИСО|ASME|JIS) \\d+(\\.\\d+)?(-\\d+)*(:\\d{4})?( [A-Z])?$"
+          },
+          "rel": {
+            "type": "string",
+            "enum": [
+              "осн.",
+              "=",
+              "≈"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "rel"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "checked": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manual": {
+          "type": "string"
+        },
+        "ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "date",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "standards"
+  ],
+  "additionalProperties": {}
+}

@@ -25,3 +25,6 @@ Thumbs.db
 # Временные скрипты и снимки
 scripts/_*.ts
 *.log
+
+# Скриншоты визуальной проверки (npm run visual)
+.visual/

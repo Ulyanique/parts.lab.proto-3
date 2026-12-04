@@ -9,6 +9,7 @@ export const initialState: AppState = {
   query: "",
   tab: "params",
   view: { wire: false, rotate: false, explode: 0 },
+  panel: null,
 };
 
 /** Чистая функция обновления состояния рабочего места. */
@@ -17,7 +18,15 @@ export function reduce(state: AppState, action: Action): AppState {
     case "hydrate":
       return { ...state, ...action.state };
     case "selectPart":
-      return state.partId === action.id ? state : { ...state, partId: action.id };
+      // Выбор детали закрывает выдвижной каталог на узком экране.
+      if (state.partId === action.id) return state.panel === "catalog" ? { ...state, panel: null } : state;
+      return { ...state, partId: action.id, panel: state.panel === "catalog" ? null : state.panel };
+    case "openLink": {
+      const params = { ...state.params };
+      if (Object.keys(action.params).length) params[action.partId] = { ...action.params };
+      else delete params[action.partId];
+      return { ...state, partId: action.partId, params };
+    }
     case "setParam": {
       const current = state.params[action.partId] ?? {};
       if (current[action.paramId] === action.value) return state;
@@ -33,6 +42,8 @@ export function reduce(state: AppState, action: Action): AppState {
       return { ...state, query: action.query };
     case "setTab":
       return { ...state, tab: action.tab };
+    case "setPanel":
+      return state.panel === action.panel ? state : { ...state, panel: action.panel };
     case "setView":
       return { ...state, view: { ...state.view, ...action.view } };
     case "importParts": {

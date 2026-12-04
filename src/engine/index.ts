@@ -1,10 +1,11 @@
 // Публичный API движка. Внутренние модули импортируются только внутри слоя и в тестах.
-export { meshBuffers } from "./assembly";
+export { CONTACT_SHARE, findInterference, intersectionVolume, meshBuffers, worldBodies } from "./assembly";
+export type { Interference, WorldBody } from "./assembly";
 export { buildPart } from "./build";
 export { BuildError, errorMessage } from "./errors";
 export { ev, fmtNum, num } from "./expr";
-export { auditMesh, createManifoldKernel } from "./geometry";
-export type { BooleanKernel, BooleanMode, MeshAudit } from "./geometry";
+export { auditMesh, auditMeshData, countShells, createManifoldKernel, SURFACE_LABELS, SURFACE_PROCESSES, surfaceCode, surfaceProcess } from "./geometry";
+export type { BooleanKernel, BooleanMode, MeshAudit, SurfaceProcess, SurfaceRules } from "./geometry";
 export { describeParams, getRows, resolveParams } from "./params";
 export { buildScope } from "./scope";
 export type {
@@ -15,6 +16,7 @@ export type {
   BuildResult,
   Catalog,
   CheckDef,
+  CheckedInfo,
   ChildSpec,
   ClipDef,
   DimRow,
@@ -22,6 +24,7 @@ export type {
   ExprList,
   MaterialDef,
   MeshData,
+  MicroDef,
   OptionDef,
   ParamDef,
   ParamDesc,
@@ -35,6 +38,8 @@ export type {
   Scope,
   ShowItem,
   SolidSpec,
+  StandardRef,
+  StandardRel,
   UVMode,
   Vec3,
 } from "./types";

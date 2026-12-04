@@ -25,6 +25,7 @@ describe("построение деталей каталога", () => {
     ["iso4762", { size: "M8", l: 30 }],
     ["iso7089", { size: "M12" }],
     ["iso2338", { size: "8", l: 40 }],
+    ["iso8734", { dn: "20", l: 200, kind: "C1" }],
     ["iso773", { size: "8", l: 40 }],
     ["iso15_6000", { size: "6205" }],
     ["iso15_nu", { size: "NU206" }],
@@ -126,7 +127,11 @@ describe("замкнутость сеток", () => {
     ["iso4014", { size: "M12", l: 60 }],
     ["iso4032", { size: "M12" }],
     ["iso4762", { size: "M8", l: 30 }],
-  ])("%s: нет открытых рёбер", (id, params) => {
+    ["iso7089", { size: "M22" }],
+    ["iso7089", { size: "M27" }],
+    // Все детали каталога с параметрами по умолчанию.
+    ...Object.keys(BASE_CATALOG.parts).map((id) => [id, {}] as [string, Record<string, unknown>]),
+  ])("%s %j: сетка замкнута и согласованно ориентирована", (id, params) => {
     const r = build(id, params);
     for (const mesh of meshesOf(r.scene)) {
       const g = new THREE.BufferGeometry();
@@ -136,6 +141,41 @@ describe("замкнутость сеток", () => {
       expect(audit.openEdges, id).toBe(0);
       expect(audit.nonManifoldEdges, id).toBe(0);
       expect(audit.degenerate, id).toBe(0);
+      expect(audit.inconsistentWindingEdges, id).toBe(0);
+      expect(audit.duplicateTriangles, id).toBe(0);
+      expect(audit.invalid, id).toBe(0);
     }
+  });
+});
+
+describe("расширение каталога", () => {
+  it("шайба ISO 7089 M22: размеры из таблицы, объём кольца без фаски — верхняя граница", () => {
+    const r = build("iso7089", { size: "M22" });
+    expect(r.designation).toBe("Шайба M22 – 200HV ISO 7089");
+    const ring = (Math.PI / 4) * (39 ** 2 - 23 ** 2) * 3;
+    expect(r.volume).toBeLessThanOrEqual(ring + 1e-6);
+    expect(r.volume).toBeGreaterThan(ring * 0.97);
+  });
+});
+
+describe("DIN 934 против ISO 4032", () => {
+  it("M16 (равные s): разница объёмов = сечение гайки × разница высот", () => {
+    // Сечение: шестигранник s = 24 минус отверстие с резьбой (D₁ плюс половина профиля до D).
+    const hex = (Math.sqrt(3) / 2) * 24 ** 2;
+    const d1 = 16 - 1.0825 * 2;
+    const hole = (Math.PI / 4) * d1 ** 2 + ((Math.PI / 4) * (16 ** 2 - d1 ** 2)) / 2;
+    const iso = build("iso4032", { size: "M16" });
+    const din = build("din934", { size: "M16" });
+    const perMm = (iso.volume - din.volume) / (14.8 - 13);
+    expect(Math.abs(perMm / (hex - hole) - 1)).toBeLessThan(0.03);
+  });
+
+  it("M12: s = 19 по DIN, m = 10", () => {
+    const r = build("din934", { size: "M12" });
+    expect(r.designation).toBe("Гайка DIN 934 – M12 – 8");
+    const dim = (id: string) => r.dims.find((d) => d.id === id)?.value;
+    expect(dim("s")).toBe("19");
+    expect(dim("m")).toBe("10");
+    expect(r.warnings).toEqual([]);
   });
 });

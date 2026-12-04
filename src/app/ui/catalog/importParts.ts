@@ -11,6 +11,14 @@ function primitives(value: unknown): Record<string, any> | undefined {
   return out;
 }
 
+/** Наибольший размер импортируемого файла (LABS ST-22). */
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+
+/** Проверка размера до чтения файла: понятная ошибка вместо зависшей вкладки. */
+export function checkImportSize(bytes: number): string | null {
+  return bytes > MAX_IMPORT_BYTES ? `Импорт: файл больше ${MAX_IMPORT_BYTES / 1024 / 1024} МБ` : null;
+}
+
 /**
  * Разбор импортируемого файла: одна деталь или массив деталей. Описания проходят
  * проверку по схеме каталога; сохранённые параметры (`_params`) восстанавливаются.

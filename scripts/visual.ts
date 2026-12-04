@@ -1,0 +1,208 @@
+/**
+ * Визуальная проверка собранного приложения портативным Chromium (@sparticuz/chromium):
+ * скриншоты на типовых экранах и автоматические проверки раскладки.
+ *
+ *   npm run build && npm run visual            # скриншоты в .visual/ (не коммитятся)
+ *   npm run visual -- --out /tmp/shots         # другой каталог
+ *
+ * Проверяется на каждом экране:
+ *  - нет ошибок JavaScript на странице, ошибок компиляции шейдеров (console.error от three.js)
+ *    и предупреждений three.js об устаревших свойствах;
+ *  - сцена (canvas) отрисована и занимает место, в центре вьюпорта видна модель (локальные перепады яркости);
+ *  - ни один видимый элемент не выходит за правый край экрана (нет горизонтальной прокрутки);
+ *  - на сенсорных экранах видимые кнопки не ниже 44 px (зона касания);
+ *  - доступность по axe-core (WCAG 2.1 A/AA, нарушения serious/critical);
+ *  - цвета, скругления и высоты кнопок — из токенов LABS (standards/tokens/tokens.json);
+ *  - интерфейс без сцены совпадает с эталоном tests/visual-baseline/ (pixelmatch).
+ * Код выхода ненулевой, если хоть одна проверка не прошла.
+ *
+ *   npm run visual -- --update-baseline        # перезаписать эталоны после намеренного изменения UI
+ *   CI=1 npm run visual                        # отсутствующий эталон — провал, а не «создан»
+ */
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { preview } from "vite";
+import type { Page } from "puppeteer-core";
+import { checkA11y, checkTokens, compareBaseline, tokenSpec, type BaselineMode } from "./visualChecks";
+
+// Вне AWS Lambda пакет не распаковывает свои библиотеки (libnspr4 и др.), пока не увидит
+// переменную среды Lambda. Задаётся до импорта пакета.
+process.env.AWS_LAMBDA_JS_RUNTIME ??= "nodejs22.x";
+const { default: chromium } = await import("@sparticuz/chromium");
+const { default: puppeteer } = await import("puppeteer-core");
+
+interface Screen {
+  name: string;
+  width: number;
+  height: number;
+  touch: boolean;
+  /** Тема LABS (UI-02); по умолчанию тёмная. Обе темы проверяются на узком и широком экране (QA-03). */
+  theme?: "dark" | "light";
+  /** Проверить горячие клавиши: `?` открывает справку, Esc закрывает (UI-42). */
+  keys?: boolean;
+}
+
+const SCREENS: Screen[] = [
+  { name: "phone-360x780", width: 360, height: 780, touch: true },
+  { name: "phone-landscape-780x360", width: 780, height: 360, touch: true },
+  { name: "tablet-768x1024", width: 768, height: 1024, touch: true },
+  { name: "laptop-1024x768", width: 1024, height: 768, touch: false },
+  { name: "desktop-1440x900", width: 1440, height: 900, touch: false, keys: true },
+  { name: "desktop-1920x1080", width: 1920, height: 1080, touch: false },
+  { name: "light-phone-360x780", width: 360, height: 780, touch: true, theme: "light" },
+  { name: "light-desktop-1440x900", width: 1440, height: 900, touch: false, theme: "light" },
+];
+
+/** Минимальная доля «деталированных» пикселей в центре вьюпорта: иначе модель не нарисована. */
+const MIN_MODEL_SHARE = 0.01;
+
+/**
+ * Доля пикселей центральной трети canvas с заметным локальным перепадом яркости (края, грани, витки).
+ * Размер PNG (как в mat.lab.proto-2) не ловит пустую сцену с интерфейсом вокруг, а сравнение с цветом угла
+ * ошибается на градиентном фоне студии. Фон плавный: перепад между пикселями в 2 px у него почти нулевой,
+ * у модели — нет. Снимок области декодируется в самой странице (createImageBitmap), Node-зависимостей
+ * для PNG не нужно. `null` — canvas не найден (об этом сообщает другая проверка).
+ */
+async function modelPixels(page: Page): Promise<number | null> {
+  const box = await page.evaluate(() => {
+    const r = document.querySelector("canvas")?.getBoundingClientRect();
+    return r && r.width > 30 && r.height > 30 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
+  });
+  if (!box) return null;
+  const png = await page.screenshot({ clip: box, encoding: "base64" });
+  return page.evaluate(async (b64: string) => {
+    const blob = await (await fetch(`data:image/png;base64,${b64}`)).blob();
+    const img = await createImageBitmap(blob);
+    const c = new OffscreenCanvas(img.width, img.height);
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, img.width, img.height).data;
+    const lum = (x: number, y: number) => {
+      const i = (y * img.width + x) * 4;
+      return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    };
+    let edges = 0;
+    let total = 0;
+    for (let y = Math.floor(img.height / 3); y < (2 * img.height) / 3; y += 2) {
+      for (let x = Math.floor(img.width / 3); x < (2 * img.width) / 3; x += 2) {
+        const l = lum(x, y);
+        if (Math.max(Math.abs(lum(x + 2, y) - l), Math.abs(lum(x, y + 2) - l)) > 6) edges++;
+        total++;
+      }
+    }
+    return edges / total;
+  }, png);
+}
+
+const outIndex = process.argv.indexOf("--out");
+const outDir = outIndex > 0 ? process.argv[outIndex + 1] : join(import.meta.dirname, "..", ".visual");
+mkdirSync(outDir, { recursive: true });
+const baselineMode: BaselineMode = process.argv.includes("--update-baseline") ? "update" : process.env.CI ? "compare" : "create";
+
+const server = await preview({ preview: { port: 0, host: "127.0.0.1" }, logLevel: "silent" });
+const url = server.resolvedUrls?.local[0];
+if (!url) throw new Error("vite preview не запустился (сначала выполните npm run build)");
+
+const browser = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: true });
+const failures: string[] = [];
+
+try {
+  for (const screen of SCREENS) {
+    const page = await browser.newPage();
+    // tsx (esbuild, keepNames) оборачивает функции в __name(); в странице такой функции нет.
+    await page.evaluateOnNewDocument("globalThis.__name = (fn) => fn");
+    // Тема — через общий ключ lab.theme: так проверяется и скрипт до первой отрисовки в index.html.
+    await page.evaluateOnNewDocument(`try { localStorage.setItem("lab.theme", ${JSON.stringify(screen.theme ?? "dark")}) } catch {}`);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e instanceof Error ? e.message : String(e)));
+    // Ошибки компиляции шейдеров three.js не бросает, а пишет в console.error — ловим и их.
+    page.on("console", (m) => {
+      if (m.type() === "error" && /THREE|shader|WebGL/i.test(m.text())) errors.push(m.text().slice(0, 300));
+      // Устаревшие API three.js: сегодня предупреждение, в следующей версии — молча сломанный материал.
+      if (m.type() === "warn" && /THREE/.test(m.text()) && /deprecated|has been replaced|renamed/i.test(m.text())) errors.push(m.text().slice(0, 300));
+    });
+    await page.setViewport({ width: screen.width, height: screen.height, hasTouch: screen.touch, isMobile: screen.touch });
+    await page.goto(url, { waitUntil: "networkidle0" });
+    // Ждём первую модель: вьюпорт сообщает состояние атрибутом (ready / error), а не текстом индикатора.
+    const settled = await page
+      .waitForSelector('[data-viewport-state="ready"], [data-viewport-state="error"]', { timeout: 30_000 })
+      .then(() => page.evaluate(() => document.querySelector("[data-viewport-state]")?.getAttribute("data-viewport-state")))
+      .catch(() => "timeout");
+    await new Promise((r) => setTimeout(r, 500));
+    await page.screenshot({ path: join(outDir, `${screen.name}.png`) });
+
+    const report = await page.evaluate((touch) => {
+      const vw = window.innerWidth;
+      const visible = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return r.width > 0 && r.height > 0 && style.visibility !== "hidden" && !el.closest("[inert]");
+      };
+      const label = (el: Element) => `${el.tagName.toLowerCase()}「${(el.textContent ?? "").trim().slice(0, 24)}」`;
+      const overflow = [...document.querySelectorAll("body *")]
+        .filter((el) => visible(el) && el.getBoundingClientRect().right > vw + 1)
+        .slice(0, 5)
+        .map(label);
+      const small = touch
+        ? [...document.querySelectorAll("button")].filter((b) => visible(b) && b.getBoundingClientRect().height < 44).slice(0, 5).map(label)
+        : [];
+      const canvas = document.querySelector("canvas");
+      const box = canvas?.getBoundingClientRect();
+      return {
+        overflow,
+        small,
+        canvas: !!box && box.width > 100 && box.height > 100,
+        coarse: matchMedia("(pointer: coarse)").matches,
+      };
+    }, screen.touch);
+
+    const pixels = await modelPixels(page);
+    const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+    const tokens = await checkTokens(page, tokenSpec(screen.theme ?? "dark"), screen.touch);
+    const a11y = await checkA11y(page);
+    const baseline = await compareBaseline(page, screen.name, outDir, baselineMode);
+
+    let keys: string[] = [];
+    if (screen.keys) {
+      await page.mouse.click(screen.width / 2, screen.height / 2);
+      await page.keyboard.press("?");
+      const opened = await page.evaluate(() => !!document.querySelector("dialog[open]"));
+      await page.keyboard.press("Escape");
+      const closed = await page.evaluate(() => !document.querySelector("dialog[open]"));
+      keys = [...(opened ? [] : ["клавиша ? не открыла справку"]), ...(closed ? [] : ["Esc не закрыл справку"])];
+    }
+
+    const problems = [
+      ...errors.map((e) => `ошибка на странице: ${e}`),
+      ...(settled === "ready" ? [] : [`сцена не готова: data-viewport-state = ${settled}`]),
+      ...(baseline.status === "missing" ? [`нет эталона tests/visual-baseline/${screen.name}.png (CI); создать — npm run visual без CI`] : []),
+      ...(report.canvas ? [] : ["сцена не отрисована"]),
+      ...(pixels === null || pixels >= MIN_MODEL_SHARE
+        ? []
+        : [`модель не видна: перепады яркости только в ${(pixels * 100).toFixed(1)} % центра вьюпорта (нужно ≥ ${MIN_MODEL_SHARE * 100} %)`]),
+      ...report.overflow.map((e) => `выходит за край экрана: ${e}`),
+      ...report.small.map((e) => `кнопка меньше 44 px: ${e}`),
+      ...(screen.touch && !report.coarse ? ["эмуляция сенсорного экрана не включила (pointer: coarse)"] : []),
+      ...(theme === (screen.theme ?? "dark") ? [] : [`тема «${theme}» вместо «${screen.theme ?? "dark"}»`]),
+      ...keys,
+      ...tokens.colors.map((e) => `цвет не из токенов LABS: ${e}`),
+      ...tokens.radii.map((e) => `скругление не из токенов LABS: ${e}`),
+      ...tokens.heights.map((e) => `высота кнопки не из токенов LABS: ${e}`),
+      ...a11y.map((e) => `доступность: ${e}`),
+      ...(baseline.status === "changed"
+        ? [`интерфейс отличается от эталона на ${(baseline.share * 100).toFixed(2)} % (${baseline.diff}); если так и задумано — npm run visual -- --update-baseline`]
+        : []),
+    ];
+    const base = baseline.status === "ok" ? `, эталон ${(baseline.share * 100).toFixed(2)} %` : baseline.status === "changed" || baseline.status === "missing" ? "" : `, эталон ${baseline.status === "created" ? "создан" : "обновлён"}`;
+    const share = pixels === null ? "" : ` (детали модели — ${(pixels * 100).toFixed(1)} % центра${base})`;
+    console.log(`${problems.length ? "✗" : "✓"} ${screen.name}${share}${problems.map((p) => `\n    ${p}`).join("")}`);
+    failures.push(...problems.map((p) => `${screen.name}: ${p}`));
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
+}
+
+console.log(`\nСкриншоты: ${outDir}`);
+process.exit(failures.length ? 1 : 0);

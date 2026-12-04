@@ -11,7 +11,20 @@ export { sphereGeometry } from "./primitives/sphere";
 export { fitThreadResolution, THREAD_MIN_THETA, THREAD_TRIANGLE_BUDGET } from "./primitives/threadBudget";
 export { threadGeometry, type ThreadOptions } from "./primitives/thread";
 export { threadTurns } from "./primitives/threadGrid";
-export { auditMesh, type MeshAudit } from "./topology/audit";
+export { auditMesh, auditMeshData, type MeshAudit } from "./topology/audit";
+export { countShells } from "./topology/shells";
 export { cleanBooleanResult, cleanRaw, rawFromIndexed, WELD_TOLERANCE } from "./topology/clean";
 export { signedVolume } from "./topology/volume";
 export type { ClipSpec, Profile, V2 } from "./types";
+export {
+  assignSurface,
+  copySurfaceTags,
+  setSurfaceTags,
+  SURFACE_LABELS,
+  SURFACE_PROCESSES,
+  surfaceCode,
+  surfaceProcess,
+  surfaceTags,
+  type SurfaceProcess,
+  type SurfaceRules,
+} from "./surface";

@@ -84,7 +84,7 @@ describe("composeCatalog", () => {
   it("добавляет пользовательские детали и применяет правки", () => {
     const override: PartDef = { ...RAW_PARTS.iso4014, title: "Особый болт" };
     const catalog = composeCatalog({ mybox: custom }, { iso4014: override });
-    expect(Object.keys(catalog.parts).length).toBe(16);
+    expect(Object.keys(catalog.parts).length).toBe(Object.keys(RAW_PARTS).length + 1);
     expect(catalog.parts.mybox.title).toBe("Коробка");
     expect(catalog.parts.iso4014.title).toBe("Особый болт");
     expect(catalog.materials).toBe(BASE_CATALOG.materials);

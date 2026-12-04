@@ -16,6 +16,7 @@ export function meshNode(geometry: THREE.BufferGeometry, name: string, material:
     position: attr("position"),
     normal: attr("normal"),
     uv: attr("uv"),
+    surface: (geometry.getAttribute("surface")?.array as Uint8Array | undefined)?.slice() ?? new Uint8Array(geometry.getAttribute("position").count),
     index: index instanceof Uint32Array ? index.slice() : Uint32Array.from(index),
   };
   return node;
@@ -41,6 +42,7 @@ export function meshBuffers(node: SceneNode, out: Set<ArrayBufferLike> = new Set
     out.add(node.mesh.position.buffer);
     out.add(node.mesh.normal.buffer);
     out.add(node.mesh.uv.buffer);
+    out.add(node.mesh.surface.buffer);
     out.add(node.mesh.index.buffer);
   }
   node.children.forEach((child) => meshBuffers(child, out));

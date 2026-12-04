@@ -3,8 +3,11 @@
   "group": "fasteners",
   "title": "Гайка шестигранная",
   "subtitle": "Тип 1 · двойная фаска · классы точности A, B",
-  "std": "ISO 4032",
-  "eq": ["DIN 934 (≈)", "ГОСТ 5915-70 (см. отдельную позицию)"],
+  "standards": [
+    {"code": "ISO 4032", "rel": "осн."},
+    {"code": "DIN 934", "rel": "≈", "note": "ниже (m ≈ 0,8d), s для M10, M12, M14 — 17, 19, 22; отдельная позиция каталога"},
+    {"code": "ГОСТ 5915-70", "rel": "≈", "note": "отдельная позиция каталога"}
+  ],
   "designation": "Гайка {size} – {grade} ISO 4032",
   "table": "metric",
   "rowParam": "size",
@@ -50,14 +53,14 @@
   ],
   "solids": [
     { "name": "Гайка", "op": "csg", "mode": "subtract", "material": "$finish",
-      "a": { "op": "revolve",
+      "a": { "op": "revolve", "surface": {"all": "forged", "clip": "trimmed"},
         "clip": { "sides": 6, "af": "s", "n": 16 },
         "profile": [
           ["rb", "m-csd"], ["rcs", "m"], ["dw/2", "m", 0.2],
           ["re", "m-(re-dw/2)*T30"], ["re", "(re-dw/2)*T30"],
           ["dw/2", 0, 0.2], ["rcs", 0], ["rb", "csd"]
         ] },
-      "b": { "op": "thread", "pitch": "P", "z0": "-2*P", "z1": "m+2*P",
+      "b": { "op": "thread", "surface": "tapped", "pitch": "P", "z0": "-2*P", "z1": "m+2*P",
         "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] } }
   ]
 }

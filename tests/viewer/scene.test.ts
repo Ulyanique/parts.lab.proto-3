@@ -9,6 +9,7 @@ const mesh = (): MeshData => ({
   position: new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]),
   normal: new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]),
   uv: new Float32Array([0, 0, 1, 0, 0, 1]),
+  surface: new Uint8Array([3, 3, 3]),
   index: new Uint32Array([0, 1, 2]),
 });
 

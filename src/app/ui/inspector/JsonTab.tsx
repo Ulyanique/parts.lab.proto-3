@@ -46,13 +46,13 @@ export function JsonTab({ partId, text, modified, onApply, onReset }: JsonTabPro
         value={value}
         onChange={(e) => setValue(e.target.value)}
         aria-label="Описание детали в формате JSON"
-        className="min-h-0 flex-1 resize-none border border-line2 bg-bg p-2 font-mono text-[10.5px] leading-[1.5] text-ink outline-none focus:border-mute"
+        className="min-h-0 flex-1 resize-none rounded-control border border-control bg-bg p-2 font-mono text-small leading-normal text-ink outline-none focus:border-focus"
       />
-      {error && <div className="mt-2 font-mono text-[10.5px] text-red-400">{error}</div>}
+      {error && <div className="mt-2 font-mono text-small text-danger">{error}</div>}
       <div className="mt-2 flex gap-1.5">
         <button
           onClick={apply}
-          className="h-7 flex-1 border border-hi bg-hi font-mono text-[10px] uppercase tracking-wider text-bg hover:bg-white"
+          className="h-field flex-1 rounded-control border border-accent bg-accent font-mono text-label uppercase tracking-label text-accent-ink hover:brightness-110"
         >
           Применить
         </button>
@@ -62,7 +62,7 @@ export function JsonTab({ partId, text, modified, onApply, onReset }: JsonTabPro
             setError(null);
           }}
           disabled={!modified}
-          className="h-7 border border-line2 px-3 font-mono text-[10px] uppercase tracking-wider text-mute enabled:hover:border-mute enabled:hover:text-hi disabled:opacity-40"
+          className="h-field rounded-control border border-line-strong px-3 font-mono text-label uppercase tracking-label text-ink-muted enabled:hover:border-ink-muted enabled:hover:text-ink-strong disabled:opacity-40"
         >
           Сброс
         </button>

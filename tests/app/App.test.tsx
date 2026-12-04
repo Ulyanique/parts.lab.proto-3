@@ -3,7 +3,11 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/app/App";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
+import { RAW_PARTS } from "@/catalog";
 import { FakeBuildService } from "../helpers/fakeService";
+
+/** Число деталей базового каталога: тесты не ломаются при его расширении. */
+const N = Object.keys(RAW_PARTS).length;
 
 const h = vi.hoisted(() => ({ service: null as unknown as FakeBuildService, viewers: [] as FakeViewer[], exportModel: vi.fn() }));
 
@@ -82,6 +86,7 @@ const lengthField = () => screen.getByLabelText(/^Длина l · мм$/);
 
 beforeEach(() => {
   localStorage.clear();
+  history.replaceState(null, "", "/");
   h.service = new FakeBuildService();
   h.viewers = [];
   h.exportModel.mockReset();
@@ -97,7 +102,7 @@ describe("приложение", () => {
   it("строит деталь по умолчанию и показывает результат", async () => {
     render(<App />);
     expect(await screen.findAllByText(BOLT)).toHaveLength(2);
-    expect(screen.getByText("15 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N} поз.`)).toBeTruthy();
     expect(h.service.requests).toEqual([{ partId: "iso4014", params: {}, custom: {}, overrides: {} }]);
     await waitFor(() => expect(viewer().models.at(-1)).toBeTruthy());
     expect(button("STL").disabled).toBe(false);
@@ -208,7 +213,7 @@ describe("приложение", () => {
     const search = screen.getByLabelText("Поиск деталей");
 
     fireEvent.change(search, { target: { value: "6205" } });
-    expect(screen.getByText("1 из 15 поз.")).toBeTruthy();
+    expect(screen.getByText(`1 из ${N} поз.`)).toBeTruthy();
     expect(screen.getByText("Подшипник шариковый радиальный однорядный")).toBeTruthy();
 
     fireEvent.change(search, { target: { value: "нет такой" } });
@@ -237,12 +242,12 @@ describe("приложение", () => {
     fireEvent.change(input, { target: { files: [file] } });
 
     expect(await screen.findAllByText("Коробка 40×20×30")).toHaveLength(2);
-    expect(screen.getByText("16 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N + 1} поз.`)).toBeTruthy();
     expect(h.service.requests.at(-1)).toMatchObject({ partId: "mybox", params: { w: 40 }, custom: { mybox: { id: "mybox" } } });
 
     fireEvent.click(button("удалить"));
     expect(await screen.findAllByText(BOLT)).toHaveLength(2);
-    expect(screen.getByText("15 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N} поз.`)).toBeTruthy();
     expect(h.service.requests.at(-1)).toMatchObject({ partId: "iso4014", custom: {} });
   });
 
@@ -252,7 +257,7 @@ describe("приложение", () => {
     const file = new File(["{ не json"], "bad.json", { type: "application/json" });
     fireEvent.change(document.querySelector('input[type="file"]') as HTMLInputElement, { target: { files: [file] } });
     expect(await screen.findByText(/^Импорт:/)).toBeTruthy();
-    expect(screen.getByText("15 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N} поз.`)).toBeTruthy();
   });
 
   it("управление видом и разнесение", async () => {
@@ -302,6 +307,50 @@ describe("приложение", () => {
     expect(await screen.findAllByText("Болт M12×80 – 8.8 ISO 4014")).toHaveLength(2);
   });
 
+  it("адрес страницы повторяет деталь и параметры, ссылка открывается поверх сохранённого", async () => {
+    const first = render(<App />);
+    await screen.findAllByText(BOLT);
+    await waitFor(() => expect(location.hash).toBe("#iso4014"));
+    fireEvent.change(lengthField(), { target: { value: "80" } });
+    await waitFor(() => expect(location.hash).toBe("#iso4014?l=80"));
+    first.unmount();
+
+    // Чужая ссылка важнее сохранённого рабочего места.
+    history.replaceState(null, "", "/#iso4032?size=M16&material=a2");
+    render(<App />);
+    expect(await screen.findAllByText("Гайка M16 – 8 ISO 4032")).toHaveLength(2);
+    expect(h.service.requests.at(-1)?.params).toEqual({ size: "M16", finish: "a2" });
+    // Адрес приведён к общему виду: материал — параметр детали.
+    await waitFor(() => expect(location.hash).toBe("#iso4032?size=M16&finish=a2"));
+  });
+
+  it("ссылка, вставленная в открытую страницу, открывает деталь (hashchange); запрос proto-4 понимается", async () => {
+    history.replaceState(null, "", "/?part=iso4014&p.l=90");
+    render(<App />);
+    expect(await screen.findAllByText("Болт M12×90 – 8.8 ISO 4014")).toHaveLength(2);
+    await waitFor(() => expect(location.search + location.hash).toBe("#iso4014?l=90"));
+
+    history.replaceState(null, "", "/#iso4032?size=M8");
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(await screen.findAllByText("Гайка M8 – 8 ISO 4032")).toHaveLength(2);
+  });
+
+  it("кнопка «Ссылка» копирует адрес с параметрами", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    try {
+      render(<App />);
+      await screen.findAllByText(BOLT);
+      fireEvent.change(lengthField(), { target: { value: "80" } });
+      await waitFor(() => expect(location.hash).toBe("#iso4014?l=80"));
+      fireEvent.click(button("Ссылка"));
+      expect(await screen.findByText("скопировано")).toBeTruthy();
+      expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/#iso4014\?l=80$/));
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("освобождает сервис и вьюер при размонтировании", async () => {
     const { unmount } = render(<App />);
     await screen.findAllByText(BOLT);
@@ -309,6 +358,42 @@ describe("приложение", () => {
     unmount();
     expect(h.service.disposed).toBe(true);
     expect(v.disposed).toBe(true);
+  });
+});
+
+describe("узкий и сенсорный экран", () => {
+  /** Имитация экрана телефона: медиазапросы ширины не выполняются. */
+  const narrow = () =>
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("панели выдвигаются, выбор детали закрывает каталог, Esc закрывает панель", async () => {
+    narrow();
+    render(<App />);
+    await screen.findAllByText(BOLT);
+    const catalog = screen.getByRole("complementary", { name: "Каталог" });
+    const inspector = screen.getByRole("complementary", { name: "Деталь" });
+    expect(catalog.hasAttribute("inert")).toBe(true);
+    expect(inspector.hasAttribute("inert")).toBe(true);
+
+    fireEvent.click(button("Открыть каталог"));
+    expect(catalog.hasAttribute("inert")).toBe(false);
+    fireEvent.click(partButton("ISO 4032"));
+    expect(await screen.findAllByText(NUT)).toHaveLength(2);
+    expect(catalog.hasAttribute("inert")).toBe(true);
+
+    fireEvent.click(button("Деталь: открыть параметры"));
+    expect(inspector.hasAttribute("inert")).toBe(false);
+    // На телефоне экспорт находится в панели детали.
+    expect(within(inspector).getByRole("button", { name: "STL" })).toBeTruthy();
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(inspector.hasAttribute("inert")).toBe(true));
   });
 });
 

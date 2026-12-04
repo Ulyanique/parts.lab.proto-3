@@ -1,15 +1,24 @@
-import { useMemo } from "react";
+import { useMemo, type RefObject } from "react";
 import clsx from "clsx";
+import type { Viewer } from "@/viewer";
 import { useBuild } from "../../build/BuildProvider";
 import { useAppState, useDispatch, usePart, usePartParams } from "../../store/StoreProvider";
 import { BuildContent } from "../inspector/BuildContent";
 import { JsonTab } from "../inspector/JsonTab";
 import { PartHeader } from "../inspector/PartHeader";
 import { TabBar } from "../inspector/TabBar";
+import { MEDIA, useMediaQuery } from "../useMediaQuery";
+import { Drawer } from "./Drawer";
+import { ExportButtons } from "./ExportButtons";
+
+export interface InspectorPanelProps {
+  viewerRef: RefObject<Viewer | null>;
+}
 
 /** Правая панель: сведения о детали, параметры, размеры, состав и JSON-описание. */
-export function InspectorPanel() {
-  const { tab, partId, custom, overrides } = useAppState();
+export function InspectorPanel({ viewerRef }: InspectorPanelProps) {
+  const { tab, partId, custom, overrides, panel } = useAppState();
+  const roomy = useMediaQuery(MEDIA.md);
   const dispatch = useDispatch();
   const part = usePart();
   const params = usePartParams();
@@ -17,7 +26,8 @@ export function InspectorPanel() {
   const text = useMemo(() => (part ? JSON.stringify(part, null, 2) : ""), [part]);
 
   return (
-    <aside className="flex min-h-0 flex-col border-l border-line bg-panel">
+    <Drawer side="right" title="Деталь" open={panel === "inspector"} onClose={() => dispatch({ type: "setPanel", panel: null })}>
+      {!roomy && <ExportButtons viewerRef={viewerRef} className="border-b border-line px-4 py-2" />}
       {part && (
         <PartHeader
           part={part}
@@ -47,10 +57,10 @@ export function InspectorPanel() {
           />
         )}
       </div>
-      <div className="border-t border-line px-4 py-2 font-mono text-[10px] leading-relaxed text-dim">
+      <div className="border-t border-line px-4 py-2 font-mono text-label leading-relaxed text-ink-faint">
         Единицы — мм · плотность по материалу · экспорт в CAD-ориентации (Z вверх)
         {model ? "" : " · геометрия строится в фоновом потоке"}
       </div>
-    </aside>
+    </Drawer>
   );
 }

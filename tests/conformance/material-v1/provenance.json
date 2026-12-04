@@ -1,0 +1,12 @@
+{
+  "schema": "labs.conformance-source/1",
+  "repository": "https://github.com/Ulyanique/parts.lab.proto-4",
+  "revision": "33adb8276ecccd7760616247bf2122e2526bbcfc",
+  "branch": "arena/7dce8045-parts-lab-proto-4",
+  "date": "2026-12-04",
+  "files": {
+    "standards/conformance/material-v1/suite.json": "21da1a649b6c3de12a792a9253f2495a05217f4308592ce0fcf0012063530634"
+  },
+  "license": "MIT, Ulyanique",
+  "use": "Набор копируется побайтно и не правится. Ожидания proto-3 (этап import3) задаются в tests/conformance/materialConformance.test.ts."
+}

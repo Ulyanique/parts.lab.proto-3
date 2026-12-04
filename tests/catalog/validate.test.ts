@@ -7,7 +7,8 @@ const first = RAW_PARTS.iso4014;
 describe("validatePart", () => {
   it("принимает все описания каталога", () => {
     const ids = Object.keys(RAW_PARTS);
-    expect(ids.length).toBe(15);
+    // Число деталей не фиксируется: каталог растёт (STANDARD.md, раздел о каталоге).
+    expect(ids.length).toBeGreaterThanOrEqual(17);
     for (const id of ids) {
       const result = validatePart(RAW_PARTS[id]);
       expect(result.ok, `${id}: ${result.ok ? "" : formatIssues(result.issues)}`).toBe(true);
@@ -73,13 +74,29 @@ describe("formatIssues", () => {
 
 describe("BASE_CATALOG", () => {
   it("содержит материалы, таблицы и детали", () => {
-    expect(Object.keys(BASE_CATALOG.materials).length).toBe(12);
+    expect(Object.keys(BASE_CATALOG.materials)).toEqual(expect.arrayContaining(["plain", "zinc", "a2", "c1", "brass", "bearing"]));
     expect(Object.keys(BASE_CATALOG.tables.metric)).toEqual(expect.arrayContaining(["M3", "M12", "M36"]));
     expect(Object.keys(BASE_CATALOG.parts).sort()).toEqual(Object.keys(RAW_PARTS).sort());
     for (const def of Object.values(BASE_CATALOG.parts)) {
       expect(def.designation, def.id).toBeTruthy();
       expect(def.extends, def.id).toBeUndefined();
       expect(def.solids?.length || def.children?.length, def.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("металл отражает не меньше диэлектрика: F0 ≥ 0,04 (приём proto-2, 50dce03)", () => {
+    // F0 = metalness·Y(color) + (1 − metalness)·0,04, Y — линейная яркость sRGB. Металл с F0 < 0,04
+    // темнее любого пластика и при любом свете «проваливается» в чёрное (так было у чернения: 0,028).
+    const lin = (h: string) => {
+      const c = parseInt(h, 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    for (const [id, m] of Object.entries(BASE_CATALOG.materials)) {
+      if ((m.metalness ?? 0) < 0.5 || !/^#[0-9a-f]{6}$/i.test(m.color ?? "")) continue;
+      const c = m.color!;
+      const y = 0.2126 * lin(c.slice(1, 3)) + 0.7152 * lin(c.slice(3, 5)) + 0.0722 * lin(c.slice(5, 7));
+      const f0 = m.metalness! * y + (1 - m.metalness!) * 0.04;
+      expect(f0, id).toBeGreaterThanOrEqual(0.04);
     }
   });
 
