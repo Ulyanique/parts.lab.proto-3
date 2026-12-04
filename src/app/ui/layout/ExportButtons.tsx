@@ -6,13 +6,14 @@ import { download, EXPORT_OPTIONS, exportModel, safeName, type ExportKind } from
 import { useBuild } from "../../build/BuildProvider";
 import { usePart } from "../../store/StoreProvider";
 import { button } from "../styles";
+import { ShareButton } from "./ShareButton";
 
 export interface ExportButtonsProps {
   viewerRef: RefObject<Viewer | null>;
   className?: string;
 }
 
-/** Экспорт модели (STL, OBJ, GLB) и описания детали (JSON). */
+/** Ссылка на деталь, экспорт модели (STL, OBJ, GLB) и описания детали (JSON). */
 export function ExportButtons({ viewerRef, className }: ExportButtonsProps) {
   const { model } = useBuild();
   const part = usePart();
@@ -43,7 +44,8 @@ export function ExportButtons({ viewerRef, className }: ExportButtonsProps) {
   return (
     <div className={clsx("flex flex-wrap items-center gap-1.5", className)}>
       {failure && <span className="mr-2 max-w-[40ch] truncate font-mono text-[10px] text-red-400">{failure}</span>}
-      <span className="mr-1 font-mono text-[10px] tracking-wider text-dim">ЭКСПОРТ</span>
+      <ShareButton />
+      <span className="ml-1 mr-1 font-mono text-[10px] tracking-wider text-dim">ЭКСПОРТ</span>
       {EXPORT_OPTIONS.map((o) => (
         <button key={o.kind} className={button} title={o.hint} disabled={!result || exporting !== null} onClick={() => exportGeometry(o.kind)}>
           {exporting === o.kind ? "…" : o.label}

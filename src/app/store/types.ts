@@ -33,6 +33,8 @@ export type PersistedState = Pick<AppState, "partId" | "params" | "custom" | "ov
 export type Action =
   | { type: "hydrate"; state: Partial<PersistedState> }
   | { type: "selectPart"; id: string }
+  /** Открыть деталь по ссылке: параметры детали заменяются заданными в ссылке. */
+  | { type: "openLink"; partId: string; params: Record<string, string | number> }
   | { type: "setParam"; partId: string; paramId: string; value: any }
   | { type: "resetParams"; partId: string }
   | { type: "setQuery"; query: string }

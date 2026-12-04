@@ -86,6 +86,7 @@ const lengthField = () => screen.getByLabelText(/^Длина l · мм$/);
 
 beforeEach(() => {
   localStorage.clear();
+  history.replaceState(null, "", "/");
   h.service = new FakeBuildService();
   h.viewers = [];
   h.exportModel.mockReset();
@@ -304,6 +305,50 @@ describe("приложение", () => {
 
     render(<App />);
     expect(await screen.findAllByText("Болт M12×80 – 8.8 ISO 4014")).toHaveLength(2);
+  });
+
+  it("адрес страницы повторяет деталь и параметры, ссылка открывается поверх сохранённого", async () => {
+    const first = render(<App />);
+    await screen.findAllByText(BOLT);
+    await waitFor(() => expect(location.hash).toBe("#iso4014"));
+    fireEvent.change(lengthField(), { target: { value: "80" } });
+    await waitFor(() => expect(location.hash).toBe("#iso4014?l=80"));
+    first.unmount();
+
+    // Чужая ссылка важнее сохранённого рабочего места.
+    history.replaceState(null, "", "/#iso4032?size=M16&material=a2");
+    render(<App />);
+    expect(await screen.findAllByText("Гайка M16 – 8 ISO 4032")).toHaveLength(2);
+    expect(h.service.requests.at(-1)?.params).toEqual({ size: "M16", finish: "a2" });
+    // Адрес приведён к общему виду: материал — параметр детали.
+    await waitFor(() => expect(location.hash).toBe("#iso4032?size=M16&finish=a2"));
+  });
+
+  it("ссылка, вставленная в открытую страницу, открывает деталь (hashchange); запрос proto-4 понимается", async () => {
+    history.replaceState(null, "", "/?part=iso4014&p.l=90");
+    render(<App />);
+    expect(await screen.findAllByText("Болт M12×90 – 8.8 ISO 4014")).toHaveLength(2);
+    await waitFor(() => expect(location.search + location.hash).toBe("#iso4014?l=90"));
+
+    history.replaceState(null, "", "/#iso4032?size=M8");
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(await screen.findAllByText("Гайка M8 – 8 ISO 4032")).toHaveLength(2);
+  });
+
+  it("кнопка «Ссылка» копирует адрес с параметрами", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    try {
+      render(<App />);
+      await screen.findAllByText(BOLT);
+      fireEvent.change(lengthField(), { target: { value: "80" } });
+      await waitFor(() => expect(location.hash).toBe("#iso4014?l=80"));
+      fireEvent.click(button("Ссылка"));
+      expect(await screen.findByText("скопировано")).toBeTruthy();
+      expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/#iso4014\?l=80$/));
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("освобождает сервис и вьюер при размонтировании", async () => {

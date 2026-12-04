@@ -6,8 +6,8 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 
 /**
  * Параметры затенения в углублениях относительно габаритного радиуса модели.
- * Радиус выборки ~ 6 % радиуса модели: у болта M12×60 это ≈ 2 мм — порядок шага резьбы и глубины
- * шестигранного углубления, то есть затеняются именно впадины, а не крупные формы.
+ * Радиус выборки 15 % радиуса модели: у болта M12×60 (r ≈ 36 мм) это ≈ 5 мм — порядок глубины
+ * впадин резьбы, шестигранного углубления и стыка головки со стержнем; крупные формы не затемняются.
  */
 export const AO_SETTINGS = {
   /** Радиус выборки в долях габаритного радиуса модели. */
@@ -21,7 +21,34 @@ export const AO_SETTINGS = {
   intensity: 0.85,
   /** Число направлений выборки (GTAO). */
   samples: 16,
+  /**
+   * Бюджет пикселей буфера затенения (мегапиксели). Затенение — самый дорогой проход кадра;
+   * на сенсорных устройствах (телефоны, планшеты) бюджет вдвое меньше — у них слабее GPU
+   * и выше плотность пикселей. Выше бюджета буфер затенения уменьшается, но не меньше половины.
+   */
+  budgetMp: { fine: 2.1, coarse: 1 },
+  /** Нижняя граница масштаба буфера затенения относительно кадра. */
+  minScale: 0.5,
 } as const;
+
+/**
+ * Масштаб буфера затенения относительно буфера кадра.
+ * Затенение мягкое (после шумоподавления), поэтому половинного разрешения на плотном экране
+ * глазом не видно, а стоимость прохода падает в 4 раза. Чистая функция — проверяется тестами.
+ *
+ * @param width, height — размер в CSS-пикселях; `pixelRatio` — плотность пикселей рендерера;
+ * `coarse` — основной указатель грубый (палец).
+ */
+export function aoScale(width: number, height: number, pixelRatio: number, coarse: boolean): number {
+  const mp = (Math.max(1, width) * Math.max(1, height) * pixelRatio * pixelRatio) / 1e6;
+  const budget = coarse ? AO_SETTINGS.budgetMp.coarse : AO_SETTINGS.budgetMp.fine;
+  return Math.min(1, Math.max(AO_SETTINGS.minScale, Math.sqrt(budget / mp)));
+}
+
+/** Основной указатель — палец (телефон, планшет); вне браузера — нет. */
+function coarsePointer(): boolean {
+  return typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+}
 
 /**
  * Конвейер кадра: сцена → затенение в углублениях (GTAO) → тональная компрессия и sRGB.
@@ -77,10 +104,24 @@ export class PostPipeline {
     this.ao.enabled = on;
   }
 
-  /** Размер в CSS-пикселях; плотность пикселей берётся у рендерера. */
-  setSize(width: number, height: number): void {
-    this.composer.setPixelRatio(this.renderer.getPixelRatio());
-    this.composer.setSize(Math.max(1, width), Math.max(1, height));
+  /** Текущий масштаб буфера затенения относительно кадра (см. `aoScale`). */
+  aoResolution = 1;
+
+  /**
+   * Размер в CSS-пикселях; плотность пикселей берётся у рендерера.
+   * Буфер затенения после общего `setSize` уменьшается по бюджету пикселей; при смешивании
+   * карта затенения растягивается на кадр по UV, поэтому разные размеры буферов допустимы.
+   */
+  setSize(width: number, height: number, coarse = coarsePointer()): void {
+    const pr = this.renderer.getPixelRatio();
+    const w = Math.max(1, width);
+    const h = Math.max(1, height);
+    this.composer.setPixelRatio(pr);
+    this.composer.setSize(w, h);
+    this.aoResolution = aoScale(w, h, pr, coarse);
+    if (this.aoResolution < 1) {
+      this.ao.setSize(Math.max(1, Math.round(w * pr * this.aoResolution)), Math.max(1, Math.round(h * pr * this.aoResolution)));
+    }
   }
 
   render(): void {

@@ -21,6 +21,12 @@ export function reduce(state: AppState, action: Action): AppState {
       // Выбор детали закрывает выдвижной каталог на узком экране.
       if (state.partId === action.id) return state.panel === "catalog" ? { ...state, panel: null } : state;
       return { ...state, partId: action.id, panel: state.panel === "catalog" ? null : state.panel };
+    case "openLink": {
+      const params = { ...state.params };
+      if (Object.keys(action.params).length) params[action.partId] = { ...action.params };
+      else delete params[action.partId];
+      return { ...state, partId: action.partId, params };
+    }
     case "setParam": {
       const current = state.params[action.partId] ?? {};
       if (current[action.paramId] === action.value) return state;
