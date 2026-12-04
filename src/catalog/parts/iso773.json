@@ -39,6 +39,6 @@
     { "id": "shaft", "label": "Диаметр вала", "unit": "мм" }
   ],
   "solids": [
-    { "name": "Шпонка", "op": "extrude", "shape": "stadium", "w": "l", "h": "b", "depth": "h", "bevel": "s", "material": "$finish" }
+    { "name": "Шпонка", "op": "extrude", "surface": "drawn", "shape": "stadium", "w": "l", "h": "b", "depth": "h", "bevel": "s", "material": "$finish" }
   ]
 }

@@ -43,7 +43,7 @@
     { "id": "h", "label": "h — толщина" }
   ],
   "solids": [
-    { "name": "Шайба", "op": "revolve", "material": "$finish", "seg": 128,
+    { "name": "Шайба", "op": "revolve", "surface": {"end": "stamped", "side": "sheared", "chamfer": "sheared"}, "material": "$finish", "seg": 128,
       "profile": [["d1/2", 0, "f"], ["d2/2", 0, "f"], ["d2/2", "h", "f"], ["d1/2", "h", "f"]] }
   ]
 }

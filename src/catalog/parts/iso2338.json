@@ -39,7 +39,7 @@
     { "id": "l", "label": "l — длина" }
   ],
   "solids": [
-    { "name": "Штифт", "op": "revolve", "material": "$finish",
+    { "name": "Штифт", "op": "revolve", "surface": {"side": "ground", "end": "turned", "chamfer": "turned"}, "material": "$finish",
       "profile": [[0, 0], ["d/2-c", 0], ["d/2", "c"], ["d/2", "l-c"], ["d/2-c", "l"], [0, "l"]] }
   ]
 }

@@ -47,10 +47,10 @@
   ],
   "children": [
     { "name": "Внутреннее кольцо", "explode": [0, 0, "-1.2*B"], "solids": [
-        { "name": "Внутреннее кольцо", "op": "revolve", "material": "bearing",
+        { "name": "Внутреннее кольцо", "op": "revolve", "surface": "ground", "material": "bearing",
           "profile": [["d/2", 0, "rr"], ["d/2", "B", "rr"], ["rri", "B", "rr"], ["rri", 0, "rr"]] } ] },
     { "name": "Наружное кольцо", "explode": [0, 0, "1.2*B"], "solids": [
-        { "name": "Наружное кольцо", "op": "revolve", "material": "bearing",
+        { "name": "Наружное кольцо", "op": "revolve", "surface": "ground", "material": "bearing",
           "profile": [
             ["D/2", 0, "rr"], ["D/2", "B", "rr"], ["rrib", "B", "rr"], ["rrib", "B-zr", 0.25],
             ["rco", "B-zr"], ["rco", "zr"], ["rrib", "zr", 0.25], ["rrib", 0, "rr"]
@@ -59,12 +59,12 @@
       "at": ["Dpw/2", 0, "B/2"], "pattern": { "type": "polar", "count": "Z", "axis": "z" } },
     { "name": "Сепаратор", "solids": [
         { "name": "Сепаратор", "op": "csg", "mode": "subtract", "material": "brass",
-          "a": { "op": "revolve",
+          "a": { "op": "revolve", "surface": "turned",
             "profile": [
               ["Dpw/2-cw", "B/2-zc"], ["Dpw/2+cw", "B/2-zc"],
               ["Dpw/2+cw", "B/2+zc"], ["Dpw/2-cw", "B/2+zc"]
             ] },
-          "b": { "op": "box", "size": ["Dw", "Dw*1.06", "Lw+0.4"], "pos": ["Dpw/2", 0, "B/2"],
+          "b": { "op": "box", "surface": "milled", "size": ["Dw", "Dw*1.06", "Lw+0.4"], "pos": ["Dpw/2", 0, "B/2"],
                  "array": { "type": "polar", "count": "Z", "axis": "z" } } } ] }
   ]
 }

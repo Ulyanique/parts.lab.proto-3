@@ -20,6 +20,6 @@
     { "expr": "PI*Dw*Dw", "id": "A", "label": "Площадь поверхности", "unit": "мм²" }
   ],
   "solids": [
-    { "name": "Шарик", "op": "sphere", "r": "Dw/2", "seg": 64, "material": "$mat" }
+    { "name": "Шарик", "op": "sphere", "surface": "polished", "r": "Dw/2", "seg": 64, "material": "$mat" }
   ]
 }

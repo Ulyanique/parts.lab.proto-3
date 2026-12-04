@@ -22,7 +22,7 @@
     { "expr": "d1+2*w", "id": "D", "label": "Наружный диаметр" }
   ],
   "solids": [
-    { "name": "Кольцо", "op": "revolve", "material": "$mat", "seg": 128,
+    { "name": "Кольцо", "op": "revolve", "surface": "molded", "material": "$mat", "seg": 128,
       "profile": [ { "arc": { "c": ["d1/2+w/2", 0], "r": "w/2", "a0": 0, "a1": 360, "n": 40 } } ] }
   ]
 }

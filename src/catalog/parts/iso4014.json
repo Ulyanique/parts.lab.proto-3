@@ -65,19 +65,19 @@
     { "id": "r", "label": "r — радиус под головкой, мин." }
   ],
   "solids": [
-    { "name": "Головка", "op": "revolve", "material": "$finish",
+    { "name": "Головка", "op": "revolve", "surface": {"all": "forged", "side": "drawn", "clip": "trimmed"}, "material": "$finish",
       "clip": { "sides": 6, "af": "s", "n": 16 },
       "profile": [
         [0, "k"], ["dw/2", "k", 0.25],
         ["re", "k-(re-dw/2)*T30"], ["re", "(re-dw/2)*T30"],
         ["dw/2", 0], ["d/2", 0, "r"], ["d/2", "zn"], [0, "zn"]
       ] },
-    { "name": "Гладкий стержень", "op": "revolve", "material": "$finish", "if": "(l-b) > -zn+0.01",
+    { "name": "Гладкий стержень", "op": "revolve", "surface": "drawn", "material": "$finish", "if": "(l-b) > -zn+0.01",
       "profile": [[0, "zn"], ["d/2", "zn"], ["d/2", "zt1"], [0, "zt1"]] },
     { "name": "Резьба", "op": "csg", "mode": "intersect", "material": "$finish",
-      "a": { "op": "thread", "pitch": "P", "z0": "-l", "z1": "zt1",
+      "a": { "op": "thread", "surface": "rolled", "pitch": "P", "z0": "-l", "z1": "zt1",
         "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] },
-      "b": { "op": "revolve",
+      "b": { "op": "revolve", "surface": "turned",
         "profile": [[0, "-l"], ["rtip", "-l"], ["renv", "-l+ch"], { "if": "zt1+l > ch+1e-6", "pts": [["renv", "zt1"]] }, [0, "zt1"]] } }
   ]
 }

@@ -1,4 +1,5 @@
 import type { BooleanKernel } from "./geometry/boolean/types";
+import type { SurfaceProcess, SurfaceRules } from "./geometry/surface";
 
 // ───────────────────────── Выражения и таблицы ─────────────────────────
 
@@ -73,6 +74,8 @@ export interface SolidCommon {
   name?: string;
   if?: Expr;
   material?: string;
+  /** Технологический процесс поверхности: один на всё тело или по классам граней. */
+  surface?: SurfaceProcess | SurfaceRules;
   crease?: number;
   uv?: UVMode;
   pos?: ExprList;
@@ -192,9 +195,35 @@ export interface MaterialDef {
   roughness?: number;
   clearcoat?: number;
   clearcoatRoughness?: number;
-  tex?: "turned" | "iso" | "none";
-  bump?: number;
+  /** Иризация тонкой плёнки (жёлтая хроматная пассивация цинка). */
+  iridescence?: number;
+  iridescenceIOR?: number;
+  /** Толщина плёнки, нм: [мин., макс.]. */
+  iridescenceThickness?: [number, number];
+  /** Микрорельеф самого материала или покрытия (формат proto-2). */
+  micro?: MicroDef;
+  /**
+   * Насколько покрытие скрывает следы обработки основы: 0 — полностью видны (оксидирование,
+   * пассивированная нержавейка), 1 — скрыты (горячее цинкование, формованный полимер).
+   */
+  cover?: number;
   uv?: UVMode;
+}
+
+/** Микрорельеф материала: частоты в 1/мм, высота в мм, вариации — доли шероховатости. */
+export interface MicroDef {
+  /** Частота зерна. */
+  scale: number;
+  /** Высота зерна. */
+  bump: number;
+  /** Вариация шероховатости от зерна. */
+  rough: number;
+  /** Частота пятен покрытия. */
+  mottle: number;
+  /** Вариация шероховатости от пятен. */
+  mottleAmp: number;
+  /** Вариация яркости от пятен (облачность цинка). */
+  tint?: number;
 }
 
 export interface Catalog {
@@ -241,6 +270,8 @@ export interface MeshData {
   position: Float32Array;
   normal: Float32Array;
   uv: Float32Array;
+  /** Код технологического процесса поверхности по вершинам (`SURFACE_PROCESSES`, 0 — не задан). */
+  surface: Uint8Array;
   index: Uint32Array;
 }
 

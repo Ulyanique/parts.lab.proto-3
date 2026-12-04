@@ -42,7 +42,34 @@ export async function exportModel(root: THREE.Object3D, kind: ExportKind, name: 
     wrap.scale.setScalar(0.001);
     wrap.add(root);
     wrap.updateMatrixWorld(true);
-    const out = (await new GLTFExporter().parseAsync(wrap, { binary: true })) as ArrayBuffer;
-    download(out, `${base}.glb`, "model/gltf-binary");
+    const plain = plainMaterials(root);
+    try {
+      const out = (await new GLTFExporter().parseAsync(wrap, { binary: true })) as ArrayBuffer;
+      download(out, `${base}.glb`, "model/gltf-binary");
+    } finally {
+      plain.forEach((m) => m.dispose());
+    }
   }
+}
+
+/**
+ * Микрорельеф вьюера — шейдерная вставка, в glTF она не переносится. Поэтому модель для экспорта
+ * получает копии материалов без вставки и без анизотропии (иначе файл объявил бы
+ * KHR_materials_anisotropy с силой 1 на всей детали). Коды процессов остаются в атрибуте `_SURFACE`.
+ */
+function plainMaterials(root: THREE.Object3D): THREE.Material[] {
+  const copies = new Map<THREE.Material, THREE.Material>();
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || Array.isArray(mesh.material)) return;
+    const src = mesh.material;
+    let copy = copies.get(src);
+    if (!copy) {
+      copy = src.clone();
+      if (copy instanceof THREE.MeshPhysicalMaterial) copy.anisotropy = 0;
+      copies.set(src, copy);
+    }
+    mesh.material = copy;
+  });
+  return [...copies.values()];
 }

@@ -6,7 +6,7 @@
  *   npm run visual -- --out /tmp/shots         # другой каталог
  *
  * Проверяется на каждом экране:
- *  - нет ошибок JavaScript на странице;
+ *  - нет ошибок JavaScript на странице и ошибок компиляции шейдеров (console.error от three.js);
  *  - сцена (canvas) отрисована и занимает место;
  *  - ни один видимый элемент не выходит за правый край экрана (нет горизонтальной прокрутки);
  *  - на сенсорных экранах видимые кнопки не ниже 44 px (зона касания).
@@ -56,6 +56,10 @@ try {
     await page.evaluateOnNewDocument("globalThis.__name = (fn) => fn");
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e instanceof Error ? e.message : String(e)));
+    // Ошибки компиляции шейдеров three.js не бросает, а пишет в console.error — ловим и их.
+    page.on("console", (m) => {
+      if (m.type() === "error" && /THREE|shader|WebGL/i.test(m.text())) errors.push(m.text().slice(0, 300));
+    });
     await page.setViewport({ width: screen.width, height: screen.height, hasTouch: screen.touch, isMobile: screen.touch });
     await page.goto(url, { waitUntil: "networkidle0" });
     // Ждём первую модель: исчезает индикатор построения.

@@ -15,3 +15,15 @@ export { auditMesh, auditMeshData, type MeshAudit } from "./topology/audit";
 export { cleanBooleanResult, cleanRaw, rawFromIndexed, WELD_TOLERANCE } from "./topology/clean";
 export { signedVolume } from "./topology/volume";
 export type { ClipSpec, Profile, V2 } from "./types";
+export {
+  assignSurface,
+  copySurfaceTags,
+  setSurfaceTags,
+  SURFACE_LABELS,
+  SURFACE_PROCESSES,
+  surfaceCode,
+  surfaceProcess,
+  surfaceTags,
+  type SurfaceProcess,
+  type SurfaceRules,
+} from "./surface";

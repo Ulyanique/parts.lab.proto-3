@@ -33,7 +33,7 @@ export class Viewer {
 
   constructor(container: HTMLElement, materials: Record<string, MaterialDef>) {
     this.renderer = createRenderer(container);
-    this.lib = new MaterialLib(materials, this.renderer.capabilities.getMaxAnisotropy());
+    this.lib = new MaterialLib(materials);
     this.env = createEnvironment(this.renderer);
     this.scene.environment = this.env.texture;
     this.scene.environmentIntensity = 1.0;

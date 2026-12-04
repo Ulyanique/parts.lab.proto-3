@@ -19,7 +19,7 @@
     { "id": "Lw", "label": "Lw — длина" }
   ],
   "solids": [
-    { "name": "Ролик", "op": "revolve", "material": "$mat", "seg": 96,
+    { "name": "Ролик", "op": "revolve", "surface": "ground", "material": "$mat", "seg": 96,
       "profile": [[0, "-Lw/2"], ["Dw/2", "-Lw/2", "f"], ["Dw/2", "Lw/2", "f"], [0, "Lw/2"]] }
   ]
 }

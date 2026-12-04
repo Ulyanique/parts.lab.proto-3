@@ -53,14 +53,14 @@
   ],
   "solids": [
     { "name": "Гайка", "op": "csg", "mode": "subtract", "material": "$finish",
-      "a": { "op": "revolve",
+      "a": { "op": "revolve", "surface": {"all": "forged", "clip": "trimmed"},
         "clip": { "sides": 6, "af": "s", "n": 16 },
         "profile": [
           ["rb", "m-csd"], ["rcs", "m"], ["dw/2", "m", 0.2],
           ["re", "m-(re-dw/2)*T30"], ["re", "(re-dw/2)*T30"],
           ["dw/2", 0, 0.2], ["rcs", 0], ["rb", "csd"]
         ] },
-      "b": { "op": "thread", "pitch": "P", "z0": "-2*P", "z1": "m+2*P",
+      "b": { "op": "thread", "surface": "tapped", "pitch": "P", "z0": "-2*P", "z1": "m+2*P",
         "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] } }
   ]
 }

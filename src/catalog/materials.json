@@ -2,29 +2,38 @@
   "zinc": {
     "name": "Сталь, цинк Zn (белый)",
     "density": 7850,
-    "color": "#b4bbc1",
+    "color": "#bdc5cd",
     "metalness": 1.0,
-    "roughness": 0.34,
-    "tex": "turned",
-    "bump": 0.05
+    "roughness": 0.3,
+    "clearcoat": 0.12,
+    "clearcoatRoughness": 0.35,
+    "micro": {"scale": 22, "bump": 0.004, "rough": 0.1, "mottle": 3.08, "mottleAmp": 0.045, "tint": 0.035},
+    "cover": 0.6
   },
   "zinc_yellow": {
     "name": "Сталь, цинк жёлтый (хромат)",
     "density": 7850,
-    "color": "#cfa93a",
+    "color": "#d6b04a",
     "metalness": 1.0,
-    "roughness": 0.3,
-    "tex": "turned",
-    "bump": 0.05
+    "roughness": 0.27,
+    "clearcoat": 0.2,
+    "clearcoatRoughness": 0.3,
+    "iridescence": 0.35,
+    "iridescenceIOR": 1.5,
+    "iridescenceThickness": [180, 520],
+    "micro": {"scale": 22, "bump": 0.004, "rough": 0.08, "mottle": 2.42, "mottleAmp": 0.054, "tint": 0.05},
+    "cover": 0.6
   },
   "black": {
     "name": "Сталь, чернение (оксид)",
     "density": 7850,
-    "color": "#34363a",
-    "metalness": 0.85,
-    "roughness": 0.36,
-    "tex": "turned",
-    "bump": 0.08
+    "color": "#2c2e31",
+    "metalness": 0.9,
+    "roughness": 0.42,
+    "clearcoat": 0.35,
+    "clearcoatRoughness": 0.32,
+    "micro": {"scale": 28, "bump": 0.003, "rough": 0.12, "mottle": 4.4, "mottleAmp": 0.027},
+    "cover": 0.0
   },
   "plain": {
     "name": "Сталь без покрытия",
@@ -32,8 +41,8 @@
     "color": "#8c9095",
     "metalness": 1.0,
     "roughness": 0.4,
-    "tex": "turned",
-    "bump": 0.1
+    "micro": {"scale": 30, "bump": 0.003, "rough": 0.09, "mottle": 5.5, "mottleAmp": 0.027},
+    "cover": 0.0
   },
   "a2": {
     "name": "Нержавеющая сталь A2 (AISI 304)",
@@ -41,18 +50,26 @@
     "color": "#cdd0d3",
     "metalness": 1.0,
     "roughness": 0.27,
-    "tex": "turned",
-    "bump": 0.06
+    "micro": {"scale": 40, "bump": 0.002, "rough": 0.07, "mottle": 6.6, "mottleAmp": 0.018},
+    "cover": 0.0
   },
-  "c1": {"name": "Нержавеющая сталь C1 (мартенситная, X20Cr13)", "density": 7700, "color": "#c4c8cc", "metalness": 1.0, "roughness": 0.3, "tex": "turned", "bump": 0.06},
+  "c1": {
+    "name": "Нержавеющая сталь C1 (мартенситная, X20Cr13)",
+    "density": 7700,
+    "color": "#c4c8cc",
+    "metalness": 1.0,
+    "roughness": 0.3,
+    "micro": {"scale": 40, "bump": 0.002, "rough": 0.07, "mottle": 6.0, "mottleAmp": 0.02},
+    "cover": 0.0
+  },
   "brass": {
     "name": "Латунь Л63",
     "density": 8440,
     "color": "#e3b660",
     "metalness": 1.0,
     "roughness": 0.22,
-    "tex": "turned",
-    "bump": 0.04
+    "micro": {"scale": 36, "bump": 0.0025, "rough": 0.06, "mottle": 4.84, "mottleAmp": 0.023, "tint": 0.015},
+    "cover": 0.0
   },
   "bearing": {
     "name": "Подшипниковая сталь ШХ15 (100Cr6)",
@@ -60,8 +77,8 @@
     "color": "#d9dbde",
     "metalness": 1.0,
     "roughness": 0.12,
-    "tex": "turned",
-    "bump": 0.02
+    "micro": {"scale": 60, "bump": 0.0008, "rough": 0.025, "mottle": 4, "mottleAmp": 0.015},
+    "cover": 0.0
   },
   "sheet": {
     "name": "Сталь листовая 08кп",
@@ -69,8 +86,8 @@
     "color": "#a9aeb3",
     "metalness": 1.0,
     "roughness": 0.3,
-    "tex": "turned",
-    "bump": 0.04
+    "micro": {"scale": 30, "bump": 0.003, "rough": 0.08, "mottle": 2, "mottleAmp": 0.05},
+    "cover": 0.0
   },
   "ceramic": {
     "name": "Керамика Si₃N₄",
@@ -80,7 +97,7 @@
     "roughness": 0.1,
     "clearcoat": 0.6,
     "clearcoatRoughness": 0.08,
-    "tex": "none"
+    "cover": 1.0
   },
   "polyamide": {
     "name": "Полиамид PA66-GF25",
@@ -89,8 +106,8 @@
     "metalness": 0.0,
     "roughness": 0.52,
     "uv": "iso",
-    "tex": "iso",
-    "bump": 0.25
+    "micro": {"scale": 18, "bump": 0.012, "rough": 0.12, "mottle": 1.2, "mottleAmp": 0.04, "tint": 0.03},
+    "cover": 1.0
   },
   "rubber": {
     "name": "Резина NBR 70 Shore A",
@@ -99,8 +116,8 @@
     "metalness": 0.0,
     "roughness": 0.78,
     "uv": "iso",
-    "tex": "iso",
-    "bump": 0.35
+    "micro": {"scale": 26, "bump": 0.01, "rough": 0.1, "mottle": 1.5, "mottleAmp": 0.05},
+    "cover": 1.0
   },
   "fkm": {
     "name": "Фторкаучук FKM",
@@ -109,7 +126,7 @@
     "metalness": 0.0,
     "roughness": 0.7,
     "uv": "iso",
-    "tex": "iso",
-    "bump": 0.3
+    "micro": {"scale": 26, "bump": 0.01, "rough": 0.1, "mottle": 1.5, "mottleAmp": 0.05, "tint": 0.03},
+    "cover": 1.0
   }
 }
