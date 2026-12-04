@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -11,11 +11,13 @@ afterAll(() => rmSync(temp, { recursive: true, force: true }));
 
 describe("сверка каталогов", () => {
   it("читает собственный каталог: наследование, таблицы и стандарты", () => {
-    expect(Object.keys(own)).toHaveLength(16);
+    expect(Object.keys(own)).toHaveLength(readdirSync(join(import.meta.dirname, "..", "..", "src", "catalog", "parts")).filter((f) => f.endsWith(".json")).length);
     expect(own.iso4017.standards[0]).toBe("ISO 4017");
     // iso4017 наследует строки iso4014 и таблицу metric (d, P).
     expect(own.iso4017.rows.M12).toMatchObject({ d: 12, P: 1.75, s: 18, lmin: 25 });
-    expect(own.gost5915.rows.M3).toBeUndefined();
+    // gost5915 наследует строки iso4032 и переопределяет s, m, dw по ГОСТ 5915-70.
+    expect(own.gost5915.rows.M3).toMatchObject({ s: 5.5, m: 2.4, dw: 5 });
+    expect(own.gost5915.rows.M22).toMatchObject({ s: 34, m: 19.8, dw: 31.4 });
   });
 
   it("каталог совпадает сам с собой", () => {

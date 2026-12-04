@@ -7,7 +7,8 @@ const first = RAW_PARTS.iso4014;
 describe("validatePart", () => {
   it("принимает все описания каталога", () => {
     const ids = Object.keys(RAW_PARTS);
-    expect(ids.length).toBe(16);
+    // Число деталей не фиксируется: каталог растёт (STANDARD.md, раздел о каталоге).
+    expect(ids.length).toBeGreaterThanOrEqual(17);
     for (const id of ids) {
       const result = validatePart(RAW_PARTS[id]);
       expect(result.ok, `${id}: ${result.ok ? "" : formatIssues(result.issues)}`).toBe(true);
@@ -73,7 +74,7 @@ describe("formatIssues", () => {
 
 describe("BASE_CATALOG", () => {
   it("содержит материалы, таблицы и детали", () => {
-    expect(Object.keys(BASE_CATALOG.materials).length).toBe(12);
+    expect(Object.keys(BASE_CATALOG.materials)).toEqual(expect.arrayContaining(["plain", "zinc", "a2", "c1", "brass", "bearing"]));
     expect(Object.keys(BASE_CATALOG.tables.metric)).toEqual(expect.arrayContaining(["M3", "M12", "M36"]));
     expect(Object.keys(BASE_CATALOG.parts).sort()).toEqual(Object.keys(RAW_PARTS).sort());
     for (const def of Object.values(BASE_CATALOG.parts)) {

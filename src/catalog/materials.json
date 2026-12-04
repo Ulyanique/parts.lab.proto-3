@@ -44,6 +44,7 @@
     "tex": "turned",
     "bump": 0.06
   },
+  "c1": {"name": "Нержавеющая сталь C1 (мартенситная, X20Cr13)", "density": 7700, "color": "#c4c8cc", "metalness": 1.0, "roughness": 0.3, "tex": "turned", "bump": 0.06},
   "brass": {
     "name": "Латунь Л63",
     "density": 8440,
