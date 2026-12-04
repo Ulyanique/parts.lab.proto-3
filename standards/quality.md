@@ -5,7 +5,8 @@
 - **QA-01. Портативный Chromium `@sparticuz/chromium`:** системные библиотеки и программный WebGL (SwiftShader)
   входят в пакет, устанавливать браузер не нужно. Вне AWS Lambda задаётся `AWS_LAMBDA_JS_RUNTIME=nodejs22.x`,
   иначе запуск падает на `libnspr4.so`. Если скрипт запускается через tsx, в странице объявляется
-  `globalThis.__name = (fn) => fn`.
+  `globalThis.__name = (fn) => fn`. Установка, проверенные версии и smoke-тест —
+  [`shared/BROWSER-TESTING.md`](shared/BROWSER-TESTING.md) (варианты `puppeteer-core` и `playwright-core`).
 - **QA-02. Автоматические проверки на каждом экране** (`npm run visual`):
   1. нет ошибок JavaScript, ошибок компиляции шейдеров и предупреждений three.js об устаревших API;
   2. canvas отрисован, и **модель видна**: в центральной трети вьюпорта ≥ 1 % пикселей имеют локальный

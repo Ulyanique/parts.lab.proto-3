@@ -18,7 +18,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const write = process.argv.includes("--write");
 const errors = [];
 

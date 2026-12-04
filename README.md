@@ -48,7 +48,9 @@ npm run visual     # скриншоты и проверки раскладки �
 ([proto-1](https://github.com/Ulyanique/parts.lab.proto-1), [proto-2](https://github.com/Ulyanique/parts.lab.proto-2),
 [proto-3](https://github.com/Ulyanique/parts.lab.proto-3), [proto-4](https://github.com/Ulyanique/parts.lab.proto-4)).
 Правила, общие для всех лабораторий Ulyanique (parts.lab и mat.lab: интерфейс, темы, клавиши, вьюпорт,
-материалы, ссылки, инженерия), — в **LABS**, папка [standards/](standards/README.md). Профиль parts.lab (паспорт
+материалы, ссылки, инженерия), — в **LABS**, папка [standards/](standards/README.md). Папка обмена экосистемы —
+Google Drive `arena.ai/LABS`; её общие документы (практики, установка браузера для визуальных тестов, репозитории,
+идеи) скопированы в [standards/shared/](standards/shared/README.md). Профиль parts.lab (паспорт
 детали, достоверность, геометрия) — [STANDARD.md](STANDARD.md), реестр репозиториев — [ecosystem.json](ecosystem.json),
 правила для агентов и журнал обмена опытом — [AGENTS.md](AGENTS.md).
 
