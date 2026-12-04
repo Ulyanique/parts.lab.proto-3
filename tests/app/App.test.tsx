@@ -388,7 +388,7 @@ describe("узкий и сенсорный экран", () => {
     expect(await screen.findAllByText(NUT)).toHaveLength(2);
     expect(catalog.hasAttribute("inert")).toBe(true);
 
-    fireEvent.click(button("Открыть параметры детали"));
+    fireEvent.click(button("Деталь: открыть параметры"));
     expect(inspector.hasAttribute("inert")).toBe(false);
     // На телефоне экспорт находится в панели детали.
     expect(within(inspector).getByRole("button", { name: "STL" })).toBeTruthy();

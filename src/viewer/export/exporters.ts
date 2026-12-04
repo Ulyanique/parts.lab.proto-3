@@ -36,19 +36,26 @@ export async function exportModel(root: THREE.Object3D, kind: ExportKind, name: 
   } else if (kind === "obj") {
     download(new OBJExporter().parse(root), `${base}.obj`, "text/plain");
   } else {
-    // glTF: Y вверх, метры
-    const wrap = new THREE.Group();
-    wrap.rotation.x = -Math.PI / 2;
-    wrap.scale.setScalar(0.001);
-    wrap.add(root);
-    wrap.updateMatrixWorld(true);
-    const plain = plainMaterials(root);
-    try {
-      const out = (await new GLTFExporter().parseAsync(wrap, { binary: true })) as ArrayBuffer;
-      download(out, `${base}.glb`, "model/gltf-binary");
-    } finally {
-      plain.forEach((m) => m.dispose());
-    }
+    download(await buildGlb(root), `${base}.glb`, "model/gltf-binary");
+  }
+}
+
+/**
+ * GLB из модели в системе координат CAD: поворот в glTF (Y вверх) и перевод в метры,
+ * материалы без шейдерной вставки. Отдельно от скачивания — чтобы файл проверялся
+ * glTF-Validator в тестах (LABS QA-09).
+ */
+export async function buildGlb(root: THREE.Object3D): Promise<ArrayBuffer> {
+  const wrap = new THREE.Group();
+  wrap.rotation.x = -Math.PI / 2;
+  wrap.scale.setScalar(0.001);
+  wrap.add(root);
+  wrap.updateMatrixWorld(true);
+  const plain = plainMaterials(root);
+  try {
+    return (await new GLTFExporter().parseAsync(wrap, { binary: true })) as ArrayBuffer;
+  } finally {
+    plain.forEach((m) => m.dispose());
   }
 }
 

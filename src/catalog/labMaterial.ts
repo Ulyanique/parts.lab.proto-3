@@ -9,7 +9,10 @@
  * - `native` — наш `MaterialDef` целиком в диалекте `parts-lab.proto-3/material`: переход туда и обратно без потерь.
  *
  * Родной документ сверяется с переносимыми секциями: расхождение (например, 7.85 против 7850) — ошибка,
- * а не повод молча выбрать одно из значений. Графы mat.lab (`matgen/graph`, `procmat/graph`) здесь
+ * а не повод молча выбрать одно из значений. Так же проверяется родной документ proto-4: он не применяется
+ * (берётся appearance), но противоречивый или не соответствующий схеме файл не принимается.
+ * Соответствие проверяется общим набором proto-4 `standards/conformance/material-v1` (tests/conformance/).
+ * Правило: парсер не принимает ничего, что отклоняет JSON Schema. Графы mat.lab (`matgen/graph`, `procmat/graph`) здесь
  * не исполняются и не преобразуются: без `appearance` такой материал не принимается.
  */
 import { z } from "zod";
@@ -67,6 +70,30 @@ const nativeDocSchema = z.strictObject({
   uv: z.enum(["turned", "iso"]).optional(),
 });
 
+/** Родной документ proto-4 (`MaterialDef` proto-4) — как условие JSON Schema для его диалекта. */
+const native4DocSchema = z.strictObject({
+  name: z.string().min(1).max(200),
+  family: z.string().min(1).max(200).optional(),
+  color,
+  metalness: unit,
+  roughness: unit,
+  density,
+  micro: z.union([z.enum(["fine", "turned", "none"]), microSchema]).optional(),
+  cover: unit.optional(),
+  clearcoat: unit.optional(),
+  clearcoatRoughness: unit.optional(),
+  sheen: unit.optional(),
+  iridescence: unit.optional(),
+  iridescenceIOR: ior.optional(),
+  iridescenceThickness: film.optional(),
+});
+
+/** Диалекты с описанным родным документом: для них схема требует и appearance, и engineering. */
+const NATIVE_DOCS: Partial<Record<(typeof DIALECTS)[number], z.ZodType<Record<string, unknown>>>> = {
+  [NATIVE_DIALECT]: nativeDocSchema,
+  "parts-lab.proto-4/material": native4DocSchema,
+};
+
 const packageSchema = z
   .strictObject({
     schema: z.literal(LAB_MATERIAL),
@@ -88,6 +115,32 @@ const packageSchema = z
 export type LabMaterial = z.infer<typeof packageSchema>;
 
 const PBR_KEYS = ["clearcoat", "clearcoatRoughness", "iridescence", "iridescenceIOR"] as const;
+
+const near = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+
+/**
+ * Родной документ (общие поля proto-3 и proto-4) против переносимых секций: имя, плотность, весь набор PBR
+ * и плёнка. Необязательное поле должно быть либо в обоих местах с одним значением, либо нигде.
+ */
+function nativeConflict(doc: LabMaterial, nd: Record<string, unknown>): string | null {
+  const def = nd as MaterialDef;
+  if (def.name !== doc.name) return "name и native.document.name различаются";
+  if (!near(doc.engineering!.densityKgM3, def.density!)) return "плотность в engineering и native различается";
+  const want = appearanceOf(def);
+  const got = doc.appearance!;
+  for (const k of ["baseColor", "metalness", "roughness", ...PBR_KEYS] as const) {
+    const x = got[k], y = want[k];
+    const same = x === undefined || y === undefined ? x === y : typeof x === "number" ? near(x, y as number) : String(x).toLowerCase() === y;
+    if (!same) return `appearance.${k} и native различаются`;
+  }
+  const sx = got.sheen, sy = nd.sheen as number | undefined;
+  if ((sx === undefined) !== (sy === undefined) || (sx !== undefined && !near(sx, sy!))) return "appearance.sheen и native различаются";
+  const fx = got.iridescenceThicknessNm, fy = want.iridescenceThicknessNm;
+  if (fx || fy) {
+    if (!fx || !fy || !near(fx[0], fy[0]) || !near(fx[1], fy[1])) return "appearance.iridescenceThicknessNm и native различаются";
+  }
+  return null;
+}
 
 function appearanceOf(def: MaterialDef): NonNullable<LabMaterial["appearance"]> {
   const a: NonNullable<LabMaterial["appearance"]> = {
@@ -150,8 +203,6 @@ export function parseLabMaterial(text: string): FromLabResult {
   return fromLabMaterial(input);
 }
 
-const near = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
-
 /** Разобранный документ → материал каталога. Документ возвращается целиком для обратной записи. */
 export function fromLabMaterial(input: unknown): FromLabResult {
   const structural = checkStructure(input);
@@ -164,23 +215,18 @@ export function fromLabMaterial(input: unknown): FromLabResult {
   const doc = parsed.data;
   const { appearance, engineering, native } = doc;
 
-  if (native?.dialect === NATIVE_DIALECT) {
-    const nd = nativeDocSchema.safeParse(native.document);
+  const nativeSchema = native && NATIVE_DOCS[native.dialect];
+  if (native && nativeSchema) {
+    if (!appearance || !engineering) return fail(`диалект ${native.dialect} требует и appearance, и engineering`);
+    const nd = nativeSchema.safeParse(native.document);
     if (!nd.success) {
       const issue = nd.error.issues[0];
       return fail(`native.document.${issue.path.join(".")} — ${issue.message}`);
     }
-    const def = nd.data as MaterialDef;
     // Родной документ и переносимые секции должны говорить одно и то же.
-    if (engineering && !near(engineering.densityKgM3, def.density!)) return fail("плотность в engineering и native различается");
-    if (appearance) {
-      const a = appearanceOf(def);
-      for (const k of ["baseColor", "metalness", "roughness"] as const) {
-        const x = appearance[k], y = a[k];
-        if (typeof x === "number" ? !near(x, y as number) : String(x).toLowerCase() !== y) return fail(`appearance.${k} и native различаются`);
-      }
-    }
-    return { ok: true, id: doc.id, def, doc, losses: [] };
+    const conflict = nativeConflict(doc, nd.data);
+    if (conflict) return fail(conflict);
+    if (native.dialect === NATIVE_DIALECT) return { ok: true, id: doc.id, def: nd.data as MaterialDef, doc, losses: [] };
   }
 
   if (!appearance) return fail(`диалект ${native?.dialect} без appearance: нужен адаптер графа`);

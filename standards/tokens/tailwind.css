@@ -1,4 +1,4 @@
-/* Сгенерировано standards/tools/build.mjs из tokens.json (LABS 0.3.0). Не править вручную. */
+/* Сгенерировано standards/tools/build.mjs из tokens.json (LABS 0.4.0). Не править вручную. */
 /* Подключать после @import "tailwindcss" и tokens.css. */
 
 @theme inline {
@@ -13,6 +13,7 @@
   --color-ink-muted: var(--lab-color-ink-muted);
   --color-ink-faint: var(--lab-color-ink-faint);
   --color-accent: var(--lab-color-accent);
+  --color-focus: var(--lab-color-focus);
   --color-accent-ink: var(--lab-color-accent-ink);
   --color-warn: var(--lab-color-warn);
   --color-danger: var(--lab-color-danger);

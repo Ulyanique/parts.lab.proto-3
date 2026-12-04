@@ -31,7 +31,7 @@ export default tseslint.config(
   },
   {
     // Инструменты общего стандарта LABS — чистый Node.js без зависимостей.
-    files: ["standards/tools/**/*.mjs"],
+    files: ["standards/tools/**/*.mjs", "scripts/labs/**/*.mjs"],
     languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.node } },
   },
   {

@@ -36,8 +36,8 @@ export function Header({ viewerRef }: HeaderProps) {
         {roomy && <ExportButtons viewerRef={viewerRef} />}
         <ThemeButton />
         {!wide && (
-          <button className={button} onClick={() => dispatch({ type: "setPanel", panel: "inspector" })} aria-label="Открыть параметры детали">
-            Деталь ›
+          <button className={button} onClick={() => dispatch({ type: "setPanel", panel: "inspector" })} aria-label="Деталь: открыть параметры">
+            Деталь <span aria-hidden="true">›</span>
           </button>
         )}
       </div>

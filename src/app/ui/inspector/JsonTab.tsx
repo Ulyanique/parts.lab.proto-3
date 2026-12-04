@@ -46,7 +46,7 @@ export function JsonTab({ partId, text, modified, onApply, onReset }: JsonTabPro
         value={value}
         onChange={(e) => setValue(e.target.value)}
         aria-label="Описание детали в формате JSON"
-        className="min-h-0 flex-1 resize-none rounded-control border border-control bg-bg p-2 font-mono text-small leading-normal text-ink outline-none focus:border-accent"
+        className="min-h-0 flex-1 resize-none rounded-control border border-control bg-bg p-2 font-mono text-small leading-normal text-ink outline-none focus:border-focus"
       />
       {error && <div className="mt-2 font-mono text-small text-danger">{error}</div>}
       <div className="mt-2 flex gap-1.5">

@@ -48,7 +48,7 @@ export function CatalogPanel() {
           aria-label="Поиск деталей"
           aria-keyshortcuts="/"
           type="search"
-          className="h-field w-full rounded-control border border-control bg-bg px-2 font-mono text-small text-ink-strong outline-none placeholder:text-ink-faint focus:border-accent pointer-coarse:h-touch pointer-coarse:text-touch-input"
+          className="h-field w-full rounded-control border border-control bg-bg px-2 font-mono text-small text-ink-strong outline-none placeholder:text-ink-faint focus:border-focus pointer-coarse:h-touch pointer-coarse:text-touch-input"
         />
         {importError && <div className="mt-2 font-mono text-label leading-snug text-danger">{importError}</div>}
         {skipped.length > 0 && (

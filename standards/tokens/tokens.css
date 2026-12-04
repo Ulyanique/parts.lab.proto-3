@@ -1,4 +1,4 @@
-/* Сгенерировано standards/tools/build.mjs из tokens.json (LABS 0.3.0). Не править вручную. */
+/* Сгенерировано standards/tools/build.mjs из tokens.json (LABS 0.4.0). Не править вручную. */
 
 /* Тёмная тема — по умолчанию; светлая — по системной настройке или data-theme="light" на <html>. */
 :root {
@@ -14,6 +14,7 @@
   --lab-color-ink-muted: #a3a9af;
   --lab-color-ink-faint: #80868c;
   --lab-color-accent: #ff6a1a;
+  --lab-color-focus: #ff6a1a;
   --lab-color-accent-ink: #0c0d0e;
   --lab-color-warn: #e0a43a;
   --lab-color-danger: #f87171;
@@ -32,7 +33,7 @@
   --lab-text-touch-input: 16px;
   --lab-tracking-label: 0.1em;
   --lab-tracking-brand: 0.28em;
-  --lab-radius-control: 2px;
+  --lab-radius-control: 0px;
   --lab-size-header: 40px;
   --lab-size-control: 24px;
   --lab-size-field: 28px;
@@ -71,6 +72,7 @@
   --lab-color-ink-muted: #52575e;
   --lab-color-ink-faint: #62676f;
   --lab-color-accent: #b4390a;
+  --lab-color-focus: #b4390a;
   --lab-color-accent-ink: #ffffff;
   --lab-color-warn: #9a5306;
   --lab-color-danger: #b91c1c;
@@ -96,6 +98,7 @@
     --lab-color-ink-muted: #52575e;
     --lab-color-ink-faint: #62676f;
     --lab-color-accent: #b4390a;
+    --lab-color-focus: #b4390a;
     --lab-color-accent-ink: #ffffff;
     --lab-color-warn: #9a5306;
     --lab-color-danger: #b91c1c;

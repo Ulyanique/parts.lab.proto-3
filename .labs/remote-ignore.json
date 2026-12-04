@@ -1,0 +1,41 @@
+{
+  "schema": "labs.remote-ignore/1",
+  "$comment": "Файлы папки arena.ai/LABS, которые proto-3 намеренно не держит в standards/shared/.",
+  "files": [
+    {
+      "driveId": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
+      "name": "2026-12-04-parts-1-4-cross-review.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1mhoJD_Wxq-oqn6hO1gcVC-nqRw9zw1fX",
+      "name": "parts-cage-audit-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "15-yq2DwqBjkgf6QBM713BNtF8gL41L6T",
+      "name": "parts-proto-1-bearing-export-verification.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "18UclGgLVNnkjRKF8ZSTvEuChMyaXrPxE",
+      "name": "parts-proto-1-cage-worker-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1T0N_ptWWpCPt-CijRNPJQTibk_g-oCTf",
+      "name": "parts-proto-1-independent-cage-and-sync.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1DiFhbHbTOpAxJpfS2osljIBBs_cMSm-M",
+      "name": "parts-proto-2-labs-sync-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6",
+      "name": "standards",
+      "reason": "подпапка нормативного пакета: сверяется с standards/ по manifest.json, не с shared/"
+    }
+  ]
+}

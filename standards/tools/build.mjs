@@ -8,7 +8,8 @@
  *
  * Что проверяется:
  *  - tokens/tokens.css и tokens/tailwind.css совпадают с генерацией из tokens/tokens.json;
- *  - контраст по WCAG 2.2 в обеих темах: текст ≥ 4,5 : 1 к фонам, граница поля ≥ 3 : 1 (ui-ux.md, UI-07);
+ *  - контраст по WCAG 2.2 в обеих темах: текст ≥ 4,5 : 1 к фонам, граница поля и фокус ≥ 3 : 1 (ui-ux.md, UI-07);
+ *  - решения LABS D-1 (скругление 0) и D-2 (24/28/44 px) из shared/DECISIONS.md;
  *  - keymap.json: у действий уникальные id и клавиши, клавиши предметных областей не заняты общими;
  *  - manifest.json: версия и SHA-256 каждого файла стандарта (по нему соседи сверяют, что копии одинаковы).
  */
@@ -18,7 +19,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const write = process.argv.includes("--write");
 const errors = [];
 
@@ -104,7 +105,16 @@ function checkContrast() {
     }
     const r = contrast(c("accent-ink"), c("accent"));
     if (r < 4.5) errors.push(`контраст ${theme}: accent-ink на accent = ${r.toFixed(2)} < 4,5`);
+    // Фокус — отдельный токен (LABS D-3): кольцо должно быть видно на любой поверхности.
+    for (const s of surfaces) {
+      const f = contrast(c("focus"), c(s));
+      if (f < 3) errors.push(`контраст ${theme}: focus на ${s} = ${f.toFixed(2)} < 3`);
+    }
   }
+  // Решения LABS, проверяемые по значению (shared/DECISIONS.md).
+  if (tokens.radius.control.$value !== "0px") errors.push(`D-1: radius.control = ${tokens.radius.control.$value}, ожидается 0px`);
+  if (tokens.size.control.$value !== "24px" || tokens.size.field.$value !== "28px" || tokens.size.touch.$value !== "44px")
+    errors.push("D-2: высоты control/field/touch должны быть 24/28/44 px");
 }
 
 // ─────────────── раскладка клавиш ───────────────

@@ -10,13 +10,19 @@
  *    и предупреждений three.js об устаревших свойствах;
  *  - сцена (canvas) отрисована и занимает место, в центре вьюпорта видна модель (локальные перепады яркости);
  *  - ни один видимый элемент не выходит за правый край экрана (нет горизонтальной прокрутки);
- *  - на сенсорных экранах видимые кнопки не ниже 44 px (зона касания).
+ *  - на сенсорных экранах видимые кнопки не ниже 44 px (зона касания);
+ *  - доступность по axe-core (WCAG 2.1 A/AA, нарушения serious/critical);
+ *  - цвета, скругления и высоты кнопок — из токенов LABS (standards/tokens/tokens.json);
+ *  - интерфейс без сцены совпадает с эталоном tests/visual-baseline/ (pixelmatch).
  * Код выхода ненулевой, если хоть одна проверка не прошла.
+ *
+ *   npm run visual -- --update-baseline        # перезаписать эталоны после намеренного изменения UI
  */
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { preview } from "vite";
 import type { Page } from "puppeteer-core";
+import { checkA11y, checkTokens, compareBaseline, tokenSpec } from "./visualChecks";
 
 // Вне AWS Lambda пакет не распаковывает свои библиотеки (libnspr4 и др.), пока не увидит
 // переменную среды Lambda. Задаётся до импорта пакета.
@@ -90,6 +96,7 @@ async function modelPixels(page: Page): Promise<number | null> {
 const outIndex = process.argv.indexOf("--out");
 const outDir = outIndex > 0 ? process.argv[outIndex + 1] : join(import.meta.dirname, "..", ".visual");
 mkdirSync(outDir, { recursive: true });
+const updateBaseline = process.argv.includes("--update-baseline");
 
 const server = await preview({ preview: { port: 0, host: "127.0.0.1" }, logLevel: "silent" });
 const url = server.resolvedUrls?.local[0];
@@ -147,6 +154,9 @@ try {
 
     const pixels = await modelPixels(page);
     const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+    const tokens = await checkTokens(page, tokenSpec(screen.theme ?? "dark"), screen.touch);
+    const a11y = await checkA11y(page);
+    const baseline = await compareBaseline(page, screen.name, outDir, updateBaseline);
 
     let keys: string[] = [];
     if (screen.keys) {
@@ -169,8 +179,16 @@ try {
       ...(screen.touch && !report.coarse ? ["эмуляция сенсорного экрана не включила (pointer: coarse)"] : []),
       ...(theme === (screen.theme ?? "dark") ? [] : [`тема «${theme}» вместо «${screen.theme ?? "dark"}»`]),
       ...keys,
+      ...tokens.colors.map((e) => `цвет не из токенов LABS: ${e}`),
+      ...tokens.radii.map((e) => `скругление не из токенов LABS: ${e}`),
+      ...tokens.heights.map((e) => `высота кнопки не из токенов LABS: ${e}`),
+      ...a11y.map((e) => `доступность: ${e}`),
+      ...(baseline.status === "changed"
+        ? [`интерфейс отличается от эталона на ${(baseline.share * 100).toFixed(2)} % (${baseline.diff}); если так и задумано — npm run visual -- --update-baseline`]
+        : []),
     ];
-    const share = pixels === null ? "" : ` (детали модели — ${(pixels * 100).toFixed(1)} % центра)`;
+    const base = baseline.status === "ok" ? `, эталон ${(baseline.share * 100).toFixed(2)} %` : baseline.status === "changed" ? "" : `, эталон ${baseline.status === "created" ? "создан" : "обновлён"}`;
+    const share = pixels === null ? "" : ` (детали модели — ${(pixels * 100).toFixed(1)} % центра${base})`;
     console.log(`${problems.length ? "✗" : "✓"} ${screen.name}${share}${problems.map((p) => `\n    ${p}`).join("")}`);
     failures.push(...problems.map((p) => `${screen.name}: ${p}`));
     await page.close();
