@@ -1,0 +1,21 @@
+{
+  "standard": "LABS",
+  "version": "0.2.0",
+  "files": {
+    "README.md": "b07beb2342f20599553cbfa37b2302170c863c1b4ccbc5b941c162c232212f12",
+    "engineering.md": "6eda0d44e2f7894a657902fc4c4273f338d0f752b696f48f1b4db5f9d7b5f13d",
+    "keymap.json": "ac6996e085cb99f583d7b9ff23dd06b961bdf007fec2a391a100b54e14fe6570",
+    "materials.md": "508f1f1a89abdcabc3b9e71383c5617f854c7298c4127264e70171305043baf7",
+    "process.md": "3d9e5c0e8e72779fd0d430f3c7221d093962b611c8b5d3afa2ef717fcd677e44",
+    "profiles/mat-lab.md": "8a6eb76ee748a121c863a401171ad831015a40d0f840ec009b1fe773d698b5bd",
+    "quality.md": "6ba1cb35db06fe4dfcfc47c6fe54efa82764a9453dacf9df5fba402b3f06a8a0",
+    "schemas/lab-material.schema.json": "aab2cadc69281feed7e0547b6dc89214f05a2f356ff884b67ef107009249e731",
+    "state.md": "ad7c1bdb0a509f64c40dbb182caa7330682b69162493becdbdf9620f56713faf",
+    "tokens/tailwind.css": "bfa2446dba2d6f91a9e3a824bc472d35a3f177b218edc9c4cae634ed117b8bbb",
+    "tokens/tokens.css": "dedd0255b6a1805f2208b1be6f2c9dfc340d712a3b56f7bc2ce5ee1323e89e05",
+    "tokens/tokens.json": "110839ac90062612dd0b3c2860dfbbd4718c51b933635f762ca3286d5cb4379a",
+    "tools/build.mjs": "416541befcd5fb1a153b6d9edcd5c4ed26b98046a348678315819a443c4ce14f",
+    "ui-ux.md": "43da4ec231ea8c117205a0692a04b03d9ba9ed42e6d735f51f21a5cc1c625d0e",
+    "viewer.md": "b2cf66dfcf0885d802f16422dbe439fa303a846fc600d67c0f371851f9cb6cb0"
+  }
+}

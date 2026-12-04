@@ -40,7 +40,7 @@ export function ShareButton() {
       <button className={button} title="Ссылка на деталь с текущими параметрами" onClick={share}>
         Ссылка
       </button>
-      <span role="status" className="font-mono text-[10px] text-dim empty:hidden">
+      <span role="status" className="font-mono text-label text-ink-faint empty:hidden">
         {status === "copied" ? "скопировано" : status === "failed" ? "скопируйте адрес из строки браузера" : ""}
       </span>
     </>

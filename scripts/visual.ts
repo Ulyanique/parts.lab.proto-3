@@ -29,6 +29,10 @@ interface Screen {
   width: number;
   height: number;
   touch: boolean;
+  /** Тема LABS (UI-02); по умолчанию тёмная. Обе темы проверяются на узком и широком экране (QA-03). */
+  theme?: "dark" | "light";
+  /** Проверить горячие клавиши: `?` открывает справку, Esc закрывает (UI-42). */
+  keys?: boolean;
 }
 
 const SCREENS: Screen[] = [
@@ -36,8 +40,10 @@ const SCREENS: Screen[] = [
   { name: "phone-landscape-780x360", width: 780, height: 360, touch: true },
   { name: "tablet-768x1024", width: 768, height: 1024, touch: true },
   { name: "laptop-1024x768", width: 1024, height: 768, touch: false },
-  { name: "desktop-1440x900", width: 1440, height: 900, touch: false },
+  { name: "desktop-1440x900", width: 1440, height: 900, touch: false, keys: true },
   { name: "desktop-1920x1080", width: 1920, height: 1080, touch: false },
+  { name: "light-phone-360x780", width: 360, height: 780, touch: true, theme: "light" },
+  { name: "light-desktop-1440x900", width: 1440, height: 900, touch: false, theme: "light" },
 ];
 
 /** Минимальная доля «деталированных» пикселей в центре вьюпорта: иначе модель не нарисована. */
@@ -97,6 +103,8 @@ try {
     const page = await browser.newPage();
     // tsx (esbuild, keepNames) оборачивает функции в __name(); в странице такой функции нет.
     await page.evaluateOnNewDocument("globalThis.__name = (fn) => fn");
+    // Тема — через общий ключ lab.theme: так проверяется и скрипт до первой отрисовки в index.html.
+    await page.evaluateOnNewDocument(`try { localStorage.setItem("lab.theme", ${JSON.stringify(screen.theme ?? "dark")}) } catch {}`);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e instanceof Error ? e.message : String(e)));
     // Ошибки компиляции шейдеров three.js не бросает, а пишет в console.error — ловим и их.
@@ -138,6 +146,17 @@ try {
     }, screen.touch);
 
     const pixels = await modelPixels(page);
+    const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+
+    let keys: string[] = [];
+    if (screen.keys) {
+      await page.mouse.click(screen.width / 2, screen.height / 2);
+      await page.keyboard.press("?");
+      const opened = await page.evaluate(() => !!document.querySelector("dialog[open]"));
+      await page.keyboard.press("Escape");
+      const closed = await page.evaluate(() => !document.querySelector("dialog[open]"));
+      keys = [...(opened ? [] : ["клавиша ? не открыла справку"]), ...(closed ? [] : ["Esc не закрыл справку"])];
+    }
 
     const problems = [
       ...errors.map((e) => `ошибка на странице: ${e}`),
@@ -148,6 +167,8 @@ try {
       ...report.overflow.map((e) => `выходит за край экрана: ${e}`),
       ...report.small.map((e) => `кнопка меньше 44 px: ${e}`),
       ...(screen.touch && !report.coarse ? ["эмуляция сенсорного экрана не включила (pointer: coarse)"] : []),
+      ...(theme === (screen.theme ?? "dark") ? [] : [`тема «${theme}» вместо «${screen.theme ?? "dark"}»`]),
+      ...keys,
     ];
     const share = pixels === null ? "" : ` (детали модели — ${(pixels * 100).toFixed(1)} % центра)`;
     console.log(`${problems.length ? "✗" : "✓"} ${screen.name}${share}${problems.map((p) => `\n    ${p}`).join("")}`);

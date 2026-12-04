@@ -57,7 +57,7 @@ export function InspectorPanel({ viewerRef }: InspectorPanelProps) {
           />
         )}
       </div>
-      <div className="border-t border-line px-4 py-2 font-mono text-[10px] leading-relaxed text-dim">
+      <div className="border-t border-line px-4 py-2 font-mono text-label leading-relaxed text-ink-faint">
         Единицы — мм · плотность по материалу · экспорт в CAD-ориентации (Z вверх)
         {model ? "" : " · геометрия строится в фоновом потоке"}
       </div>

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import type { Viewer } from "@/viewer";
 import { BuildProvider } from "./build/BuildProvider";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { KeyboardShortcuts } from "./ui/hotkeys/KeyboardShortcuts";
 import { StoreProvider } from "./store/StoreProvider";
 import { CatalogPanel } from "./ui/layout/CatalogPanel";
 import { Header } from "./ui/layout/Header";
@@ -18,11 +19,12 @@ export default function App() {
     <ErrorBoundary>
       <StoreProvider>
         <BuildProvider>
-          <div className="grid h-dvh grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-cols-[232px_minmax(0,1fr)_304px] xl:grid-cols-[252px_minmax(0,1fr)_330px]">
+          <div className="grid h-dvh grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-cols-[var(--lab-size-panel-start-lg)_minmax(0,1fr)_var(--lab-size-panel-end-lg)] xl:grid-cols-[var(--lab-size-panel-start)_minmax(0,1fr)_var(--lab-size-panel-end)]">
             <Header viewerRef={viewerRef} />
             <CatalogPanel />
             <ViewportPanel viewerRef={viewerRef} />
             <InspectorPanel viewerRef={viewerRef} />
+            <KeyboardShortcuts viewerRef={viewerRef} />
           </div>
         </BuildProvider>
       </StoreProvider>

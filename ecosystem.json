@@ -1,6 +1,7 @@
 {
-  "$comment": "Реестр репозиториев экосистемы parts.lab. Одинаковый файл лежит в каждом репозитории; используется scripts/crosscheck.ts. См. STANDARD.md.",
+  "$comment": "Реестр репозиториев экосистемы parts.lab. Одинаковый файл лежит в каждом репозитории; используется scripts/crosscheck.ts. См. STANDARD.md и standards/ (LABS).",
   "standard": "STANDARD.md",
+  "uls": "standards/manifest.json",
   "self": "proto-3",
   "repos": [
     { "id": "proto-1", "url": "https://github.com/Ulyanique/parts.lab.proto-1", "catalog": "src/catalog" },

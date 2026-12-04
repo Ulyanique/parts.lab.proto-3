@@ -47,8 +47,13 @@ npm run visual     # скриншоты и проверки раскладки �
 Проект — часть экосистемы из четырёх параллельно развивающихся репозиториев
 ([proto-1](https://github.com/Ulyanique/parts.lab.proto-1), [proto-2](https://github.com/Ulyanique/parts.lab.proto-2),
 [proto-3](https://github.com/Ulyanique/parts.lab.proto-3), [proto-4](https://github.com/Ulyanique/parts.lab.proto-4)).
-Общие правила описаны в [STANDARD.md](STANDARD.md), реестр репозиториев — в [ecosystem.json](ecosystem.json),
-правила для агентов и журнал обмена опытом — в [AGENTS.md](AGENTS.md).
+Правила, общие для всех лабораторий Ulyanique (parts.lab и mat.lab: интерфейс, темы, клавиши, вьюпорт,
+материалы, ссылки, инженерия), — в **LABS**, папка [standards/](standards/README.md). Профиль parts.lab (паспорт
+детали, достоверность, геометрия) — [STANDARD.md](STANDARD.md), реестр репозиториев — [ecosystem.json](ecosystem.json),
+правила для агентов и журнал обмена опытом — [AGENTS.md](AGENTS.md).
+
+**Клавиши** (LABS, `standards/keymap.json`): F / Home — вписать модель, 1–4 — виды ISO, спереди, сверху, справа,
+W — каркас, T — вращение, `/` — поиск, `?` — справка, Esc — закрыть панель.
 
 ## Архитектура
 

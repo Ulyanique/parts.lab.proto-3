@@ -15,22 +15,22 @@ export function PartHeader({ part, custom, modified, onRemove }: PartHeaderProps
   return (
     <div className="border-b border-line px-4 py-3">
       <div className="flex items-start justify-between gap-2">
-        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">{groupName(groupOf(part.group))}</div>
+        <div className="font-mono text-label uppercase tracking-label text-ink-faint">{groupName(groupOf(part.group))}</div>
         {custom && (
           <button className={button} title="Удалить импортированную деталь" onClick={onRemove}>
             удалить
           </button>
         )}
       </div>
-      <div className="mt-1 text-[13px] leading-snug text-hi">{part.title ?? part.id}</div>
-      <div className="mt-0.5 text-[11px] text-mute">{part.subtitle}</div>
+      <div className="mt-1 text-value leading-snug text-ink-strong">{part.title ?? part.id}</div>
+      <div className="mt-0.5 text-small text-ink-muted">{part.subtitle}</div>
       <div className="mt-2 flex flex-wrap gap-1">
-        <span className="border border-acc/70 px-1.5 font-mono text-[10px] text-acc" title={primary ? describeRel(primary) : undefined}>
+        <span className="border border-accent/70 px-1.5 font-mono text-label text-accent" title={primary ? describeRel(primary) : undefined}>
           {primary?.code ?? part.id}
         </span>
-        {modified && <span className="border border-warn/70 px-1.5 font-mono text-[10px] text-warn">изменено</span>}
+        {modified && <span className="border border-warn/70 px-1.5 font-mono text-label text-warn">изменено</span>}
         {relatedStandards(part).map((s) => (
-          <span key={s.code} className="border border-line2 px-1.5 font-mono text-[10px] text-mute" title={describeRel(s)}>
+          <span key={s.code} className="border border-line-strong px-1.5 font-mono text-label text-ink-muted" title={describeRel(s)}>
             {s.code}
             {s.rel === "≈" ? " ≈" : ""}
           </span>

@@ -64,7 +64,7 @@ export function Drawer({ side, open, onClose, title, initialFocus, children }: D
 
   return (
     <>
-      {overlay && <div className="fixed inset-0 z-30 bg-black/60" onClick={onClose} aria-hidden="true" />}
+      {overlay && <div className="fixed inset-0 z-30 bg-scrim" onClick={onClose} aria-hidden="true" />}
       <aside
         ref={ref}
         aria-label={title}
@@ -77,7 +77,7 @@ export function Drawer({ side, open, onClose, title, initialFocus, children }: D
           "flex min-h-0 flex-col border-line bg-panel",
           side === "left" ? "border-r" : "border-l",
           !wide && [
-            "fixed inset-y-0 z-40 w-[min(88vw,360px)] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-2xl transition-transform duration-200 motion-reduce:transition-none",
+            "fixed inset-y-0 z-40 w-[min(88vw,var(--lab-size-drawer-max))] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] transition-transform duration-200 motion-reduce:transition-none",
             side === "left" ? "left-0 pl-[env(safe-area-inset-left)]" : "right-0 pr-[env(safe-area-inset-right)]",
             open ? "translate-x-0" : side === "left" ? "-translate-x-full" : "translate-x-full",
           ],
@@ -85,7 +85,7 @@ export function Drawer({ side, open, onClose, title, initialFocus, children }: D
       >
         {!wide && (
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">{title}</span>
+            <span className="font-mono text-label uppercase tracking-label text-ink-faint">{title}</span>
             <button className={button} onClick={onClose} aria-label={`Закрыть: ${title}`}>
               ×
             </button>

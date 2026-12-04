@@ -4,11 +4,12 @@ import type { ViewName, Viewer } from "@/viewer";
 import { useAppState, useDispatch } from "../../store/StoreProvider";
 import { activeButton, button } from "../styles";
 
+/** Порядок видов — LABS UI-14 (совпадает с клавишами 1–4 в standards/keymap.json). */
 const VIEWS: { id: ViewName; label: string }[] = [
   { id: "iso", label: "ISO" },
   { id: "front", label: "ФРОНТ" },
-  { id: "right", label: "ПРАВО" },
   { id: "top", label: "СВЕРХУ" },
+  { id: "right", label: "ПРАВО" },
 ];
 
 export interface ViewToolbarProps {
@@ -30,17 +31,17 @@ export function ViewToolbar({ viewerRef, canExplode }: ViewToolbarProps) {
           {v.label}
         </button>
       ))}
-      <span className="mx-1 h-4 w-px bg-line2" />
-      <button className={clsx(button, view.wire && activeButton)} onClick={() => setView({ wire: !view.wire })}>
+      <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+      <button className={clsx(button, view.wire && activeButton)} aria-pressed={view.wire} onClick={() => setView({ wire: !view.wire })}>
         КАРКАС
       </button>
-      <button className={clsx(button, view.rotate && activeButton)} onClick={() => setView({ rotate: !view.rotate })}>
+      <button className={clsx(button, view.rotate && activeButton)} aria-pressed={view.rotate} onClick={() => setView({ rotate: !view.rotate })}>
         ВРАЩЕНИЕ
       </button>
       {canExplode && (
         <>
-          <span className="mx-1 h-4 w-px bg-line2" />
-          <label className="font-mono text-[10px] tracking-wider text-mute" htmlFor="explode">
+          <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+          <label className="font-mono text-label tracking-label text-ink-muted" htmlFor="explode">
             РАЗНЕСЕНИЕ
           </label>
           <input

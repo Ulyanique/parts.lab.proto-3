@@ -77,6 +77,13 @@ export class Viewer {
     this.loop.request();
   }
 
+  /** Вписать модель в кадр, не меняя направления взгляда. */
+  fit(): void {
+    const target = new THREE.Vector3(0, this.stage.model ? this.currentHeight() : 0, 0);
+    this.rig.fit(this.radius, target);
+    this.loop.request();
+  }
+
   setExplode(t: number): void {
     if (!this.stage.model) return;
     this.stage.setExplode(t);

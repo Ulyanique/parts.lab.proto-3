@@ -24,11 +24,11 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.message === null) return this.props.children;
     return (
       <div className="flex h-full items-center justify-center bg-bg p-8 text-ink">
-        <div className="max-w-lg border border-red-500/50 bg-panel p-6">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-red-400">Ошибка приложения</div>
-          <div className="mt-2 font-mono text-[12px] leading-relaxed">{this.state.message}</div>
+        <div className="max-w-lg border border-danger/60 bg-panel p-6">
+          <div className="font-mono text-small uppercase tracking-label text-danger">Ошибка приложения</div>
+          <div className="mt-2 font-mono text-body leading-relaxed">{this.state.message}</div>
           <button
-            className="mt-4 h-7 border border-line2 px-3 font-mono text-[10px] uppercase tracking-wider text-mute hover:border-hi hover:text-hi"
+            className="mt-4 h-field border border-line-strong px-3 font-mono text-label uppercase tracking-label text-ink-muted hover:border-ink-strong hover:text-ink-strong"
             onClick={() => window.location.reload()}
           >
             Перезагрузить

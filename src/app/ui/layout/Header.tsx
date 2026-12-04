@@ -3,6 +3,7 @@ import type { Viewer } from "@/viewer";
 import { useDispatch } from "../../store/StoreProvider";
 import { button } from "../styles";
 import { MEDIA, useMediaQuery } from "../useMediaQuery";
+import { ThemeButton } from "../theme/ThemeButton";
 import { ExportButtons } from "./ExportButtons";
 
 export interface HeaderProps {
@@ -10,7 +11,7 @@ export interface HeaderProps {
 }
 
 /**
- * Шапка приложения: название и экспорт. На узком экране — кнопки выдвижных панелей,
+ * Шапка приложения: название, экспорт и переключатель темы. На узком экране — кнопки выдвижных панелей,
  * а экспорт переезжает в панель детали.
  */
 export function Header({ viewerRef }: HeaderProps) {
@@ -26,13 +27,14 @@ export function Header({ viewerRef }: HeaderProps) {
             Каталог
           </button>
         )}
-        <span className="font-mono text-[13px] font-semibold tracking-[0.28em] text-hi">PARTGEN</span>
-        <span className="hidden truncate font-mono text-[10px] tracking-wider text-dim xl:inline">
+        <span className="font-mono text-value font-semibold tracking-brand text-ink-strong">PARTGEN</span>
+        <span className="hidden truncate font-mono text-label tracking-label text-ink-faint xl:inline">
           ПРОЦЕДУРНЫЙ ГЕНЕРАТОР СТАНДАРТНЫХ ДЕТАЛЕЙ · ISO · DIN · ГОСТ
         </span>
       </div>
       <div className="flex items-center gap-1.5">
         {roomy && <ExportButtons viewerRef={viewerRef} />}
+        <ThemeButton />
         {!wide && (
           <button className={button} onClick={() => dispatch({ type: "setPanel", panel: "inspector" })} aria-label="Открыть параметры детали">
             Деталь ›

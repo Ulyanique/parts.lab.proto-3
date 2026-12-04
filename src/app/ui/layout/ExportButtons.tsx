@@ -43,9 +43,9 @@ export function ExportButtons({ viewerRef, className }: ExportButtonsProps) {
 
   return (
     <div className={clsx("flex flex-wrap items-center gap-1.5", className)}>
-      {failure && <span className="mr-2 max-w-[40ch] truncate font-mono text-[10px] text-red-400">{failure}</span>}
+      {failure && <span className="mr-2 max-w-[40ch] truncate font-mono text-label text-danger">{failure}</span>}
       <ShareButton />
-      <span className="ml-1 mr-1 font-mono text-[10px] tracking-wider text-dim">ЭКСПОРТ</span>
+      <span className="ml-1 mr-1 font-mono text-label tracking-label text-ink-faint">ЭКСПОРТ</span>
       {EXPORT_OPTIONS.map((o) => (
         <button key={o.kind} className={button} title={o.hint} disabled={!result || exporting !== null} onClick={() => exportGeometry(o.kind)}>
           {exporting === o.kind ? "…" : o.label}

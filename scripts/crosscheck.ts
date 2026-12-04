@@ -1,7 +1,7 @@
 /**
  * Сверка каталога с соседними репозиториями экосистемы parts.lab (см. ecosystem.json).
  * Для каждого соседа берётся ветка с самым свежим коммитом (или заданная `--ref`),
- * общие детали сравниваются по стандартам и значениям таблиц.
+ * общие детали сравниваются по стандартам и значениям таблиц, а папка standards/ (LABS) — по manifest.json.
  *
  *   npm run crosscheck                          # все соседи, свежайшие ветки
  *   npm run crosscheck -- --ref proto-2=main    # конкретная ветка
@@ -12,7 +12,7 @@
  * неверная сторона исправляется (STANDARD.md, «Сверка с соседями»).
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadCatalog } from "./crosscheck/catalog";
@@ -62,12 +62,35 @@ const passportLine = (r: PassportReport) =>
   `Паспорт по общей схеме (schemas/part-passport.schema.json): ${r.valid} из ${r.total}` +
   (r.samples.length ? `\n\n${r.samples.map((s) => `- ${s}`).join("\n")}` : "") +
   "\n";
+
+interface UlsManifest {
+  version: string;
+  files: Record<string, string>;
+}
+const readUls = (dir: string): UlsManifest | null => {
+  const file = join(dir, "standards", "manifest.json");
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as UlsManifest) : null;
+};
+const ourUls = readUls(root);
+
+/** Совпадает ли папка standards/ (LABS) у соседа с нашей: версия и хэши файлов из manifest.json. */
+function ulsLine(dir: string): string {
+  const theirs = readUls(dir);
+  if (!theirs) return "LABS: папки `standards/` нет — предложено скопировать (LABS PR-09).\n";
+  if (!ourUls) return `LABS: у соседа ${theirs.version}, у нас нет.\n`;
+  const names = new Set([...Object.keys(ourUls.files), ...Object.keys(theirs.files)]);
+  const diff = [...names].filter((n) => ourUls.files[n] !== theirs.files[n]);
+  const ver = theirs.version === ourUls.version ? `LABS ${theirs.version}` : `LABS ${theirs.version} (у нас ${ourUls.version})`;
+  return diff.length ? `${ver}: отличаются ${diff.join(", ")}\n` : `${ver}: совпадает\n`;
+}
+
 const sections: string[] = [
   `## Сверка каталога ${eco.self} с соседями (${new Date().toISOString().slice(0, 10)})`,
   "",
   `### ${eco.self} (этот репозиторий)`,
   "",
   passportLine(checkPassports(ours)),
+  ourUls ? `LABS ${ourUls.version}\n` : "LABS: папки `standards/` нет\n",
 ];
 
 for (const repo of eco.repos.filter((r) => r.id !== eco.self)) {
@@ -82,6 +105,7 @@ for (const repo of eco.repos.filter((r) => r.id !== eco.self)) {
     const theirs = loadCatalog(join(dir!, repo.catalog));
     sections.push(formatReport(`${repo.id} (${label}), деталей: ${Object.keys(theirs).length}`, compareCatalogs(ours, theirs)));
     sections.push(passportLine(checkPassports(theirs)));
+    sections.push(ulsLine(dir!));
   } catch (e) {
     sections.push(`### ${repo.id}\n\nНе удалось получить каталог: ${(e as Error).message.split("\n")[0]}\n`);
   } finally {
