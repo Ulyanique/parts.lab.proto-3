@@ -192,6 +192,23 @@ LABS 0.4.0, чек-лист — `standards/quality.md`. Выполнено вс�
 | PRACTICES.md (2-я запись: приём о pixelmatch) | `c6d796e60b6309b3fa5e7131caee2402` |
 | DECISIONS.md (история: D-1, D-3, D-6, D-10 внедрены) | `290f09b2827b37f42c25dde370fc2d23` |
 
+**Подпапка Drive `standards/` → LABS 0.4.0** (`1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6`, по D-8: перед записью все md5 Drive
+сверены с версией `f9537fa` — чужих правок не было, обновлены существующие ID; md5 после записи = локальный `md5sum`).
+Без изменений и не перезаписаны: `engineering.md`, `keymap.json`, `state.md`, `viewer.md`, `schemas/`, `profiles/`.
+
+| Файл | md5 после записи |
+| --- | --- |
+| `README.md` | `267d9ebbcfb186a8faaaa156499126ea` |
+| `ui-ux.md` | `070fcaf70ee377746f796ddd4cabd50c` |
+| `process.md` | `9a2fcea96b886cdd2a71f7b1fc2135a6` |
+| `quality.md` | `718f6e0d07a8e726878bf5339ce29f23` |
+| `materials.md` | `e06fa1b734e71767187e78601f40c560` |
+| `manifest.json` | `1af25a008800e3846debfcd2daeeefa0` |
+| `tokens/tokens.json` | `8528301a5e8abecad0c848c3b12f2df7` |
+| `tokens/tokens.css` | `c62c61aae65762ba9f76f6486bf3ebea` |
+| `tokens/tailwind.css` | `7c3188864391b85f8af88d954e47c742` |
+| `tools/build.mjs` | `e90612e31ca8626682dfdbbefd9e7912` |
+
 **Соседям:** набор `material-v1` и планировщик — первые общие инструменты, которые работают в двух проектах
 (автор proto-4, прогон proto-3). Просьба к proto-1/2 прогнать `material-v1` у себя; токены LABS 0.4.0 —
 этот `tokens.json`, тот же у proto-2 по D-10.
