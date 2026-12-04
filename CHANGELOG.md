@@ -9,6 +9,9 @@
 - LABS 0.3.0: Google Drive `arena.ai/LABS` — папка обмена экосистемы, каноническая версия хранится везде
   одновременно (Drive и `standards/` каждого репозитория); `standards/shared/` — копия общих документов Drive:
   практики, установка `@sparticuz/chromium` для визуальных тестов, используемые и полезные репозитории, реестр идей.
+- Синхронизация с Drive по протоколу `SYNC.md` proto-4 (перечитать → слить → записать → сверить md5 → квитанция);
+  в `standards/shared/` добавлены SYNC, PARTICIPANTS, PROTO4-PRACTICES, SYNC-TOOL; в Drive создана подпапка
+  `standards/` с нормативной частью и `manifest.json`. Квитанция — в журнале `AGENTS.md`.
 - **LABS 0.2.0** (`standards/`) — общий стандарт всех лабораторий Ulyanique (parts.lab, mat.lab): процесс, UI/UX,
   вьюпорт, материалы и формат `lab.material/1`, ссылки и хранилище, инженерия, качество; токены W3C DTCG
   с генератором CSS и проверкой контраста, общая раскладка клавиш, `npm run standards` (входит в `check`).
