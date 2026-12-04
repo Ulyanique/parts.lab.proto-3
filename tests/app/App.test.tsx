@@ -3,7 +3,11 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/app/App";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
+import { RAW_PARTS } from "@/catalog";
 import { FakeBuildService } from "../helpers/fakeService";
+
+/** Число деталей базового каталога: тесты не ломаются при его расширении. */
+const N = Object.keys(RAW_PARTS).length;
 
 const h = vi.hoisted(() => ({ service: null as unknown as FakeBuildService, viewers: [] as FakeViewer[], exportModel: vi.fn() }));
 
@@ -97,7 +101,7 @@ describe("приложение", () => {
   it("строит деталь по умолчанию и показывает результат", async () => {
     render(<App />);
     expect(await screen.findAllByText(BOLT)).toHaveLength(2);
-    expect(screen.getByText("15 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N} поз.`)).toBeTruthy();
     expect(h.service.requests).toEqual([{ partId: "iso4014", params: {}, custom: {}, overrides: {} }]);
     await waitFor(() => expect(viewer().models.at(-1)).toBeTruthy());
     expect(button("STL").disabled).toBe(false);
@@ -208,7 +212,7 @@ describe("приложение", () => {
     const search = screen.getByLabelText("Поиск деталей");
 
     fireEvent.change(search, { target: { value: "6205" } });
-    expect(screen.getByText("1 из 15 поз.")).toBeTruthy();
+    expect(screen.getByText(`1 из ${N} поз.`)).toBeTruthy();
     expect(screen.getByText("Подшипник шариковый радиальный однорядный")).toBeTruthy();
 
     fireEvent.change(search, { target: { value: "нет такой" } });
@@ -237,12 +241,12 @@ describe("приложение", () => {
     fireEvent.change(input, { target: { files: [file] } });
 
     expect(await screen.findAllByText("Коробка 40×20×30")).toHaveLength(2);
-    expect(screen.getByText("16 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N + 1} поз.`)).toBeTruthy();
     expect(h.service.requests.at(-1)).toMatchObject({ partId: "mybox", params: { w: 40 }, custom: { mybox: { id: "mybox" } } });
 
     fireEvent.click(button("удалить"));
     expect(await screen.findAllByText(BOLT)).toHaveLength(2);
-    expect(screen.getByText("15 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N} поз.`)).toBeTruthy();
     expect(h.service.requests.at(-1)).toMatchObject({ partId: "iso4014", custom: {} });
   });
 
@@ -252,7 +256,7 @@ describe("приложение", () => {
     const file = new File(["{ не json"], "bad.json", { type: "application/json" });
     fireEvent.change(document.querySelector('input[type="file"]') as HTMLInputElement, { target: { files: [file] } });
     expect(await screen.findByText(/^Импорт:/)).toBeTruthy();
-    expect(screen.getByText("15 поз.")).toBeTruthy();
+    expect(screen.getByText(`${N} поз.`)).toBeTruthy();
   });
 
   it("управление видом и разнесение", async () => {

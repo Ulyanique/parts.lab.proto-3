@@ -11,7 +11,7 @@ afterAll(() => rmSync(temp, { recursive: true, force: true }));
 
 describe("сверка каталогов", () => {
   it("читает собственный каталог: наследование, таблицы и стандарты", () => {
-    expect(Object.keys(own)).toHaveLength(15);
+    expect(Object.keys(own)).toHaveLength(16);
     expect(own.iso4017.standards[0]).toBe("ISO 4017");
     // iso4017 наследует строки iso4014 и таблицу metric (d, P).
     expect(own.iso4017.rows.M12).toMatchObject({ d: 12, P: 1.75, s: 18, lmin: 25 });

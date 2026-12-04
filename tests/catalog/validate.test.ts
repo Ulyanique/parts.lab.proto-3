@@ -7,7 +7,7 @@ const first = RAW_PARTS.iso4014;
 describe("validatePart", () => {
   it("принимает все описания каталога", () => {
     const ids = Object.keys(RAW_PARTS);
-    expect(ids.length).toBe(15);
+    expect(ids.length).toBe(16);
     for (const id of ids) {
       const result = validatePart(RAW_PARTS[id]);
       expect(result.ok, `${id}: ${result.ok ? "" : formatIssues(result.issues)}`).toBe(true);

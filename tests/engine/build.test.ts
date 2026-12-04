@@ -156,3 +156,25 @@ describe("расширение каталога", () => {
     expect(r.volume).toBeGreaterThan(ring * 0.97);
   });
 });
+
+describe("DIN 934 против ISO 4032", () => {
+  it("M16 (равные s): разница объёмов = сечение гайки × разница высот", () => {
+    // Сечение: шестигранник s = 24 минус отверстие с резьбой (D₁ плюс половина профиля до D).
+    const hex = (Math.sqrt(3) / 2) * 24 ** 2;
+    const d1 = 16 - 1.0825 * 2;
+    const hole = (Math.PI / 4) * d1 ** 2 + ((Math.PI / 4) * (16 ** 2 - d1 ** 2)) / 2;
+    const iso = build("iso4032", { size: "M16" });
+    const din = build("din934", { size: "M16" });
+    const perMm = (iso.volume - din.volume) / (14.8 - 13);
+    expect(Math.abs(perMm / (hex - hole) - 1)).toBeLessThan(0.03);
+  });
+
+  it("M12: s = 19 по DIN, m = 10", () => {
+    const r = build("din934", { size: "M12" });
+    expect(r.designation).toBe("Гайка DIN 934 – M12 – 8");
+    const dim = (id: string) => r.dims.find((d) => d.id === id)?.value;
+    expect(dim("s")).toBe("19");
+    expect(dim("m")).toBe("10");
+    expect(r.warnings).toEqual([]);
+  });
+});

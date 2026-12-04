@@ -5,6 +5,7 @@ import type { ViewName } from "./camera/views";
 import { createRenderer } from "./core/createRenderer";
 import { observeSize } from "./core/observeSize";
 import { RenderLoop } from "./core/RenderLoop";
+import { disposeObject } from "./core/disposeObject";
 import { createEnvironment } from "./environment/createEnvironment";
 import { fitGround, createGround } from "./lighting/ground";
 import { createLights, fitLights, type LightRig } from "./lighting/lights";
@@ -23,17 +24,18 @@ export class Viewer {
   private readonly lib: MaterialLib;
   private readonly lights: LightRig;
   private readonly ground: THREE.Mesh;
-  private readonly env: THREE.Texture;
+  private readonly env: THREE.WebGLRenderTarget;
   private readonly loop: RenderLoop;
   private readonly stopObserving: () => void;
   private radius = 30;
   private lastRadius = 0;
+  private disposed = false;
 
   constructor(container: HTMLElement, materials: Record<string, MaterialDef>) {
     this.renderer = createRenderer(container);
     this.lib = new MaterialLib(materials, this.renderer.capabilities.getMaxAnisotropy());
     this.env = createEnvironment(this.renderer);
-    this.scene.environment = this.env;
+    this.scene.environment = this.env.texture;
     this.scene.environmentIntensity = 1.0;
 
     this.loop = new RenderLoop(this.renderFrame);
@@ -98,14 +100,23 @@ export class Viewer {
     return this.renderer.domElement.toDataURL("image/png");
   }
 
+  /** Освободить все ресурсы вьюера. Повторный вызов ничего не делает. */
   dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
     this.loop.stop();
     this.stopObserving();
     this.rig.dispose();
     this.stage.dispose();
     this.lib.dispose();
+    this.scene.environment = null;
     this.env.dispose();
+    disposeObject(this.ground);
+    this.lights.key.dispose(); // освобождает карту теней
+    this.lights.top.dispose();
+    this.renderer.renderLists.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 
