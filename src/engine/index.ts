@@ -3,7 +3,7 @@ export { meshBuffers } from "./assembly";
 export { buildPart } from "./build";
 export { BuildError, errorMessage } from "./errors";
 export { ev, fmtNum, num } from "./expr";
-export { auditMesh, createManifoldKernel } from "./geometry";
+export { auditMesh, auditMeshData, createManifoldKernel } from "./geometry";
 export type { BooleanKernel, BooleanMode, MeshAudit } from "./geometry";
 export { describeParams, getRows, resolveParams } from "./params";
 export { buildScope } from "./scope";

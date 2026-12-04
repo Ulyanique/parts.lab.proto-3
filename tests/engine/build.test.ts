@@ -126,7 +126,11 @@ describe("замкнутость сеток", () => {
     ["iso4014", { size: "M12", l: 60 }],
     ["iso4032", { size: "M12" }],
     ["iso4762", { size: "M8", l: 30 }],
-  ])("%s: нет открытых рёбер", (id, params) => {
+    ["iso7089", { size: "M22" }],
+    ["iso7089", { size: "M27" }],
+    // Все детали каталога с параметрами по умолчанию.
+    ...Object.keys(BASE_CATALOG.parts).map((id) => [id, {}] as [string, Record<string, unknown>]),
+  ])("%s %j: сетка замкнута и согласованно ориентирована", (id, params) => {
     const r = build(id, params);
     for (const mesh of meshesOf(r.scene)) {
       const g = new THREE.BufferGeometry();
@@ -136,6 +140,19 @@ describe("замкнутость сеток", () => {
       expect(audit.openEdges, id).toBe(0);
       expect(audit.nonManifoldEdges, id).toBe(0);
       expect(audit.degenerate, id).toBe(0);
+      expect(audit.inconsistentWindingEdges, id).toBe(0);
+      expect(audit.duplicateTriangles, id).toBe(0);
+      expect(audit.invalid, id).toBe(0);
     }
+  });
+});
+
+describe("расширение каталога", () => {
+  it("шайба ISO 7089 M22: размеры из таблицы, объём кольца без фаски — верхняя граница", () => {
+    const r = build("iso7089", { size: "M22" });
+    expect(r.designation).toBe("Шайба M22 – 200HV ISO 7089");
+    const ring = (Math.PI / 4) * (39 ** 2 - 23 ** 2) * 3;
+    expect(r.volume).toBeLessThanOrEqual(ring + 1e-6);
+    expect(r.volume).toBeGreaterThan(ring * 0.97);
   });
 });

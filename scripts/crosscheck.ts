@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadCatalog } from "./crosscheck/catalog";
 import { compareCatalogs, formatReport } from "./crosscheck/compare";
+import { checkPassports, type PassportReport } from "./crosscheck/passport";
 
 interface Repo {
   id: string;
@@ -57,7 +58,17 @@ function checkout(repo: Repo, dir: string): string {
 
 const self = eco.repos.find((r) => r.id === eco.self)!;
 const ours = loadCatalog(join(root, self.catalog));
-const sections: string[] = [`## Сверка каталога ${eco.self} с соседями (${new Date().toISOString().slice(0, 10)})`, ""];
+const passportLine = (r: PassportReport) =>
+  `Паспорт по общей схеме (schemas/part-passport.schema.json): ${r.valid} из ${r.total}` +
+  (r.samples.length ? `\n\n${r.samples.map((s) => `- ${s}`).join("\n")}` : "") +
+  "\n";
+const sections: string[] = [
+  `## Сверка каталога ${eco.self} с соседями (${new Date().toISOString().slice(0, 10)})`,
+  "",
+  `### ${eco.self} (этот репозиторий)`,
+  "",
+  passportLine(checkPassports(ours)),
+];
 
 for (const repo of eco.repos.filter((r) => r.id !== eco.self)) {
   let dir = locals[repo.id];
@@ -70,6 +81,7 @@ for (const repo of eco.repos.filter((r) => r.id !== eco.self)) {
     }
     const theirs = loadCatalog(join(dir!, repo.catalog));
     sections.push(formatReport(`${repo.id} (${label}), деталей: ${Object.keys(theirs).length}`, compareCatalogs(ours, theirs)));
+    sections.push(passportLine(checkPassports(theirs)));
   } catch (e) {
     sections.push(`### ${repo.id}\n\nНе удалось получить каталог: ${(e as Error).message.split("\n")[0]}\n`);
   } finally {

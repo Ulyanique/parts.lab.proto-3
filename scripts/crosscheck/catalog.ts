@@ -13,6 +13,8 @@ export interface NeutralPart {
   id: string;
   standards: string[];
   rows: Rows;
+  /** Исходное описание детали как оно лежит в репозитории (для проверки паспорта по общей схеме). */
+  raw: Record<string, unknown>;
 }
 
 export type NeutralCatalog = Record<string, NeutralPart>;
@@ -95,10 +97,27 @@ export function loadCatalog(catalogDir: string): NeutralCatalog {
     const t = def.table;
     if (isObj(t) && typeof t.ref === "string") own = refTables[t.ref] ?? {};
     else if (isRows(t)) own = t;
-    else if (typeof t === "string") own = mergeRows(namedTables[t] ?? {}, isRows(def.rows) ? def.rows : {}, undefined);
     else if (isRows(def.rows)) own = def.rows;
     const base = typeof def.extends === "string" ? rowsOf(def.extends, [...stack, id]) : {};
     return (rowsCache[id] = mergeRows(base, own, def.dropRows));
+  };
+  /** Имя общей таблицы (формат proto-3: `"table": "metric"`), в том числе унаследованное через `extends`. */
+  const tableNameOf = (id: string, stack: string[] = []): string | undefined => {
+    const def = defs[id];
+    if (!def || stack.includes(id)) return undefined;
+    if (typeof def.table === "string") return def.table;
+    return typeof def.extends === "string" ? tableNameOf(def.extends, [...stack, id]) : undefined;
+  };
+  /**
+   * Как `getRows` в движке proto-3: если у детали есть свои строки, из общей таблицы берутся только значения
+   * для этих ключей; если строк нет — вся таблица. Новые строки общей таблицы не добавляют типоразмеры деталям.
+   */
+  const effectiveRows = (id: string): Rows => {
+    const rows = rowsOf(id);
+    const name = tableNameOf(id);
+    const table = name ? namedTables[name] ?? {} : {};
+    const keys = Object.keys(rows).length ? Object.keys(rows) : Object.keys(table);
+    return Object.fromEntries(keys.map((k) => [k, { ...(table[k] ?? {}), ...(rows[k] ?? {}) }]));
   };
 
   const out: NeutralCatalog = {};
@@ -106,7 +125,7 @@ export function loadCatalog(catalogDir: string): NeutralCatalog {
     const def = defs[id];
     const base = typeof def.extends === "string" ? defs[def.extends] : undefined;
     const standards = codesOf(def).length ? codesOf(def) : base ? codesOf(base) : [];
-    out[id] = { id, standards, rows: rowsOf(id) };
+    out[id] = { id, standards, rows: effectiveRows(id), raw: def };
   }
   return out;
 }

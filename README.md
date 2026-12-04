@@ -27,6 +27,7 @@ npm test           # тесты (vitest)
 npm run typecheck  # tsc --noEmit
 npm run lint       # eslint
 npm run audit      # аудит каталога (схема, паспорт стандартов, шаг резьбы по ISO 261)
+npm run schema     # пересоздать schemas/part-passport.schema.json (общая JSON Schema паспорта)
 npm run check      # typecheck + lint + test + audit + build (псевдоним: verify)
 npm run crosscheck # сверка каталога с соседними репозиториями parts.lab
 npm run visual     # скриншоты и проверки раскладки в @sparticuz/chromium (после build)
@@ -65,7 +66,8 @@ npm run visual     # скриншоты и проверки раскладки �
   ни `eval`, ни `Function`, ни выход в глобальное окружение невозможны.
 - **Описания проверяются схемами zod** при импорте, редактировании и загрузке сохранённого состояния.
 - **Топология**: сетки свариваются (`weld`), из них удаляются вырожденные треугольники, ориентация наружу определяется по знаку объёма.
-  Замкнутость проверяется `auditMesh`.
+  Замкнутость проверяется `auditMesh` / `auditMeshData` (без three.js; общий набор примеров с proto-4 —
+  `tests/fixtures/topology-fixtures.json`).
 
 ## Формат описания детали
 

@@ -19,6 +19,8 @@ export async function createManifoldKernel(options: { wasmBinary?: Uint8Array } 
 
 class ManifoldKernel implements BooleanKernel {
   readonly id = "manifold-3d";
+  /** Число неосвобождённых объектов WASM. После любой операции, в том числе с ошибкой, равно нулю. */
+  live = 0;
 
   constructor(private readonly wasm: ManifoldToplevel) {}
 
@@ -35,20 +37,26 @@ class ManifoldKernel implements BooleanKernel {
   }
 
   private apply(op: ManifoldOp, a: THREE.BufferGeometry, bs: readonly THREE.BufferGeometry[]): THREE.BufferGeometry {
-    const operands = [a, ...bs].map((g, i) => this.toManifold(g, i));
-    const created: Manifold[] = [];
+    // Все объекты ядра — и операнды, и промежуточные результаты — копятся в одном списке
+    // с самого начала: если не удастся преобразовать второй операнд, первый тоже освободится.
+    // (Предложено proto-4, коммит 01e0a92.)
+    const owned: Manifold[] = [];
     try {
+      const operands = [a, ...bs].map((g, i) => this.own(owned, this.toManifold(g, i)));
       let current = operands[0];
-      for (let i = 1; i < operands.length; i++) {
-        current = this.combine(op, current, operands[i]);
-        created.push(current);
-      }
+      for (let i = 1; i < operands.length; i++) current = this.own(owned, this.combine(op, current, operands[i]));
       return this.fromManifold(current);
     } finally {
-      // Каждый объект ядра освобождается ровно один раз: память WASM не собирается сборщиком мусора.
-      for (const m of created) m.delete();
-      for (const m of operands) m.delete();
+      // Каждый объект освобождается ровно один раз: память WASM не собирается сборщиком мусора.
+      for (const m of owned) m.delete();
+      this.live -= owned.length;
     }
+  }
+
+  private own(owned: Manifold[], m: Manifold): Manifold {
+    owned.push(m);
+    this.live++;
+    return m;
   }
 
   private combine(op: ManifoldOp, a: Manifold, b: Manifold): Manifold {
@@ -71,6 +79,7 @@ class ManifoldKernel implements BooleanKernel {
     try {
       m = new this.wasm.Manifold(mesh);
     } catch (e) {
+      // Конструктор бросил исключение — объект не создан, освобождать нечего.
       // Ядро отклоняет незамкнутые сетки и сетки с вырожденными треугольниками.
       throw new BuildError(`Булева операция: тело №${operand + 1} не замкнуто или вырождено (${errorMessage(e)})`);
     }

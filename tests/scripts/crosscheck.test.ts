@@ -38,3 +38,12 @@ describe("сверка каталогов", () => {
     expect(formatReport("proto-x", diff)).toMatch(/M12\.s: у нас 18, у соседа 19/);
   });
 });
+
+describe("сверка каталогов: общая таблица proto-3", () => {
+  it("строки общей таблицы не добавляют детали типоразмеры, которых нет в её rows", () => {
+    // M18/M22/M27 есть в metric и в ISO 7089, но не в ISO 4014/4032.
+    expect(own.iso7089.rows.M22).toMatchObject({ d: 22, P: 2.5, d1: 23, d2: 39, h: 3 });
+    expect(own.iso4014.rows.M18).toBeUndefined();
+    expect(own.iso4035.rows.M22).toBeUndefined();
+  });
+});
