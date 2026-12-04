@@ -31,7 +31,7 @@ export function ViewToolbar({ viewerRef, canExplode }: ViewToolbarProps) {
           {v.label}
         </button>
       ))}
-      <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+      <span className="mx-1 hidden h-4 w-px bg-line-strong md:block" aria-hidden="true" />
       <button className={clsx(button, view.wire && activeButton)} aria-pressed={view.wire} onClick={() => setView({ wire: !view.wire })}>
         КАРКАС
       </button>
@@ -40,7 +40,7 @@ export function ViewToolbar({ viewerRef, canExplode }: ViewToolbarProps) {
       </button>
       {canExplode && (
         <>
-          <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+          <span className="mx-1 hidden h-4 w-px bg-line-strong md:block" aria-hidden="true" />
           <label className="font-mono text-label tracking-label text-ink-muted" htmlFor="explode">
             РАЗНЕСЕНИЕ
           </label>
