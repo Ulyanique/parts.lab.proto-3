@@ -31,7 +31,7 @@ export function CatalogPanel() {
   };
 
   return (
-    <Drawer side="left" title="Каталог" open={panel === "catalog"} onClose={() => dispatch({ type: "setPanel", panel: null })}>
+    <Drawer side="left" title="Каталог" initialFocus="input" open={panel === "catalog"} onClose={() => dispatch({ type: "setPanel", panel: null })}>
       <div className="border-b border-line p-3">
         <input
           value={query}
