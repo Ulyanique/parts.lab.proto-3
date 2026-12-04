@@ -84,6 +84,22 @@ describe("BASE_CATALOG", () => {
     }
   });
 
+  it("металл отражает не меньше диэлектрика: F0 ≥ 0,04 (приём proto-2, 50dce03)", () => {
+    // F0 = metalness·Y(color) + (1 − metalness)·0,04, Y — линейная яркость sRGB. Металл с F0 < 0,04
+    // темнее любого пластика и при любом свете «проваливается» в чёрное (так было у чернения: 0,028).
+    const lin = (h: string) => {
+      const c = parseInt(h, 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    for (const [id, m] of Object.entries(BASE_CATALOG.materials)) {
+      if ((m.metalness ?? 0) < 0.5 || !/^#[0-9a-f]{6}$/i.test(m.color ?? "")) continue;
+      const c = m.color!;
+      const y = 0.2126 * lin(c.slice(1, 3)) + 0.7152 * lin(c.slice(3, 5)) + 0.0722 * lin(c.slice(5, 7));
+      const f0 = m.metalness! * y + (1 - m.metalness!) * 0.04;
+      expect(f0, id).toBeGreaterThanOrEqual(0.04);
+    }
+  });
+
   it("плотность материалов задана в кг/м³", () => {
     for (const [id, m] of Object.entries(BASE_CATALOG.materials)) {
       expect(m.density, id).toBeGreaterThan(1000);

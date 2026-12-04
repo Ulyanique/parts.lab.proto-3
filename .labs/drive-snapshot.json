@@ -2,7 +2,7 @@
  "schema": "labs.drive-snapshot/1",
  "folderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
  "complete": true,
- "observedAt": "2026-12-04T17:15:00Z",
+ "observedAt": "2026-12-04T18:14:00Z",
  "files": [
   {
    "id": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
@@ -35,7 +35,7 @@
    "id": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
    "name": "EXCHANGE.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "50051278338c12ba22ff24543bafd061",
+   "md5Checksum": "d9bae71181116dc3a21e7f1176088b6f",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -53,7 +53,7 @@
    "id": "1dBCtVZ3ctWJsoPLxNPzl96s7lmvSV1Pk",
    "name": "IDEAS.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "34e9c8f6deffa69ba9f613f432012b66",
+   "md5Checksum": "8d23f011ed52137c346490f6723ad5f7",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
