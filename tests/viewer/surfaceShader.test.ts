@@ -66,3 +66,39 @@ describe("шейдер микрорельефа", () => {
     expect(shader.fragmentShader).toContain("sPattern");
   });
 });
+
+describe("шероховатость поверхностей каталога", () => {
+  /**
+   * Итоговая шероховатость = материал + вклад процесса × (1 − cover). Обработанная поверхность
+   * (точение, шлифование…) — не зеркало: Ra ≥ 0,1 мкм. Ниже 0,2 допускается только полирование
+   * и накатанная резьба (ролики обкатывают витки, Ra 0,2–0,4 мкм).
+   * Тест появился после того, как подшипниковая сталь (0,12) со шлифованием (−0,06) дала зеркальные кольца.
+   */
+  it("обработанные поверхности не зеркальные, полированные — не ниже 0,06", async () => {
+    const { buildPart, createManifoldKernel, surfaceProcess } = await import("@/engine");
+    const { RAW_PARTS } = await import("@/catalog");
+    const deps = { boolean: await createManifoldKernel() };
+    const seen = new Map<string, number>();
+    const visit = (n: import("@/engine").SceneNode) => {
+      if (n.mesh && n.material) {
+        const mat = BASE_CATALOG.materials[n.material];
+        for (const code of new Set(n.mesh.surface)) {
+          const p = surfaceProcess(code)!;
+          seen.set(`${n.material}/${p}`, (mat.roughness ?? 0.4) + PROCESS_LOOKS[p].rough * (1 - (mat.cover ?? 0)));
+        }
+      }
+      n.children.forEach(visit);
+    };
+    for (const id of Object.keys(RAW_PARTS)) {
+      const def = BASE_CATALOG.parts[id];
+      const finishes = def.params?.find((p) => p.type === "material")?.options ?? [undefined];
+      for (const finish of finishes) visit(buildPart(def, finish ? { finish } : {}, BASE_CATALOG, deps).scene);
+    }
+    expect(seen.size).toBeGreaterThan(10);
+    for (const [key, r] of seen) {
+      const floor = key.endsWith("/polished") ? 0.06 : key.endsWith("/rolled") ? 0.15 : 0.2;
+      expect(r, key).toBeGreaterThanOrEqual(floor);
+      expect(r, key).toBeLessThanOrEqual(0.9);
+    }
+  }, 60000);
+});

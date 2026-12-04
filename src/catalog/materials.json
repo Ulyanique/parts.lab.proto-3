@@ -74,9 +74,9 @@
   "bearing": {
     "name": "Подшипниковая сталь ШХ15 (100Cr6)",
     "density": 7830,
-    "color": "#d9dbde",
+    "color": "#cdd0d4",
     "metalness": 1.0,
-    "roughness": 0.12,
+    "roughness": 0.26,
     "micro": {"scale": 60, "bump": 0.0008, "rough": 0.025, "mottle": 4, "mottleAmp": 0.015},
     "cover": 0.0
   },

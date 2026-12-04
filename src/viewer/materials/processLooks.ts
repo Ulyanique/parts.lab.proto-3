@@ -38,10 +38,11 @@ export const PROCESS_LOOKS: Record<SurfaceProcess, ProcessLook> = {
   trimmed: { rough: 0.03, aniso: 0.3, across: "circumference", pattern: "axial", amp: 0.08, freq: 9, bump: 0.004, feed: 0 },
   // Точение: неравномерные полосы вдоль образующей и риски подачи ~0,1 мм.
   turned: { rough: 0, aniso: 0.55, across: "profile", pattern: "bands", amp: 0.14, freq: 1.2, bump: 0.0012, feed: 0.1 },
-  // Шлифование: те же полосы, но мельче, слабее и глаже.
-  ground: { rough: -0.06, aniso: 0.45, across: "profile", pattern: "bands", amp: 0.035, freq: 6, bump: 0.0004, feed: 0.02 },
-  // Полирование, суперфиниш: гладко, без направленного рисунка.
-  polished: { rough: -0.08, aniso: 0, across: "profile", pattern: "none", amp: 0, freq: 1, bump: 0, feed: 0 },
+  // Шлифование (Ra 0,2–0,8 мкм): матово-атласная поверхность, мелкие слабые полосы, мягкий вытянутый блик.
+  // Не зеркало — шероховатость материала не уменьшает.
+  ground: { rough: 0, aniso: 0.3, across: "profile", pattern: "bands", amp: 0.035, freq: 6, bump: 0.0004, feed: 0.02 },
+  // Полирование, суперфиниш (Ra < 0,05 мкм): почти зеркало, без направленного рисунка.
+  polished: { rough: -0.16, aniso: 0, across: "profile", pattern: "none", amp: 0, freq: 1, bump: 0, feed: 0 },
   // Накатанная резьба: витки обкатаны роликами, поверхность глаже исходной.
   rolled: { rough: -0.05, aniso: 0.2, across: "profile", pattern: "bands", amp: 0.03, freq: 2, bump: 0.0004, feed: 0 },
   // Резьба метчиком: следы резания, шероховатее накатанной.
