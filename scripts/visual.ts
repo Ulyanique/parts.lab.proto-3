@@ -40,6 +40,10 @@ interface Screen {
   theme?: "dark" | "light";
   /** Проверить горячие клавиши: `?` открывает справку, Esc закрывает (UI-42). */
   keys?: boolean;
+  /** Ссылка на деталь (общий формат `#<id>?…`); по умолчанию — деталь по умолчанию. */
+  hash?: string;
+  /** Раскрыть блок «LABS · Один болт» и проверить пример: блок проходит те же проверки, что и остальной UI. */
+  boltPair?: boolean;
 }
 
 const SCREENS: Screen[] = [
@@ -51,6 +55,8 @@ const SCREENS: Screen[] = [
   { name: "desktop-1920x1080", width: 1920, height: 1080, touch: false },
   { name: "light-phone-360x780", width: 360, height: 780, touch: true, theme: "light" },
   { name: "light-desktop-1440x900", width: 1440, height: 900, touch: false, theme: "light" },
+  { name: "bolt-pair-desktop-1440x900", width: 1440, height: 900, touch: false, hash: "#iso4017?size=M10&l=40", boltPair: true },
+  { name: "light-bolt-pair-tablet-768x1024", width: 768, height: 1024, touch: true, theme: "light", hash: "#iso4017?size=M10&l=40", boltPair: true },
 ];
 
 /** Минимальная доля «деталированных» пикселей в центре вьюпорта: иначе модель не нарисована. */
@@ -94,6 +100,41 @@ async function modelPixels(page: Page): Promise<number | null> {
   }, png);
 }
 
+/**
+ * Раскрывает блок «LABS · Один болт», подставляет проверенный пример proto-4 и проверяет его — так в снимок
+ * и в проверки попадают обе ссылки, отчёт и флажок согласия. Возвращает список проблем сценария.
+ */
+async function openBoltPair(page: Page): Promise<string[]> {
+  // На узких экранах инспектор — в ящике: открываем его, как пользователь, кнопкой «Деталь».
+  const drawer = await page.$('button[aria-label="Деталь: открыть параметры"]');
+  if (drawer && (await drawer.isVisible())) {
+    await drawer.click();
+    await page.waitForSelector('[data-testid="bolt-pair"]', { visible: true, timeout: 5_000 }).catch(() => {});
+    await new Promise((r) => setTimeout(r, 400)); // анимация ящика
+  }
+  return page.evaluate(() => {
+    const details = document.querySelector<HTMLDetailsElement>('[data-testid="bolt-pair"]');
+    if (!details) return ["нет блока «LABS · Один болт» на ISO 4017"];
+    if (details.closest("[inert]") || !details.getClientRects().length) return ["блок «LABS · Один болт» скрыт: ящик инспектора не открылся"];
+    details.open = true;
+    const click = (text: string) => [...details.querySelectorAll("button")].find((b) => b.textContent?.trim() === text)?.click();
+    click("Подставить проверенный пример");
+    return new Promise<string[]>((resolve) =>
+      requestAnimationFrame(() => {
+        click("Проверить ссылку");
+        requestAnimationFrame(() => {
+          const problems = [
+            ...(details.querySelector('[data-testid="bolt-pair-issues"]') ? ["болт M10×40 из ссылки не совпал с профилем LABS"] : []),
+            ...(details.querySelector('[data-testid="bolt-pair-report"]') ? [] : ["пример proto-4 не прошёл проверку"]),
+          ];
+          details.scrollIntoView({ block: "start" });
+          resolve(problems);
+        });
+      })
+    );
+  });
+}
+
 const outIndex = process.argv.indexOf("--out");
 const outDir = outIndex > 0 ? process.argv[outIndex + 1] : join(import.meta.dirname, "..", ".visual");
 mkdirSync(outDir, { recursive: true });
@@ -122,12 +163,13 @@ try {
       if (m.type() === "warn" && /THREE/.test(m.text()) && /deprecated|has been replaced|renamed/i.test(m.text())) errors.push(m.text().slice(0, 300));
     });
     await page.setViewport({ width: screen.width, height: screen.height, hasTouch: screen.touch, isMobile: screen.touch });
-    await page.goto(url, { waitUntil: "networkidle0" });
+    await page.goto(url + (screen.hash ?? ""), { waitUntil: "networkidle0" });
     // Ждём первую модель: вьюпорт сообщает состояние атрибутом (ready / error), а не текстом индикатора.
     const settled = await page
       .waitForSelector('[data-viewport-state="ready"], [data-viewport-state="error"]', { timeout: 30_000 })
       .then(() => page.evaluate(() => document.querySelector("[data-viewport-state]")?.getAttribute("data-viewport-state")))
       .catch(() => "timeout");
+    const boltPair = screen.boltPair ? await openBoltPair(page) : [];
     await new Promise((r) => setTimeout(r, 500));
     await page.screenshot({ path: join(outDir, `${screen.name}.png`) });
 
@@ -185,6 +227,7 @@ try {
       ...(screen.touch && !report.coarse ? ["эмуляция сенсорного экрана не включила (pointer: coarse)"] : []),
       ...(theme === (screen.theme ?? "dark") ? [] : [`тема «${theme}» вместо «${screen.theme ?? "dark"}»`]),
       ...keys,
+      ...boltPair,
       ...tokens.colors.map((e) => `цвет не из токенов LABS: ${e}`),
       ...tokens.radii.map((e) => `скругление не из токенов LABS: ${e}`),
       ...tokens.heights.map((e) => `высота кнопки не из токенов LABS: ${e}`),

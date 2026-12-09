@@ -1,0 +1,29 @@
+{
+  "schema": "labs.conformance-source/1",
+  "repository": "https://github.com/Ulyanique/parts.lab.proto-4",
+  "revision": "c3ce6aeb40593192c5befbb3fa694ffe6dd669da",
+  "branch": "arena/7dce8045-parts-lab-proto-4",
+  "date": "2026-12-09",
+  "files": {
+    "standards/conformance/bolt-pair-v1/profile.json": "1464d812be0844798e0d0c4388ab531b5a19bd5001ed4b1877810bd0e16b79fb",
+    "standards/conformance/bolt-pair-v1/observed-proto3.json": "5ad8099cecd501936b68d51cc0db05440f2dbe8ba1d0dddc4d3e2be7d351ac93",
+    "standards/conformance/bolt-pair-v1/README.md": "19cc1b547aa09515ec1534e0e14a333f33745ab5e60df2746520948ab98a99ea",
+    "LICENSE": "3790c984056e0a04fb0200b007ff96af74fdd16dbb157d45806ab426eac5d896",
+    "src/catalog/tables/hex_bolt.json": "cb6aebf8019c2f340c7178b80354119c4147aad459797a3fd53ae0d220c3131d",
+    "src/catalog/parts/iso4017.json": "4a4462fa1753ecf526833c44b0ee8f031f27562f5646579d4d5a579fa16ba4e8",
+    "src/catalog/materials.json": "2a6a526f93b76d89d98179f10b10716403e0449a99c6cc43e2d88f05f5ea99b8",
+    "standards/conformance/bolt-pair-v1/observed-browser.json": "fe3b86f7d189d50aa2486a7d0ad21aa38a616f9751568759ec355e04d734223b"
+  },
+  "copies": {
+    "standards/conformance/bolt-pair-v1/profile.json": "src/app/interop/bolt-pair-v1/profile.json",
+    "standards/conformance/bolt-pair-v1/observed-proto3.json": "tests/conformance/bolt-pair-v1/observed-proto3.json",
+    "standards/conformance/bolt-pair-v1/README.md": "tests/conformance/bolt-pair-v1/README.proto4.md",
+    "LICENSE": "tests/conformance/bolt-pair-v1/LICENSE.proto4",
+    "src/catalog/tables/hex_bolt.json": "tests/conformance/bolt-pair-v1/proto4/hex_bolt.json",
+    "src/catalog/parts/iso4017.json": "tests/conformance/bolt-pair-v1/proto4/iso4017.json",
+    "src/catalog/materials.json": "tests/conformance/bolt-pair-v1/proto4/materials.json",
+    "standards/conformance/bolt-pair-v1/observed-browser.json": "tests/conformance/bolt-pair-v1/observed-browser.json"
+  },
+  "license": "MIT, Ulyanique (LICENSE.proto4)",
+  "use": "Файлы копируются побайтно и не правятся. Код proto-4 не исполняется: его сторона проверяется по данным каталога (таблица hex_bolt, деталь iso4017, материал zinc_clear), сторона proto-3 — нашим движком. Тест — tests/conformance/boltPair.test.ts; разбор разницы масс — tests/conformance/bolt-pair-v1/README.md."
+}

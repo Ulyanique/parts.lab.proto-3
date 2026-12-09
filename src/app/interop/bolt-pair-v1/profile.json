@@ -1,0 +1,53 @@
+{
+  "schema": "labs.bolt-pair/1",
+  "id": "iso4017-m10x40-zinc/1",
+  "partId": "iso4017",
+  "local": {
+    "values": {
+      "std": "ISO",
+      "size": "M10",
+      "l": 40,
+      "hand": 1
+    },
+    "slots": {
+      "main": "zinc_clear"
+    }
+  },
+  "peer": {
+    "params": {
+      "size": "M10",
+      "l": 40,
+      "grade": "8.8",
+      "finish": "zinc"
+    }
+  },
+  "dimensionsMm": {
+    "d": 10,
+    "P": 1.5,
+    "l": 40,
+    "s": 16,
+    "k": 6.4
+  },
+  "densityKgM3": 7850,
+  "appearance": {
+    "color": "#bdc5cd",
+    "metalness": 1.0,
+    "roughness": 0.3,
+    "clearcoat": 0.12,
+    "clearcoatRoughness": 0.35,
+    "micro": {
+      "scale": 22,
+      "bump": 0.004,
+      "rough": 0.1,
+      "mottle": 3.08,
+      "mottleAmp": 0.045,
+      "tint": 0.035
+    },
+    "cover": 0.6
+  },
+  "limitations": [
+    "One explicit catalog preset, not a general alloy alias registry.",
+    "No equal mesh, mass, shader pixels, strength or normative certification.",
+    "Peer CPU APIs executed here are not independent peer adoption."
+  ]
+}

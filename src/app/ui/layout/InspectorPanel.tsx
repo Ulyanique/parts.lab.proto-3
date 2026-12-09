@@ -3,6 +3,8 @@ import clsx from "clsx";
 import type { Viewer } from "@/viewer";
 import { useBuild } from "../../build/BuildProvider";
 import { useAppState, useDispatch, usePart, usePartParams } from "../../store/StoreProvider";
+import { BOLT_PAIR } from "../../interop/boltPair";
+import { BoltPairPanel } from "../inspector/BoltPairPanel";
 import { BuildContent } from "../inspector/BuildContent";
 import { JsonTab } from "../inspector/JsonTab";
 import { PartHeader } from "../inspector/PartHeader";
@@ -56,6 +58,7 @@ export function InspectorPanel({ viewerRef }: InspectorPanelProps) {
             onReset={() => dispatch({ type: "resetParams", partId })}
           />
         )}
+        {tab === "params" && partId === BOLT_PAIR.partId && <BoltPairPanel />}
       </div>
       <div className="border-t border-line px-4 py-2 font-mono text-label leading-relaxed text-ink-faint">
         Единицы — мм · плотность по материалу · экспорт в CAD-ориентации (Z вверх)

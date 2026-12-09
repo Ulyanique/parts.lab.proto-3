@@ -1,0 +1,70 @@
+{
+  "id": "iso4017",
+  "kind": "part",
+  "category": "bolts",
+  "name": { "ru": "Болт с шестигранной головкой, резьба до головки", "en": "Hexagon head screw, full thread" },
+  "designations": ["ISO 4017", "DIN 933", "ГОСТ 7805-70"],
+  "standards": [{"code": "ISO 4017", "rel": "осн."}, {"code": "DIN 933", "rel": "≈"}, {"code": "ГОСТ 7805-70", "rel": "≈"}],
+  "notes": ["dw в общей таблице округлён до 0,1 мм; единый класс точности A/B для всех строк не подтверждён. Требуется сверка конкретного издания перед инженерным применением."],
+  "description": "Класс точности A. Резьба по ISO 68-1 (профиль 60°, поле допуска 6g), фаска торца 45° до d3, шестигранная головка с фасками 30° и опорной шайбой dw.",
+  "table": { "ref": "hex_bolt", "key": "size" },
+  "params": {
+    "std": { "label": "Стандарт", "type": "select", "default": "ISO", "options": [ { "v": "ISO", "l": "ISO 4017" }, { "v": "DIN", "l": "DIN 933" }, { "v": "GOST", "l": "ГОСТ 7805-70" } ] },
+    "size": { "label": "Резьба", "default": "M10" },
+    "l": { "label": "Длина l", "unit": "мм", "type": "select", "default": 40, "values": "between(LEN_ISO888, lmin17, lmax17)" },
+    "hand": { "label": "Направление резьбы", "type": "select", "default": 1, "options": [ { "v": 1, "l": "Правая" }, { "v": -1, "l": "Левая" } ] }
+  },
+  "slots": {
+    "main": { "label": "Материал / покрытие", "options": ["zinc_clear", "zinc_yellow", "black_oxide", "steel_plain", "stainless_a2", "stainless_a4"], "default": "zinc_clear" }
+  },
+  "derive": {
+    "std_no": "std=='ISO' ? 'ISO 4017' : (std=='DIN' ? 'DIN 933' : 'ГОСТ 7805-70')",
+    "s": "std=='ISO' ? s_iso : s_din",
+    "es": "0.015+0.011*P",
+    "R": "d/2-es",
+    "rb": "R-0.6134*P",
+    "rend": "rb-0.12*P",
+    "b": "l",
+    "ls": "0",
+    "Rc": "s/sqrt(3)*1.07",
+    "zb": "c+(Rc-dw/2)*tan(30)",
+    "zt": "k-(Rc-dw/2)*tan(30)",
+    "tclip": "[[-l, rend], [-l+(R-rend), R+0.02]]",
+    "rf": "max(0.4,0.05*d)"
+  },
+  "designation": "Болт M{d}×{l} {std_no} — {mat_main=='stainless_a2' ? 'A2-70' : (mat_main=='stainless_a4' ? 'A4-70' : '8.8')}",
+  "show": [
+    { "k": "d", "label": "d — номинальный диаметр", "unit": "мм" },
+    { "k": "P", "label": "P — шаг резьбы (крупный)", "unit": "мм" },
+    { "k": "s", "label": "s — размер под ключ", "unit": "мм" },
+    { "k": "k", "label": "k — высота головки", "unit": "мм" },
+    { "k": "dw", "label": "dw — диаметр опорной поверхности", "unit": "мм", "prec": 2 },
+    { "expr": "d-1.22687*P", "label": "d₃ — внутренний диаметр резьбы", "unit": "мм", "prec": 3 },
+    { "expr": "d-0.649519*P", "label": "d₂ — средний диаметр резьбы", "unit": "мм", "prec": 3 },
+    { "k": "b", "label": "b — длина резьбы", "unit": "мм" }
+  ],
+  "bodies": [
+    {
+      "name": "Головка",
+      "material": "main",
+      "solid": {
+        "type": "intersect", "surface": {"all": "forged", "clip": "trimmed"}, "surfaceClip": "s/2",
+        "children": [
+          { "type": "extrude", "shape": { "type": "polygon", "n": 6, "af": "s" }, "z0": -1, "z1": "k+1" },
+          { "type": "revolve", "profile": [[0, 0], ["dw/2", 0], ["dw/2", "c"], ["Rc", "zb"], ["Rc", "zt"], ["dw/2", "k"], [0, "k"]] }
+        ]
+      }
+    },
+    {
+      "name": "Стержень (гладкая часть)",
+      "material": "main",
+      "if": "ls>0.01",
+      "solid": { "type": "revolve", "surface": {"all": "drawn"}, "profile": [[0, 0], ["d/2+rf", 0], { "arc": ["d/2+rf", "-rf", "rf", 90, 180] }, ["d/2", "-ls"], [0, "-ls"]] }
+    },
+    {
+      "name": "Резьба",
+      "material": "main",
+      "solid": { "type": "thread", "surface": {"all": "rolled"}, "major": "2*R", "pitch": "P", "z0": "-l", "z1": "-ls", "hand": "hand", "clip": "tclip" }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "labs.bolt-pair-report/1",
+  "profile": "iso4017-m10x40-zinc/1",
+  "inputs": {
+    "scripts/check-bolt-pair.ts": "a4e16e2e663d1c15bd819f8fe5073a2d88f47422b513c2697578c03a87b5766d",
+    "standards/conformance/bolt-pair-v1/provenance.json": "241896cbd0cacf54936d576c8af031a73cfbe165290de455df0dd47cd5b8e71f",
+    "standards/conformance/bolt-pair-v1/profile.json": "1464d812be0844798e0d0c4388ab531b5a19bd5001ed4b1877810bd0e16b79fb",
+    "src/interop/boltPair.ts": "f9cd749649975e8f6217c763c7278303d8f73d0ca965b51644e2c747363a9468",
+    "src/interop/partLink.ts": "d1e8703d05342a951185fd773788ef42f63037944f0f6ff2a4332b7e68bfde80",
+    "src/utils/urlState.ts": "8bb8ea534898d52c66a850da0148d375adaa87570aa2c1186585bdcb1430ffdd",
+    "src/engine/build.ts": "f96792376025db81eb7283878a0209b82a2ab348e29d7d7abbf4e7f57858a1dc",
+    "src/catalog/parts/ball.json": "b1976d400a877abce34a37857c38abf4c2429f611c2c55bdf91758d0bb2b5d01",
+    "src/catalog/parts/bearing_dgbb.json": "1e3ece29449cec88adfad4eb3dd81aeff26e0f24f0e30df1efb72e62a4d3ed99",
+    "src/catalog/parts/bearing_thrust.json": "d74eb94f882109d65f10115f54275b00c4cd1687b668cbda46f5d6ed94c1d77c",
+    "src/catalog/parts/dgbb_cage.json": "d61007cd3114a4ce0403528165cdb734ddd3eb27eefd3efccd34f5947b7ecb76",
+    "src/catalog/parts/dgbb_inner.json": "1b6d25384ec68c693d965db0bab1a2488093ec994b9082effc6858f1f9cb789d",
+    "src/catalog/parts/dgbb_outer.json": "5b62af4b2242b4d481086971368188b712f04f5a9bbda714ebf06b1dbe0f0d8d",
+    "src/catalog/parts/dgbb_shield.json": "748c813e835dd2ec0f2e3559f54faa80eb215a666c07112723ac31e0f3c22081",
+    "src/catalog/parts/din127.json": "fda3983cf871955a42e3adfedad8b83a92014da0eee4253a0c76738014420966",
+    "src/catalog/parts/din938.json": "3bfa4b0c03363095e35af9bf14642cd9d712d298965567d0b311062e0a7ec23a",
+    "src/catalog/parts/gear_spur.json": "e2eddfa18016b2470871982451c719421244b08ea18e1c5294eda7e7a43766e0",
+    "src/catalog/parts/iso10511.json": "61de1f3482d42aebd2cc512a1e6600bf7d9be2c89f3be4eb6fb3895649dc8d55",
+    "src/catalog/parts/iso10642.json": "969a1e416365697b393be23861f024c218e7226b52cfef4c35b37e59ee137177",
+    "src/catalog/parts/iso2338.json": "92205c2594d4ae43f195a33da3c17161c4c61eca71526dfcd22c6a113ad1ec1f",
+    "src/catalog/parts/iso3601.json": "0cc00eb83a1a949e376be31de627ab71ba764be67ae7d78da0d0c4a2ca74086d",
+    "src/catalog/parts/iso4014.json": "47a70acde717e357c4f12c3d133398f2f193e4c2e61902151c603ff7c1b0eb12",
+    "src/catalog/parts/iso4017.json": "4a4462fa1753ecf526833c44b0ee8f031f27562f5646579d4d5a579fa16ba4e8",
+    "src/catalog/parts/iso4032.json": "b0eeadd3c76914af4b7e1fdffafe7909b7e52f9e95b0e67aefe5f71a925c78ab",
+    "src/catalog/parts/iso4035.json": "d8fa06626e8289b114dfa683f3c9ef5e6602d3a12c691c6eac8b1d7162fba702",
+    "src/catalog/parts/iso4762.json": "9c9c9c8e9f673a9532b31ff71f9c230771f63baaac04b55a9f4580777d88d46f",
+    "src/catalog/parts/iso7089.json": "48ae9e92917da5b1a7876de6ce06cca6a67ebca033eb299c0d406a338b3506b5",
+    "src/catalog/parts/iso7090.json": "8f7908348a02f8f5b48a08dc13a1b80803d33c24e9f60fafa42e79a03eaf2c1e",
+    "src/catalog/parts/iso7093.json": "d1c52d51025a1a7545a43834fbf870f4ca331adb97b5f685384453a78ab0102d",
+    "src/catalog/parts/iso7380.json": "1a5a7ce371f5b745d0fcadf7f101bb275563df811832dfc84aeb707eebf2fcbd",
+    "src/catalog/parts/iso773.json": "9a792a5f8fac0f99f3d5f6010dbe422f0417c93970d26467da8aafc4440537e9",
+    "src/catalog/parts/thrust_cage.json": "2e5e6913cfa434b24d4400cd1f69877abb915c69113d7a7614ffdbc151e98d75",
+    "src/catalog/parts/thrust_washer.json": "cde08cd56a0b773a747aa871a663e0d5e1bfd12d19ead0b0e40ab6c0ffe732ac",
+    "src/catalog/tables/button_csk.json": "ec107f86edaffe223954b513f02fb822739bc5822275484180bc0dc576651790",
+    "src/catalog/tables/dgbb.json": "406abe619df823abd7360a31c9b507f5314a1731c950101ed172e8c61a31a915",
+    "src/catalog/tables/hex_bolt.json": "cb6aebf8019c2f340c7178b80354119c4147aad459797a3fd53ae0d220c3131d",
+    "src/catalog/tables/hex_nut.json": "3aa56b1c20e6c356729ec5479b1aab1a03604f0813123f0a77061c8d0cf7cf14",
+    "src/catalog/tables/key_parallel.json": "af3d88822bdcd8af9250fa8f2bb225a7217a8ea764c63b00883ee8c133e3d3c9",
+    "src/catalog/tables/nyloc_nut.json": "0a39d3547d37c5cdf1f0fbd0ae1d9d43345ffb63a35c58ea5826cb04bbefe8af",
+    "src/catalog/tables/pins_keys.json": "4ab164b8640bcef5a408091e8bc8e97ce894f3bba16d397a243d4a2ada7640b7",
+    "src/catalog/tables/socket_head.json": "24bde0293404d0542db958594a001d958eac91750917247dbe1b269de93409b8",
+    "src/catalog/tables/spring_washers.json": "f743e85f37d5396a8ecbd4f79b70ab77de2cd5ef8bc8c5ea793619adf63bc95d",
+    "src/catalog/tables/thrust_ball.json": "511c43e7319738d4044597acbefb5521df2e6e498afa3411fc4fcd6011a317ed",
+    "src/catalog/tables/washers.json": "82e7672fb36f3b7df80d49a5e2c45c44eefeadc0e9fe91eb6a969766c93680ad",
+    "src/catalog/materials.json": "2a6a526f93b76d89d98179f10b10716403e0449a99c6cc43e2d88f05f5ea99b8",
+    "src/catalog/lists.json": "240aba91ac9004022fb182f4fd96059eaf41c4e0e22a63794a2c3609653ddba0"
+  },
+  "peer": {
+    "revision": "fe773e61708950be7c36cb20eb14a913b40f5b29",
+    "executed": true
+  },
+  "links": {
+    "local": "#iso4017?std=ISO&size=M10&l=40&hand=1&m_main=zinc_clear",
+    "peer": "#iso4017?size=M10&l=40&grade=8.8&finish=zinc"
+  },
+  "local": {
+    "values": {
+      "std": "ISO",
+      "size": "M10",
+      "l": 40,
+      "hand": 1
+    },
+    "slots": {
+      "main": "zinc_clear"
+    },
+    "dimensionsMm": {
+      "d": 10,
+      "P": 1.5,
+      "l": 40,
+      "s": 16,
+      "k": 6.4
+    },
+    "densityKgM3": 7850
+  },
+  "peerResult": {
+    "params": {
+      "size": "M10",
+      "l": 40,
+      "grade": "8.8",
+      "finish": "zinc"
+    },
+    "dimensionsMm": {
+      "d": 10,
+      "P": 1.5,
+      "l": 40,
+      "s": 16,
+      "k": 6.4
+    },
+    "densityKgM3": 7850,
+    "nativeWriterHash": "#iso4017?size=M10&l=40",
+    "nativeWriterRoundTrip": true,
+    "warning": "Native writer omits defaults (grade/finish); dedicated pair inspector deliberately requires them explicit."
+  },
+  "limitations": [
+    "One explicit catalog preset, not a general alloy alias registry.",
+    "No equal mesh, mass, shader pixels, strength or normative certification.",
+    "Peer CPU APIs executed here are not independent peer adoption."
+  ]
+}
