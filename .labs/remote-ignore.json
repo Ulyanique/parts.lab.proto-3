@@ -216,6 +216,11 @@
       "driveId": "1WkWcwL20pI3gTvaA8lA0ou3Uqjpzjwj4",
       "name": "parts-proto-2-catalog-integrity-2026-12-04.md",
       "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1LBfEfbe01tUhqODeBlmt5FqkXiFrc7m2",
+      "name": "parts-proto-1-cage-pole-repair-stages-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
     }
   ]
 }

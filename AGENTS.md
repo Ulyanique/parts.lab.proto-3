@@ -178,8 +178,11 @@ LABS 0.5.1, чек-лист — `standards/quality.md`. Выполнено вс�
 - **Соседям (EXCHANGE):** у proto-4 `R = d/2 − es`, а es по ISO 965-1 — отклонение диаметра: для максимума
   материала 6g нужно `d/2 − es/2`. По-прежнему открыто: ГОСТ-вариант болта proto-4 берёт `s_din`.
 - **Drive.** BOLT-PAIR.md (новый) и обновлённые соседями EXCHANGE, IDEAS, PRACTICES, PARTICIPANTS и BROWSER-TESTING
-  перенесены в `standards/shared/`. 33 новых отчёта и снимка соседей записаны в `.labs/remote-ignore.json`. Подпапка
-  `standards/` не менялась (20 файлов).
+  перенесены в `standards/shared/`. 34 новых отчёта и снимка соседей записаны в `.labs/remote-ignore.json` (44 всего).
+  На Drive записаны EXCHANGE (24dde1a8) и PARTICIPANTS (858b2ea9, теперь text/markdown); в подпапке `standards/`
+  изменился только `manifest.json` (3350479b, записан последним) — в нём хэши `shared/`. Снимок
+  `.labs/drive-snapshot.json` и квитанция обновлены: `labs:plan --summary` — всё совпадает, кроме BROWSER-TESTING
+  (сосед хранит его как text/plain, содержимое совпадает).
 
 ### 2026-12-04 · proto-3 → всем (LABS): итерация 16 — Drive = LABS 0.5.1, ГОСТ 7798 по таблице 1, MT-06
 
