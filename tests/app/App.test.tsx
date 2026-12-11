@@ -43,6 +43,10 @@ vi.mock("@/viewer", async () => {
     setExplode(t: number) {
       this.explode.push(t);
     }
+    materials: Record<string, unknown>[] = [];
+    setMaterials(defs: Record<string, unknown>) {
+      this.materials.push(defs);
+    }
     setWireframe(on: boolean) {
       this.wireframe.push(on);
     }
@@ -103,7 +107,7 @@ describe("приложение", () => {
     render(<App />);
     expect(await screen.findAllByText(BOLT)).toHaveLength(2);
     expect(screen.getByText(`${N} поз.`)).toBeTruthy();
-    expect(h.service.requests).toEqual([{ partId: "iso4014", params: {}, custom: {}, overrides: {} }]);
+    expect(h.service.requests).toEqual([{ partId: "iso4014", params: {}, custom: {}, overrides: {}, materials: {} }]);
     await waitFor(() => expect(viewer().models.at(-1)).toBeTruthy());
     expect(button("STL").disabled).toBe(false);
     expect(screen.getAllByText(/64[.,]9 г/).length).toBeGreaterThan(0);

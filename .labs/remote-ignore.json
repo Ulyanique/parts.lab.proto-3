@@ -221,6 +221,21 @@
       "driveId": "1LBfEfbe01tUhqODeBlmt5FqkXiFrc7m2",
       "name": "parts-proto-1-cage-pole-repair-stages-2026-12-03.md",
       "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1U0QQsuVWt2ycKSUlqgiziOLsPp115NeX",
+      "name": "mat-proto-2-density-mass-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "15kOs8lZeQe-VLv6f7Iy34v5wgiiQ47xR",
+      "name": "mat-proto-2-i18n-axe-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "16Ul8zc9L0cpfbeSfVVg5ZdERuHyNCHeB",
+      "name": "parts-proto-1-cage-pole-lineage-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
     }
   ]
 }

@@ -90,6 +90,11 @@ export class Viewer {
     this.loop.request();
   }
 
+  /** Описания материалов каталога вместе с импортированными пользователем. */
+  setMaterials(materials: Record<string, MaterialDef>): void {
+    this.lib.setDefs(materials);
+  }
+
   setWireframe(on: boolean): void {
     this.lib.setWireframe(on);
     this.post.setEnabled(!on);

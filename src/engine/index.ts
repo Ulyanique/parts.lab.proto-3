@@ -6,7 +6,7 @@ export { BuildError, errorMessage } from "./errors";
 export { ev, fmtNum, num } from "./expr";
 export { auditMesh, auditMeshData, countShells, createManifoldKernel, SURFACE_LABELS, SURFACE_PROCESSES, surfaceCode, surfaceProcess } from "./geometry";
 export type { BooleanKernel, BooleanMode, MeshAudit, SurfaceProcess, SurfaceRules } from "./geometry";
-export { describeParams, getRows, resolveParams } from "./params";
+export { describeParams, getRows, resolveParams, USER_MATERIAL_PREFIX } from "./params";
 export { buildScope } from "./scope";
 export type {
   ArraySpec,

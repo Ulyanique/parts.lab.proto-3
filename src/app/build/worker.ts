@@ -44,7 +44,7 @@ async function run(id: number, input: BuildInput): Promise<void> {
   try {
     if (!kernel) throw new Error("Булево ядро не инициализировано");
     const boolean = await kernel;
-    const catalog = composeCatalog(input.custom, input.overrides);
+    const catalog = composeCatalog(input.custom, input.overrides, input.materials);
     const def = catalog.parts[input.partId];
     if (!def) throw new Error(`Деталь «${input.partId}» не найдена`);
     const { scene, ...report } = buildPart(def, input.params, catalog, { boolean });

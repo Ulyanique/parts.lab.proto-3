@@ -21,7 +21,7 @@ export interface StoreProviderProps {
 /** Сохранённое рабочее место, поверх которого открыта ссылка из адреса страницы (если она есть). */
 function loadInitial(): Partial<AppState> {
   const saved = loadWorkspace();
-  const { catalog } = composeCatalogSafe(saved.custom ?? {}, saved.overrides ?? {});
+  const { catalog } = composeCatalogSafe(saved.custom ?? {}, saved.overrides ?? {}, saved.materials ?? {});
   const link = readLink(location.hash, location.search, catalog);
   if (!link) return saved;
   return reduce({ ...initialState, ...saved }, { type: "openLink", ...link });
@@ -34,16 +34,20 @@ export function StoreProvider({ children, initial, persist = true }: StoreProvid
     ...(persist ? loadInitial() : {}),
     ...initial,
   }));
-  const composed = useMemo(() => composeCatalogSafe(state.custom, state.overrides), [state.custom, state.overrides]);
+  const composed = useMemo(
+    () => composeCatalogSafe(state.custom, state.overrides, state.materials),
+    [state.custom, state.overrides, state.materials]
+  );
 
   useEffect(() => {
     if (!persist) return;
     const timer = setTimeout(
-      () => saveWorkspace({ partId: state.partId, params: state.params, custom: state.custom, overrides: state.overrides }),
+      () =>
+        saveWorkspace({ partId: state.partId, params: state.params, custom: state.custom, overrides: state.overrides, materials: state.materials }),
       400
     );
     return () => clearTimeout(timer);
-  }, [persist, state.partId, state.params, state.custom, state.overrides]);
+  }, [persist, state.partId, state.params, state.custom, state.overrides, state.materials]);
 
   // Адрес страницы повторяет выбранную деталь и её параметры — им можно поделиться.
   // replaceState не плодит записи истории и не вызывает hashchange, поэтому цикла нет.

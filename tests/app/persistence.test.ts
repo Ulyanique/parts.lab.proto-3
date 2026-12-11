@@ -19,12 +19,30 @@ describe("рабочее место в localStorage", () => {
       params: { iso4014: { l: 80, size: "M16" } },
       custom: { mybox: box },
       overrides: { iso4014: { ...RAW_PARTS.iso4014, title: "Особый" } },
+      materials: {},
     });
     const loaded = loadWorkspace();
     expect(loaded.partId).toBe("mybox");
     expect(loaded.params).toEqual({ iso4014: { l: 80, size: "M16" } });
     expect(loaded.custom?.mybox.title).toBe("Коробка");
     expect(loaded.overrides?.iso4014.title).toBe("Особый");
+  });
+
+  it("импортированные материалы: сохраняются только ключи user.… с плотностью и цветом", () => {
+    const oak = { name: "Дуб", density: 720, color: "#98673b", metalness: 0, roughness: 0.632 };
+    localStorage.setItem(
+      "partgen.workspace.v1",
+      JSON.stringify({
+        materials: {
+          "user.wood.oak": oak,
+          zinc: { name: "Подмена", density: 1, color: "#000000" },
+          "user.no-density": { name: "Без плотности", color: "#ffffff" },
+          "user.bad-color": { name: "Цвет", density: 1000, color: "red" },
+          "user.bad-range": { name: "Ирис", density: 1000, color: "#ffffff", iridescence: 5 },
+        },
+      })
+    );
+    expect(loadWorkspace().materials).toEqual({ "user.wood.oak": oak });
   });
 
   it("пустое хранилище — состояние по умолчанию", () => {
@@ -74,7 +92,7 @@ describe("рабочее место в localStorage", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("QuotaExceededError");
     });
-    expect(() => saveWorkspace({ partId: DEFAULT_PART, params: {}, custom: {}, overrides: {} })).not.toThrow();
+    expect(() => saveWorkspace({ partId: DEFAULT_PART, params: {}, custom: {}, overrides: {}, materials: {} })).not.toThrow();
 
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("SecurityError");

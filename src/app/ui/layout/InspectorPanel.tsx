@@ -7,6 +7,7 @@ import { BOLT_PAIR } from "../../interop/boltPair";
 import { BoltPairPanel } from "../inspector/BoltPairPanel";
 import { BuildContent } from "../inspector/BuildContent";
 import { JsonTab } from "../inspector/JsonTab";
+import { MaterialImportPanel } from "../inspector/MaterialImportPanel";
 import { PartHeader } from "../inspector/PartHeader";
 import { TabBar } from "../inspector/TabBar";
 import { MEDIA, useMediaQuery } from "../useMediaQuery";
@@ -59,6 +60,7 @@ export function InspectorPanel({ viewerRef }: InspectorPanelProps) {
           />
         )}
         {tab === "params" && partId === BOLT_PAIR.partId && <BoltPairPanel />}
+        {tab === "params" && <MaterialImportPanel />}
       </div>
       <div className="border-t border-line px-4 py-2 font-mono text-label leading-relaxed text-ink-faint">
         Единицы — мм · плотность по материалу · экспорт в CAD-ориентации (Z вверх)

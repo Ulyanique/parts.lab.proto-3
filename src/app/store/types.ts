@@ -1,4 +1,4 @@
-import type { PartDef } from "@/engine";
+import type { MaterialDef, PartDef } from "@/engine";
 
 export type Tab = "params" | "dims" | "bom" | "json";
 
@@ -20,6 +20,8 @@ export interface AppState {
   custom: Record<string, PartDef>;
   /** Правки описаний из JSON-редактора. */
   overrides: Record<string, PartDef>;
+  /** Материалы, импортированные пользователем (ключи `user.…`, см. `interop/materialImport`). */
+  materials: Record<string, MaterialDef>;
   query: string;
   tab: Tab;
   view: ViewState;
@@ -28,7 +30,7 @@ export interface AppState {
 }
 
 /** Сохраняемая часть состояния. */
-export type PersistedState = Pick<AppState, "partId" | "params" | "custom" | "overrides">;
+export type PersistedState = Pick<AppState, "partId" | "params" | "custom" | "overrides" | "materials">;
 
 export type Action =
   | { type: "hydrate"; state: Partial<PersistedState> }
@@ -44,4 +46,8 @@ export type Action =
   | { type: "importParts"; parts: PartDef[]; params?: Record<string, any> }
   | { type: "removePart"; id: string }
   | { type: "setOverride"; id: string; def: PartDef }
-  | { type: "clearOverride"; id: string };
+  | { type: "clearOverride"; id: string }
+  /** Добавить (или заменить) импортированный материал. */
+  | { type: "addMaterial"; key: string; def: MaterialDef }
+  /** Удалить импортированный материал; параметры, где он выбран, возвращаются к умолчанию. */
+  | { type: "removeMaterial"; key: string };

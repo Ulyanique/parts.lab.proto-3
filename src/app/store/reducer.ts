@@ -1,4 +1,5 @@
 import { DEFAULT_PART } from "@/catalog";
+import { USER_MATERIAL_PREFIX } from "@/engine";
 import type { Action, AppState } from "./types";
 
 export const initialState: AppState = {
@@ -6,6 +7,7 @@ export const initialState: AppState = {
   params: {},
   custom: {},
   overrides: {},
+  materials: {},
   query: "",
   tab: "params",
   view: { wire: false, rotate: false, explode: 0 },
@@ -71,6 +73,21 @@ export function reduce(state: AppState, action: Action): AppState {
       const overrides = { ...state.overrides };
       delete overrides[action.id];
       return { ...state, overrides };
+    }
+    case "addMaterial":
+      if (!action.key.startsWith(USER_MATERIAL_PREFIX)) return state;
+      return { ...state, materials: { ...state.materials, [action.key]: action.def } };
+    case "removeMaterial": {
+      if (!state.materials[action.key]) return state;
+      const materials = { ...state.materials };
+      delete materials[action.key];
+      // Значение удалённого материала снимается: параметр вернётся к умолчанию детали.
+      const params: AppState["params"] = {};
+      for (const [partId, values] of Object.entries(state.params)) {
+        const kept = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== action.key));
+        if (Object.keys(kept).length) params[partId] = kept;
+      }
+      return { ...state, materials, params };
     }
     default:
       return state;

@@ -14,11 +14,29 @@ describe("reducer", () => {
       params: {},
       custom: {},
       overrides: {},
+      materials: {},
       query: "",
       tab: "params",
       view: { wire: false, rotate: false, explode: 0 },
       panel: null,
     });
+  });
+
+  it("addMaterial принимает только ключи user.…, removeMaterial снимает материал с параметров", () => {
+    const oak = { name: "Дуб", density: 720, color: "#98673b" };
+    const added = run(
+      initialState,
+      { type: "addMaterial", key: "user.wood.oak", def: oak },
+      { type: "addMaterial", key: "zinc", def: oak },
+      { type: "setParam", partId: "iso4017", paramId: "finish", value: "user.wood.oak" },
+      { type: "setParam", partId: "iso4017", paramId: "l", value: 40 },
+      { type: "setParam", partId: "iso4032", paramId: "finish", value: "user.wood.oak" }
+    );
+    expect(added.materials).toEqual({ "user.wood.oak": oak });
+    const removed = reduce(added, { type: "removeMaterial", key: "user.wood.oak" });
+    expect(removed.materials).toEqual({});
+    expect(removed.params).toEqual({ iso4017: { l: 40 } });
+    expect(reduce(removed, { type: "removeMaterial", key: "user.wood.oak" })).toBe(removed);
   });
 
   it("openLink выбирает деталь и заменяет её параметры заданными в ссылке", () => {

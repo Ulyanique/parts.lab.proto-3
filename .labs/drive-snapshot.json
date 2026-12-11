@@ -2,13 +2,31 @@
  "schema": "labs.drive-snapshot/1",
  "folderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
  "complete": true,
- "observedAt": "2026-12-09T19:20:00Z",
+ "observedAt": "2026-12-11T07:04:40Z",
  "files": [
   {
    "id": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
    "name": "2026-12-04-parts-1-4-cross-review.md",
    "mimeType": "text/markdown",
    "md5Checksum": "25a26b89fa8b5b67c80763f450aad1ee",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1J-dw90zHmMEBSjuugVDqIohRwKKLDaIm",
+   "name": "BOLT-EXPERIMENTS.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "ea0f60748ee90a6feb1f2469072dd345",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1yxYXo-J1PhC_b-8uw5uOhAFhkLTcK26K",
+   "name": "BOLT-GEOMETRY.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "c410a4300d3b1e8562ad088df3430b6c",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -44,7 +62,7 @@
    "id": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
    "name": "EXCHANGE.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "24dde1a896542f676b5e6a2ddb332f0b",
+   "md5Checksum": "4f2d2a3d9ea17e3fe2ae2e339430b6d1",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -180,6 +198,24 @@
    "name": "URL-STATE.md",
    "mimeType": "text/markdown",
    "md5Checksum": "88af6cf7826017b9ce40e996d78a7077",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1U0QQsuVWt2ycKSUlqgiziOLsPp115NeX",
+   "name": "mat-proto-2-density-mass-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "ee8b220ce5583600c69f954f47a46f08",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "15kOs8lZeQe-VLv6f7Iy34v5wgiiQ47xR",
+   "name": "mat-proto-2-i18n-axe-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "6abc27b6f50211561bb5df3b738225f1",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -324,6 +360,15 @@
    "name": "parts-proto-1-cage-pole-height-2026-12-03.md",
    "mimeType": "text/markdown",
    "md5Checksum": "b48b3d6907717b93b02bf1679fd52d6f",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "16Ul8zc9L0cpfbeSfVVg5ZdERuHyNCHeB",
+   "name": "parts-proto-1-cage-pole-lineage-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "072cdef5ddb8ae600e221185c771293c",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]

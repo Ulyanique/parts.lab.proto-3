@@ -44,6 +44,8 @@ interface Screen {
   hash?: string;
   /** Раскрыть блок «LABS · Один болт» и проверить пример: блок проходит те же проверки, что и остальной UI. */
   boltPair?: boolean;
+  /** Импортировать ZIP mat.lab (`appearance/1`) через блок «LABS · Импорт материала» и назначить его детали. */
+  materialImport?: boolean;
 }
 
 const SCREENS: Screen[] = [
@@ -57,6 +59,8 @@ const SCREENS: Screen[] = [
   { name: "light-desktop-1440x900", width: 1440, height: 900, touch: false, theme: "light" },
   { name: "bolt-pair-desktop-1440x900", width: 1440, height: 900, touch: false, hash: "#iso4017?size=M10&l=40", boltPair: true },
   { name: "light-bolt-pair-tablet-768x1024", width: 768, height: 1024, touch: true, theme: "light", hash: "#iso4017?size=M10&l=40", boltPair: true },
+  { name: "material-import-desktop-1440x900", width: 1440, height: 900, touch: false, hash: "#iso4017?size=M10&l=40", materialImport: true },
+  { name: "light-material-import-phone-360x780", width: 360, height: 780, touch: true, theme: "light", hash: "#iso4017?size=M10&l=40", materialImport: true },
 ];
 
 /** Минимальная доля «деталированных» пикселей в центре вьюпорта: иначе модель не нарисована. */
@@ -135,6 +139,52 @@ async function openBoltPair(page: Page): Promise<string[]> {
   });
 }
 
+const MATERIAL_ZIP = join(import.meta.dirname, "..", "tests", "conformance", "appearance-v1", "wood-oak.zip");
+
+/**
+ * Импорт материала как у пользователя: файл ZIP mat.lab → отчёт → согласие → «Добавить». Деталь перестраивается
+ * с новым материалом; в снимок попадают отчёт-сообщение, список материалов и перекрашенная модель.
+ */
+async function importMaterial(page: Page): Promise<string[]> {
+  const drawer = await page.$('button[aria-label="Деталь: открыть параметры"]');
+  if (drawer && (await drawer.isVisible())) {
+    await drawer.click();
+    await page.waitForSelector('[data-testid="material-import"]', { visible: true, timeout: 5_000 }).catch(() => {});
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  const opened = await page.evaluate(() => {
+    const details = document.querySelector<HTMLDetailsElement>('[data-testid="material-import"]');
+    if (!details || details.closest("[inert]") || !details.getClientRects().length) return false;
+    details.open = true;
+    return true;
+  });
+  if (!opened) return ["блок «LABS · Импорт материала» не найден или скрыт"];
+  const input = await page.$('[data-testid="material-import"] input[type="file"]');
+  if (!input) return ["нет поля выбора файла"];
+  await input.uploadFile(MATERIAL_ZIP);
+  const report = await page.waitForSelector('[data-testid="material-report"]', { timeout: 5_000 }).catch(() => null);
+  if (!report) return ["ZIP mat.lab не прошёл проверку в браузере"];
+  const problems = await page.evaluate(() => {
+    const details = document.querySelector<HTMLDetailsElement>('[data-testid="material-import"]')!;
+    const box = [...details.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].find((c) => c.parentElement?.textContent?.includes("Добавить материал"));
+    box?.click();
+    return new Promise<string[]>((resolve) =>
+      requestAnimationFrame(() => {
+        [...details.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Добавить")?.click();
+        requestAnimationFrame(() => {
+          const status = details.querySelector('[role="status"]')?.textContent ?? "";
+          resolve(/добавлен и назначен/.test(status) ? [] : [`материал не добавлен: «${status}»`]);
+        });
+      })
+    );
+  });
+  // Пересборка с новым материалом (задание уходит после паузы ввода 180 мс).
+  await new Promise((r) => setTimeout(r, 400));
+  await page.waitForSelector('[data-viewport-state="ready"]', { timeout: 30_000 }).catch(() => problems.push("пересборка с материалом не завершилась"));
+  await page.evaluate(() => document.querySelector('[data-testid="material-import"] [role="status"]')?.scrollIntoView({ block: "center" }));
+  return problems;
+}
+
 const outIndex = process.argv.indexOf("--out");
 const outDir = outIndex > 0 ? process.argv[outIndex + 1] : join(import.meta.dirname, "..", ".visual");
 mkdirSync(outDir, { recursive: true });
@@ -170,6 +220,7 @@ try {
       .then(() => page.evaluate(() => document.querySelector("[data-viewport-state]")?.getAttribute("data-viewport-state")))
       .catch(() => "timeout");
     const boltPair = screen.boltPair ? await openBoltPair(page) : [];
+    const material = screen.materialImport ? await importMaterial(page) : [];
     await new Promise((r) => setTimeout(r, 500));
     await page.screenshot({ path: join(outDir, `${screen.name}.png`) });
 
@@ -228,6 +279,7 @@ try {
       ...(theme === (screen.theme ?? "dark") ? [] : [`тема «${theme}» вместо «${screen.theme ?? "dark"}»`]),
       ...keys,
       ...boltPair,
+      ...material,
       ...tokens.colors.map((e) => `цвет не из токенов LABS: ${e}`),
       ...tokens.radii.map((e) => `скругление не из токенов LABS: ${e}`),
       ...tokens.heights.map((e) => `высота кнопки не из токенов LABS: ${e}`),

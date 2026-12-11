@@ -9,7 +9,20 @@ export class MaterialLib {
   private readonly cache = new Map<string, THREE.MeshPhysicalMaterial>();
   private wireframe = false;
 
-  constructor(private readonly defs: Record<string, MaterialDef>) {}
+  constructor(private defs: Record<string, MaterialDef>) {}
+
+  /**
+   * Новый набор описаний (например, после импорта материала). Кэш сбрасывается только у ключей,
+   * описание которых изменилось; меши получат новые материалы при следующей установке модели.
+   */
+  setDefs(defs: Record<string, MaterialDef>): void {
+    for (const [key, m] of this.cache) {
+      if (defs[key] === this.defs[key]) continue;
+      m.dispose();
+      this.cache.delete(key);
+    }
+    this.defs = defs;
+  }
 
   get(key: string): THREE.MeshPhysicalMaterial {
     let m = this.cache.get(key);

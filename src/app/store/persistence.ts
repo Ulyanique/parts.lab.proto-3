@@ -1,6 +1,6 @@
 import { composeCatalogSafe, DEFAULT_PART, findUnresolvable, RAW_PARTS } from "@/catalog";
-import { validatePart } from "@/catalog/schema";
-import type { PartDef } from "@/engine";
+import { Material, validatePart } from "@/catalog/schema";
+import { USER_MATERIAL_PREFIX, type MaterialDef, type PartDef } from "@/engine";
 import type { PersistedState } from "./types";
 
 const STORAGE_KEY = "partgen.workspace.v1";
@@ -36,6 +36,18 @@ function validParams(value: unknown): Record<string, Record<string, any>> {
   return out;
 }
 
+/** Импортированные материалы: только ключи `user.…`, проходящие схему материала, с плотностью. */
+export function validMaterials(value: unknown): Record<string, MaterialDef> {
+  if (!isRecord(value)) return {};
+  const out: Record<string, MaterialDef> = {};
+  for (const [key, def] of Object.entries(value)) {
+    if (!key.startsWith(USER_MATERIAL_PREFIX) || key.length > 80) continue;
+    const result = Material.safeParse(def);
+    if (result.success && result.data.density !== undefined && /^#[0-9a-f]{6}$/i.test(result.data.color ?? "")) out[key] = result.data as MaterialDef;
+  }
+  return out;
+}
+
 /** Читает рабочее место из localStorage. Повреждённые данные молча отбрасываются. */
 export function loadWorkspace(): Partial<PersistedState> {
   try {
@@ -46,6 +58,7 @@ export function loadWorkspace(): Partial<PersistedState> {
     const custom = validParts(data.custom);
     const overrides = validParts(data.overrides);
     const params = validParams(data.params);
+    const materials = validMaterials(data.materials);
     // Детали с неразрешимым наследованием нельзя ни построить, ни удалить из интерфейса.
     const broken = findUnresolvable({ ...RAW_PARTS, ...custom, ...overrides });
     for (const id of broken) {
@@ -54,7 +67,7 @@ export function loadWorkspace(): Partial<PersistedState> {
     }
     const { catalog } = composeCatalogSafe(custom, overrides);
     const partId = typeof data.partId === "string" && catalog.parts[data.partId] ? data.partId : DEFAULT_PART;
-    return { partId, params, custom, overrides };
+    return { partId, params, custom, overrides, materials };
   } catch {
     return {};
   }
