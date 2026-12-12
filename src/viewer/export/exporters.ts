@@ -29,7 +29,7 @@ export async function exportModel(root: THREE.Object3D, kind: ExportKind, name: 
   root.updateMatrixWorld(true);
   const base = safeName(name) || "part";
   if (kind === "stl") {
-    download(new STLExporter().parse(root, { binary: true }) as unknown as BlobPart, `${base}.stl`, "model/stl");
+    download(buildStl(root) as BlobPart, `${base}.stl`, "model/stl");
   } else if (kind === "3mf") {
     const data = build3mf(collectBodies(root), name);
     download(data as BlobPart, `${base}.3mf`, "model/3mf");
@@ -38,6 +38,16 @@ export async function exportModel(root: THREE.Object3D, kind: ExportKind, name: 
   } else {
     download(await buildGlb(root), `${base}.glb`, "model/gltf-binary");
   }
+}
+
+/**
+ * Двоичный STL из модели в системе координат CAD (мм, Z вверх): все тела одним списком
+ * треугольников. Отдельно от скачивания — замкнутость и объём файла проверяются в тестах.
+ */
+export function buildStl(root: THREE.Object3D): Uint8Array {
+  root.updateMatrixWorld(true);
+  const view = new STLExporter().parse(root, { binary: true }) as DataView;
+  return new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
 }
 
 /**

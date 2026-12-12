@@ -3,16 +3,21 @@
  * файл, который откроется у нас, должен открываться в Blender, онлайн-просмотрщиках и движках.
  * Валидатор проверяет формат, а не правильность геометрии — её проверяют тесты 3MF и движка.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 // Пакет без типов; API — validateBytes(Uint8Array, options) → отчёт.
 // @ts-expect-error нет объявлений типов
 import { validateBytes } from "gltf-validator";
 import { BASE_CATALOG } from "@/catalog";
-import { buildPart, createManifoldKernel, type BuildDeps } from "@/engine";
+import { inspectMaterialFile } from "@/app/interop/materialImport";
+import { buildPart, createManifoldKernel, type BuildDeps, type MaterialDef } from "@/engine";
 import { sceneToGroup } from "@/viewer";
 import { buildGlb } from "@/viewer/export/exporters";
 import { MaterialLib } from "@/viewer/materials/MaterialLib";
+
+const KIT = join(__dirname, "..", "conformance", "appearance-v1");
 
 interface Issue {
   code: string;
@@ -90,6 +95,85 @@ describe("GLB: проверка glTF-Validator", () => {
     expect(Math.max(size.x, size.y, size.z)).toBeGreaterThan(5);
     // Микрорельеф вьюера в файл не попадает: анизотропия обнулена (exporters.plainMaterials).
     expect(json.extensionsUsed ?? []).not.toContain("KHR_materials_anisotropy");
+  });
+});
+
+/** GLB модели через тот же экспорт, что в приложении, и список ошибок/предупреждений валидатора. */
+async function validateRoot(root: THREE.Object3D): Promise<{ issues: string[]; report: Report; glb: ArrayBuffer }> {
+  const glb = await buildGlb(root);
+  const report = (await validateBytes(new Uint8Array(glb), { maxIssues: 50 })) as Report;
+  const issues = report.issues.messages
+    .filter((m) => m.severity <= 1)
+    .map((m) => `${m.severity === 0 ? "ошибка" : "предупреждение"} ${m.code}: ${m.message} ${m.pointer ?? ""}`);
+  return { issues, report, glb };
+}
+
+function withMaterials(root: THREE.Object3D, pick: (key: string) => THREE.Material): THREE.Object3D {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh) mesh.material = pick(mesh.userData.mat as string);
+  });
+  return root;
+}
+
+/**
+ * LABS-009 полностью: критерий идеи — «экспорт **каждой** детали каталога проходит валидатор». Плюс каждый
+ * материал каталога и импортированные (LABS-017): у них свои расширения KHR (лак, иризация), которых нет у
+ * четырёх деталей выше. Опыт mat.proto-2 (2026-12-11): ошибки валидатора всплывают на материалах, а не на сетках.
+ */
+describe("GLB: весь каталог и все материалы через glTF-Validator", () => {
+  let deps: BuildDeps;
+  beforeAll(async () => {
+    deps = { boolean: await createManifoldKernel() };
+    (globalThis as { FileReader?: unknown }).FileReader ??= NodeFileReader;
+  });
+
+  it("каждая деталь каталога с параметрами по умолчанию", async () => {
+    const lib = new MaterialLib(BASE_CATALOG.materials);
+    const bad: string[] = [];
+    for (const [id, part] of Object.entries(BASE_CATALOG.parts)) {
+      const root = withMaterials(sceneToGroup(buildPart(part, {}, BASE_CATALOG, deps).scene), (k) => lib.get(k));
+      const { issues, report } = await validateRoot(root);
+      bad.push(...issues.map((i) => `${id}: ${i}`));
+      if (!(report.info.drawCallCount! > 0)) bad.push(`${id}: пустая сцена`);
+    }
+    expect(bad).toEqual([]);
+  }, 120_000);
+
+  it("каждый материал каталога и импортированные из mat.lab", async () => {
+    const imported: Record<string, MaterialDef> = {};
+    for (const name of ["metal-galvanized.zip", "wood-oak.zip", "metal-steel-orm.zip"]) {
+      const r = inspectMaterialFile(new Uint8Array(readFileSync(join(KIT, name))));
+      if (!r.ok) throw new Error(`${name}: ${r.error}`);
+      imported[r.key] = r.def;
+    }
+    expect(Object.keys(imported)).toHaveLength(3);
+    const defs = { ...BASE_CATALOG.materials, ...imported };
+    const lib = new MaterialLib(defs);
+    // Шайба: одно тело, быстро собирается; материал подменяется на всех сетках.
+    const scene = buildPart(BASE_CATALOG.parts.iso7089, { size: "M10" }, BASE_CATALOG, deps).scene;
+    const bad: string[] = [];
+    const used = new Set<string>();
+    for (const key of Object.keys(defs)) {
+      const { issues, glb } = await validateRoot(withMaterials(sceneToGroup(scene), () => lib.get(key)));
+      bad.push(...issues.map((i) => `${key}: ${i}`));
+      (glbJson(glb).extensionsUsed ?? []).forEach((e) => used.add(e));
+    }
+    expect(bad).toEqual([]);
+    // Расширения действительно проверены (а не отброшены экспортом): лак и иризация у оцинковки mat.lab.
+    expect([...used]).toEqual(expect.arrayContaining(["KHR_materials_clearcoat", "KHR_materials_iridescence"]));
+    expect([...used]).not.toContain("KHR_materials_anisotropy");
+  }, 120_000);
+
+  it("отрицательный контроль: испорченная вершина даёт ошибку валидатора", async () => {
+    const lib = new MaterialLib(BASE_CATALOG.materials);
+    const root = withMaterials(sceneToGroup(buildPart(BASE_CATALOG.parts.iso7089, { size: "M10" }, BASE_CATALOG, deps).scene), (k) => lib.get(k));
+    let mesh: THREE.Mesh | undefined;
+    root.traverse((o) => (mesh ??= (o as THREE.Mesh).isMesh ? (o as THREE.Mesh) : undefined));
+    const pos = mesh!.geometry.getAttribute("position") as THREE.BufferAttribute;
+    pos.setX(0, Number.NaN);
+    const { issues } = await validateRoot(root);
+    expect(issues.some((i) => i.startsWith("ошибка"))).toBe(true);
   });
 });
 

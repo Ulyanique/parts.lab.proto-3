@@ -2,7 +2,7 @@
  "schema": "labs.drive-snapshot/1",
  "folderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
  "complete": true,
- "observedAt": "2026-12-11T07:04:40Z",
+ "observedAt": "2026-12-12T19:21:28Z",
  "files": [
   {
    "id": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
@@ -62,7 +62,7 @@
    "id": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
    "name": "EXCHANGE.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "4f2d2a3d9ea17e3fe2ae2e339430b6d1",
+   "md5Checksum": "7cdb8704825437b74efba149b581bad3",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -107,7 +107,7 @@
    "id": "1SwnjS12KcHUK1FViwCoDjvAubSqCw80e",
    "name": "PARTICIPANTS.md",
    "mimeType": "text/markdown",
-   "md5Checksum": "858b2ea99ff4c58701d7f88285b64749",
+   "md5Checksum": "c97284dcfc3a89e5dcfa1c1c866c0a82",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]
@@ -207,6 +207,15 @@
    "name": "mat-proto-2-density-mass-trial-2026-12-04.md",
    "mimeType": "text/markdown",
    "md5Checksum": "ee8b220ce5583600c69f954f47a46f08",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Dm2A6O17vVgS_15Hi92rRc94ZFGUKeZP",
+   "name": "mat-proto-2-glb-validator-theme-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "e58fb0abf05f2f8be151f317c3496562",
    "parents": [
     "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
    ]

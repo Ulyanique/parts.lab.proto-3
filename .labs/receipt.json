@@ -1,10 +1,10 @@
 {
   "schema": "labs.docs-receipt/1",
-  "date": "2026-12-11",
-  "implementationRevision": "acf2800",
+  "date": "2026-12-12",
+  "implementationRevision": "79c749b",
   "driveFolderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
   "scope": "Drive arena.ai/LABS (корень) ↔ parts.lab.proto-3 standards/shared/; подпапка Drive standards/ — отдельно, по standards/manifest.json",
-  "verification": "Итерация 18 (2026-12-11): полный список корня Drive (68 объектов) снят до записи; новые общие документы p4 BOLT-GEOMETRY и BOLT-EXPERIMENTS зеркалированы (md5 совпали), три новых отчёта — в remote-ignore (47). Записан EXCHANGE (md5 4f2d2a3d = локальный), затем manifest подпапки standards/ (d3c2ad8f). BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
+  "verification": "Итерация 19 (2026-12-12): полный список корня Drive (69 объектов) снят до записи; EXCHANGE и PARTICIPANTS (записи mat.proto-2 от 2026-12-11) зеркалированы, md5 совпали; новый отчёт mat.proto-2 glb-validator-theme — в remote-ignore (48). Перед записью EXCHANGE md5 Drive = b7bbda69 (как скачанный), после записи 7cdb8704 = локальный; затем manifest подпапки standards/. BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
   "files": [
     {
       "path": "standards/shared/BOLT-EXPERIMENTS.md",
@@ -39,8 +39,8 @@
     {
       "path": "standards/shared/EXCHANGE.md",
       "driveId": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
-      "driveMd5": "4f2d2a3d9ea17e3fe2ae2e339430b6d1",
-      "sha256": "0baed0127ebb9e4f62069bab1ba404ea7386dcaabb1f6f3cc07f96f2cfacb772"
+      "driveMd5": "7cdb8704825437b74efba149b581bad3",
+      "sha256": "bd1e4c193c6ac564338170c7b532e58e8fa60cee0adbf851e679f08fed884c90"
     },
     {
       "path": "standards/shared/FOUNDATION.md",
@@ -69,8 +69,8 @@
     {
       "path": "standards/shared/PARTICIPANTS.md",
       "driveId": "1SwnjS12KcHUK1FViwCoDjvAubSqCw80e",
-      "driveMd5": "858b2ea99ff4c58701d7f88285b64749",
-      "sha256": "d92d5794c2802bc304988d2bd6f73366aa531239cb2e80a60fcd815ac0d67b3c"
+      "driveMd5": "c97284dcfc3a89e5dcfa1c1c866c0a82",
+      "sha256": "0eca0ae24a77e562eabf8fdd045a55181e92f5953dd135856d5c5fac74801612"
     },
     {
       "path": "standards/shared/PRACTICES.md",
@@ -133,5 +133,5 @@
       "sha256": "776f81469d5cca64d34183bb454742944c68298d4937640a91f488c7a0024235"
     }
   ],
-  "observedAt": "2026-12-11T07:04:40Z"
+  "observedAt": "2026-12-12T19:21:28Z"
 }
