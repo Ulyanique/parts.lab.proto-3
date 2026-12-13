@@ -30,8 +30,19 @@ export class CameraRig {
   }
 
   setView(view: ViewName, radius: number, target: THREE.Vector3): void {
+    this.place(new THREE.Vector3(...VIEW_DIRECTIONS[view]).normalize(), radius, target);
+  }
+
+  /** Вписать модель в кадр, сохранив направление взгляда (LABS VW-03, клавиша F). */
+  fit(radius: number, target: THREE.Vector3): void {
+    const dir = this.camera.position.clone().sub(this.controls.target);
+    if (dir.lengthSq() < 1e-12) dir.set(...VIEW_DIRECTIONS.iso);
+    this.place(dir.normalize(), radius, target);
+  }
+
+  /** Камера на расстоянии вписывания R / sin(fov/2) · 1,35 от цели по направлению `dir`. */
+  private place(dir: THREE.Vector3, radius: number, target: THREE.Vector3): void {
     const dist = (radius / Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2))) * 1.35;
-    const dir = new THREE.Vector3(...VIEW_DIRECTIONS[view]).normalize();
     this.controls.target.copy(target);
     this.camera.position.copy(target).addScaledVector(dir, dist);
     this.camera.lookAt(target);

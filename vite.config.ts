@@ -32,6 +32,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  // Предпросмотр dev-сервера через прокси (e2b, туннели): хост запроса заранее неизвестен.
+  // Только для `vite`/`vite preview` в разработке; на сборку `dist/index.html` не влияет.
+  server: { host: true, allowedHosts: true },
+  preview: { host: true, allowedHosts: true },
   // Ядро геометрии использует top-level await, поэтому Web Worker собирается как ES-модуль.
   worker: { format: "es" },
   test: {

@@ -32,7 +32,7 @@ class FakeWorker {
 }
 
 const wasm = new ArrayBuffer(8);
-const input = (partId = "iso4014"): BuildInput => ({ partId, params: {}, custom: {}, overrides: {} });
+const input = (partId = "iso4014"): BuildInput => ({ partId, params: {}, custom: {}, overrides: {}, materials: {} });
 const tri = (): SceneNode => ({
   name: "root",
   position: [0, 0, 0],
@@ -51,6 +51,7 @@ const tri = (): SceneNode => ({
         position: new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]),
         normal: new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]),
         uv: new Float32Array([0, 0, 1, 0, 0, 1]),
+        surface: new Uint8Array([3, 3, 3]),
         index: new Uint32Array([0, 1, 2]),
       },
       children: [],

@@ -14,10 +14,48 @@ describe("reducer", () => {
       params: {},
       custom: {},
       overrides: {},
+      materials: {},
       query: "",
       tab: "params",
       view: { wire: false, rotate: false, explode: 0 },
+      panel: null,
     });
+  });
+
+  it("addMaterial принимает только ключи user.…, removeMaterial снимает материал с параметров", () => {
+    const oak = { name: "Дуб", density: 720, color: "#98673b" };
+    const added = run(
+      initialState,
+      { type: "addMaterial", key: "user.wood.oak", def: oak },
+      { type: "addMaterial", key: "zinc", def: oak },
+      { type: "setParam", partId: "iso4017", paramId: "finish", value: "user.wood.oak" },
+      { type: "setParam", partId: "iso4017", paramId: "l", value: 40 },
+      { type: "setParam", partId: "iso4032", paramId: "finish", value: "user.wood.oak" }
+    );
+    expect(added.materials).toEqual({ "user.wood.oak": oak });
+    const removed = reduce(added, { type: "removeMaterial", key: "user.wood.oak" });
+    expect(removed.materials).toEqual({});
+    expect(removed.params).toEqual({ iso4017: { l: 40 } });
+    expect(reduce(removed, { type: "removeMaterial", key: "user.wood.oak" })).toBe(removed);
+  });
+
+  it("openLink выбирает деталь и заменяет её параметры заданными в ссылке", () => {
+    const edited = run(initialState, { type: "setParam", partId: "iso4032", paramId: "grade", value: "10" });
+    const opened = reduce(edited, { type: "openLink", partId: "iso4032", params: { size: "M16" } });
+    expect(opened.partId).toBe("iso4032");
+    expect(opened.params.iso4032).toEqual({ size: "M16" });
+    // Ссылка без параметров — деталь по умолчанию, без старых правок.
+    expect(reduce(edited, { type: "openLink", partId: "iso4032", params: {} }).params.iso4032).toBeUndefined();
+  });
+
+  it("setPanel открывает и закрывает выдвижную панель, выбор детали закрывает каталог", () => {
+    const open = reduce(initialState, { type: "setPanel", panel: "catalog" });
+    expect(open.panel).toBe("catalog");
+    expect(reduce(open, { type: "setPanel", panel: "catalog" })).toBe(open);
+    expect(reduce(open, { type: "selectPart", id: "iso4032" })).toMatchObject({ partId: "iso4032", panel: null });
+    expect(reduce(open, { type: "selectPart", id: initialState.partId }).panel).toBeNull();
+    const inspector = reduce(initialState, { type: "setPanel", panel: "inspector" });
+    expect(reduce(inspector, { type: "selectPart", id: "iso4032" }).panel).toBe("inspector");
   });
 
   it("selectPart меняет деталь и не создаёт новое состояние для той же", () => {

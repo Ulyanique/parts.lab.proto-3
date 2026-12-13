@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import clsx from "clsx";
-import { fmtNum, type ParamDesc } from "@/engine";
+import type { ParamDesc } from "@/engine";
+import { fmtNumber } from "../../format";
 import { field, label } from "../styles";
 
 export interface ParamFieldProps {
@@ -27,7 +28,7 @@ export function ParamField({ p, onChange }: ParamFieldProps) {
       <div className="mb-3.5">
         <label className={label} htmlFor={id}>
           {p.label}
-          {p.unit ? <span className="text-dim"> · {p.unit}</span> : null}
+          {p.unit ? <span className="text-ink-faint"> · {p.unit}</span> : null}
         </label>
         <div className="flex gap-1.5">
           <input
@@ -54,15 +55,15 @@ export function ParamField({ p, onChange }: ParamFieldProps) {
               <option value="">ряд</option>
               {series.map((s) => (
                 <option key={s} value={s}>
-                  {fmtNum(s)}
+                  {fmtNumber(s)}
                 </option>
               ))}
             </select>
           )}
         </div>
         {p.stdMin !== undefined && p.stdMax !== undefined && (
-          <div className="mt-1 font-mono text-[10px] text-dim">
-            ст. диапазон {fmtNum(p.stdMin)} … {fmtNum(p.stdMax)}
+          <div className="mt-1 font-mono text-label text-ink-faint">
+            ст. диапазон {fmtNumber(p.stdMin)} … {fmtNumber(p.stdMax)}
           </div>
         )}
       </div>

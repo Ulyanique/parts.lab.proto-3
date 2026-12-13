@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseImport } from "@/app/ui/catalog/importParts";
+import { MAX_IMPORT_BYTES, checkImportSize, parseImport } from "@/app/ui/catalog/importParts";
 
 const box = { id: "mybox", title: "Коробка", designation: "Коробка", solids: [{ op: "box", size: [1, 2, 3] }] };
 
@@ -49,5 +49,10 @@ describe("parseImport", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.error).toMatch(/запись №2/);
+  });
+
+  it("файл больше 5 МБ отклоняется до чтения (LABS ST-22)", () => {
+    expect(checkImportSize(MAX_IMPORT_BYTES)).toBeNull();
+    expect(checkImportSize(MAX_IMPORT_BYTES + 1)).toMatch(/больше 5 МБ/);
   });
 });

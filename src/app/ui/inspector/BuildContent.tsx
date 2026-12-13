@@ -17,13 +17,13 @@ export function BuildContent({ tab, onParam, onReset, canReset }: BuildContentPr
   const result = model?.report;
   if (error) {
     return (
-      <div className="border-l-2 border-red-500/70 pl-2.5 font-mono text-[11px] leading-relaxed text-red-300">
-        <div className="mb-1 uppercase tracking-wider text-red-400">Построение не удалось</div>
+      <div className="border-l-2 border-danger/60 pl-2.5 font-mono text-small leading-relaxed text-danger">
+        <div className="mb-1 uppercase tracking-label text-danger">Построение не удалось</div>
         {error}
       </div>
     );
   }
-  if (!result) return <div className="text-mute">{status === "idle" ? "Подготовка…" : "Расчёт…"}</div>;
+  if (!result) return <div className="text-ink-muted">{status === "idle" ? "Подготовка…" : "Расчёт…"}</div>;
   if (tab === "dims") return <DimsTable r={result} />;
   if (tab === "bom") return <BomTable r={result} />;
   return <ParamsTab r={result} onParam={onParam} onReset={onReset} canReset={canReset} />;

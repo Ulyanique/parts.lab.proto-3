@@ -3,15 +3,22 @@
   "group": "fasteners",
   "title": "Болт с шестигранной головкой",
   "subtitle": "Неполная резьба · классы точности A, B",
-  "std": "ISO 4014",
-  "eq": ["DIN 931", "ГОСТ 7805-70 (≈)"],
+  "standards": [
+    {"code": "ISO 4014", "rel": "осн."},
+    {"code": "DIN 931", "rel": "≈", "note": "s для M10, M12, M14 по DIN — 17, 19, 22"},
+    {"code": "ГОСТ 7805-70", "rel": "≈", "note": "класс точности A"},
+    {"code": "ГОСТ 7798-70", "rel": "≈", "note": "класс точности B, отдельная позиция каталога"}
+  ],
+  "notes": [
+    "dw — минимальный опорный диаметр. Класс точности A по стандарту — для d ≤ 24 мм и l ≤ 10d или 150 мм (что меньше), иначе класс B. В таблице: значения класса A для M3…M24 и класса B для M30 и M36."
+  ],
   "designation": "Болт {size}×{l} – {grade} ISO 4014",
   "table": "metric",
   "rowParam": "size",
   "rows": {
     "M3":  { "k": 2,    "s": 5.5, "dw": 4.57,  "r": 0.1,  "lmin": 20,  "lmax": 30 },
-    "M4":  { "k": 2.8,  "s": 7,   "dw": 5.74,  "r": 0.2,  "lmin": 25,  "lmax": 40 },
-    "M5":  { "k": 3.5,  "s": 8,   "dw": 6.74,  "r": 0.2,  "lmin": 25,  "lmax": 50 },
+    "M4":  { "k": 2.8,  "s": 7,   "dw": 5.88,  "r": 0.2,  "lmin": 25,  "lmax": 40 },
+    "M5":  { "k": 3.5,  "s": 8,   "dw": 6.88,  "r": 0.2,  "lmin": 25,  "lmax": 50 },
     "M6":  { "k": 4,    "s": 10,  "dw": 8.88,  "r": 0.25, "lmin": 30,  "lmax": 60 },
     "M8":  { "k": 5.3,  "s": 13,  "dw": 11.63, "r": 0.4,  "lmin": 40,  "lmax": 80 },
     "M10": { "k": 6.4,  "s": 16,  "dw": 14.63, "r": 0.4,  "lmin": 45,  "lmax": 100 },
@@ -58,19 +65,19 @@
     { "id": "r", "label": "r — радиус под головкой, мин." }
   ],
   "solids": [
-    { "name": "Головка", "op": "revolve", "material": "$finish",
+    { "name": "Головка", "op": "revolve", "surface": {"all": "forged", "side": "drawn", "clip": "trimmed"}, "material": "$finish",
       "clip": { "sides": 6, "af": "s", "n": 16 },
       "profile": [
         [0, "k"], ["dw/2", "k", 0.25],
         ["re", "k-(re-dw/2)*T30"], ["re", "(re-dw/2)*T30"],
         ["dw/2", 0], ["d/2", 0, "r"], ["d/2", "zn"], [0, "zn"]
       ] },
-    { "name": "Гладкий стержень", "op": "revolve", "material": "$finish", "if": "(l-b) > -zn+0.01",
+    { "name": "Гладкий стержень", "op": "revolve", "surface": "drawn", "material": "$finish", "if": "(l-b) > -zn+0.01",
       "profile": [[0, "zn"], ["d/2", "zn"], ["d/2", "zt1"], [0, "zt1"]] },
     { "name": "Резьба", "op": "csg", "mode": "intersect", "material": "$finish",
-      "a": { "op": "thread", "pitch": "P", "z0": "-l", "z1": "zt1",
+      "a": { "op": "thread", "surface": "rolled", "pitch": "P", "z0": "-l", "z1": "zt1",
         "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] },
-      "b": { "op": "revolve",
+      "b": { "op": "revolve", "surface": "turned",
         "profile": [[0, "-l"], ["rtip", "-l"], ["renv", "-l+ch"], { "if": "zt1+l > ch+1e-6", "pts": [["renv", "zt1"]] }, [0, "zt1"]] } }
   ]
 }

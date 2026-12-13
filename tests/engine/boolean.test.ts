@@ -38,6 +38,20 @@ describe("булево ядро manifold-3d", () => {
     expect(signedVolume(r)).toBeGreaterThan(700);
   });
 
+  it("освобождает все объекты WASM, в том числе при ошибке в любом операнде", () => {
+    const live = () => (kernel as unknown as { live: number }).live;
+    const open = boxGeometry(1, 1, 1);
+    open.setIndex(Array.from(open.index!.array).slice(3));
+    kernel.subtract(boxGeometry(10, 10, 10), [boxGeometry(2, 2, 20), boxGeometry(2, 2, 20).translate(4, 0, 0)]);
+    expect(live()).toBe(0);
+    // Ошибка на третьем операнде: первые два уже созданы и должны освободиться.
+    expect(() => kernel.subtract(boxGeometry(10, 10, 10), [boxGeometry(2, 2, 20), open])).toThrow(BuildError);
+    expect(live()).toBe(0);
+    // Пустой результат — ошибка после всех операций.
+    expect(() => kernel.intersect(boxGeometry(1, 1, 1), [boxGeometry(1, 1, 1).translate(5, 0, 0)])).toThrow(BuildError);
+    expect(live()).toBe(0);
+  });
+
   it("отклоняет незамкнутое тело", () => {
     const open = boxGeometry(1, 1, 1);
     open.setIndex(Array.from(open.index!.array).slice(3));

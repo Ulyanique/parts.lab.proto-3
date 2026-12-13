@@ -34,7 +34,7 @@ export class FakeBuildService {
         if (this.latency > 0) await new Promise((resolve) => setTimeout(resolve, this.latency));
         if (this.failWith) throw new Error(this.failWith);
         const boolean = await this.kernel;
-        const { catalog } = composeCatalogSafe(input.custom, input.overrides);
+        const { catalog } = composeCatalogSafe(input.custom, input.overrides, input.materials);
         const def = catalog.parts[input.partId];
         if (!def) throw new Error(`Деталь «${input.partId}» не найдена`);
         const { scene, ...report } = buildPart(def, input.params, catalog, { boolean });

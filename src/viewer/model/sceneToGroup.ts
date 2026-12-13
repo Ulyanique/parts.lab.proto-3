@@ -6,6 +6,8 @@ function toMesh(data: MeshData): THREE.Mesh {
   g.setAttribute("position", new THREE.BufferAttribute(data.position, 3));
   g.setAttribute("normal", new THREE.BufferAttribute(data.normal, 3));
   g.setAttribute("uv", new THREE.BufferAttribute(data.uv, 2));
+  // Код технологического процесса: по нему шейдер выбирает микрорельеф (materials/surfaceShader).
+  if (data.surface) g.setAttribute("surface", new THREE.BufferAttribute(data.surface, 1));
   g.setIndex(new THREE.BufferAttribute(data.index, 1));
   g.computeBoundingBox();
   g.computeBoundingSphere();

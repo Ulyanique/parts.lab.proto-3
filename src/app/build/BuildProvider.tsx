@@ -84,13 +84,14 @@ export function BuildProvider({ children, createService = createWorkerService, d
   }, [service]);
 
   const paramsKey = JSON.stringify(state.params[state.partId] ?? {});
-  const catalogKey = JSON.stringify([state.custom, state.overrides]);
+  const catalogKey = JSON.stringify([state.custom, state.overrides, state.materials]);
   const input = useMemo<BuildInput>(
     () => ({
       partId: state.partId,
       params: state.params[state.partId] ?? {},
       custom: state.custom,
       overrides: state.overrides,
+      materials: state.materials,
     }),
     // Ключи ниже однозначно определяют содержимое задания.
     // eslint-disable-next-line react-hooks/exhaustive-deps

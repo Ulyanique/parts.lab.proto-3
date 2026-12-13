@@ -1,4 +1,4 @@
-import type { BomRow, DimRow, ParamDesc, PartDef, SceneNode } from "@/engine";
+import type { BomRow, DimRow, MaterialDef, ParamDesc, PartDef, SceneNode } from "@/engine";
 
 /** Результат построения без сцены: всё, что нужно интерфейсу. */
 export interface BuildReport {
@@ -19,6 +19,8 @@ export interface BuildInput {
   params: Record<string, any>;
   custom: Record<string, PartDef>;
   overrides: Record<string, PartDef>;
+  /** Материалы, импортированные пользователем (ключи `user.…`). */
+  materials: Record<string, MaterialDef>;
 }
 
 export type WorkerRequest = { type: "init"; wasm: ArrayBuffer } | { type: "build"; id: number; input: BuildInput };

@@ -1,12 +1,25 @@
 import { z } from "zod";
-import type { SolidSpec } from "@/engine";
+import { SURFACE_PROCESSES, type SolidSpec } from "@/engine";
 import { ProfileItem } from "./profile";
 import { ArraySpec, Clip, Expr, ExprList, UVMode } from "./primitives";
+
+const Process = z.enum(SURFACE_PROCESSES);
+const Surface = z.union([
+  Process,
+  z.strictObject({
+    all: Process.optional(),
+    end: Process.optional(),
+    side: Process.optional(),
+    chamfer: Process.optional(),
+    clip: Process.optional(),
+  }),
+]);
 
 const common = {
   name: z.string().optional(),
   if: Expr.optional(),
   material: z.string().optional(),
+  surface: Surface.optional(),
   crease: z.number().optional(),
   uv: UVMode.optional(),
   pos: ExprList.optional(),

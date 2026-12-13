@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { ev, num } from "../expr";
+import { copySurfaceTags } from "../geometry";
 import type { ArraySpec, AxisName, Scope } from "../types";
 
 const DEG = Math.PI / 180;
@@ -28,13 +29,13 @@ export function arrayGeometries(g: THREE.BufferGeometry, arr: ArraySpec, scope: 
   const out: THREE.BufferGeometry[] = [];
   if (arr.type === "linear") {
     const st = linearStep(arr, scope);
-    for (let i = 0; i < count; i++) out.push(g.clone().translate(st[0] * i, st[1] * i, st[2] * i));
+    for (let i = 0; i < count; i++) out.push(copySurfaceTags(g, g.clone()).translate(st[0] * i, st[1] * i, st[2] * i));
     return out;
   }
   const { start, step } = polarAngles(arr, count, scope);
   const axis = axisVector(arr.axis);
   for (let i = 0; i < count; i++) {
-    const c = g.clone();
+    const c = copySurfaceTags(g, g.clone());
     c.applyMatrix4(new THREE.Matrix4().makeRotationAxis(axis, (start + step * i) * DEG));
     out.push(c);
   }

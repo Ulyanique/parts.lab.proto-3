@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { BASE_CATALOG } from "@/catalog";
+import { BASE_CATALOG, withUserMaterials } from "@/catalog";
 import { Viewer } from "@/viewer";
 import { useBuild } from "../../build/BuildProvider";
 import { useAppState } from "../../store/StoreProvider";
@@ -15,7 +15,7 @@ export interface ViewportProps {
 export function Viewport({ viewerRef }: ViewportProps) {
   const host = useRef<HTMLDivElement>(null);
   const { model, partId } = useBuild();
-  const { view } = useAppState();
+  const { view, materials } = useAppState();
   const shownPart = useRef<string | null>(null);
 
   useEffect(() => {
@@ -28,6 +28,11 @@ export function Viewport({ viewerRef }: ViewportProps) {
       viewerRef.current = null;
     };
   }, [viewerRef]);
+
+  // До установки модели: пересобранная модель сразу получает материалы нового набора.
+  useEffect(() => {
+    viewerRef.current?.setMaterials(withUserMaterials(materials));
+  }, [materials, viewerRef]);
 
   useEffect(() => {
     const viewer = viewerRef.current;

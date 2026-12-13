@@ -1,0 +1,143 @@
+{
+  "schema": "labs.docs-receipt/1",
+  "date": "2026-12-13",
+  "implementationRevision": "79c749b",
+  "driveFolderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
+  "scope": "Drive arena.ai/LABS (корень) ↔ parts.lab.proto-3 standards/shared/; подпапка Drive standards/ — отдельно, по standards/manifest.json",
+  "verification": "Итерация 21 (2026-12-13): список корня Drive снят до записи — EXCHANGE, IDEAS, PARTICIPANTS, BOLT-THREAD без изменений с итерации 20; новый отчёт proto-1 parts-proto-1-cage-exact-edge-splits-2026-12-03.md (94507722) прочитан и добавлен в remote-ignore (51). Перед записью EXCHANGE md5 Drive = a7cc8b3f (наша запись итерации 20, чужих правок нет), после записи 27445667 = локальный. Подпапка Drive standards/: изменился только manifest.json (EXCHANGE в shared/) — e9ea8af5, записан последним, = локальный; остальные файлы LABS 0.6.0 без изменений. BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
+  "files": [
+    {
+      "path": "standards/shared/BOLT-EXPERIMENTS.md",
+      "driveId": "1J-dw90zHmMEBSjuugVDqIohRwKKLDaIm",
+      "driveMd5": "ea0f60748ee90a6feb1f2469072dd345",
+      "sha256": "715bf719dfd3a03508dfdd5b4617356d64d764c47076ca2dde2668741a5844c0"
+    },
+    {
+      "path": "standards/shared/BOLT-GEOMETRY.md",
+      "driveId": "1yxYXo-J1PhC_b-8uw5uOhAFhkLTcK26K",
+      "driveMd5": "c410a4300d3b1e8562ad088df3430b6c",
+      "sha256": "e102f657763538dd44b16bcfcebd71a32c3132eeb8abd384e30a967d870a2489"
+    },
+    {
+      "path": "standards/shared/BOLT-PAIR.md",
+      "driveId": "1kBQWJlO2SC0oU6AfpyvIkhczpKYUlvoN",
+      "driveMd5": "211043c538edc330af44a339e364829c",
+      "sha256": "7f15011047391ea11f12415b93a3a83e4b30e2fa26eeb657f1e61378306da2b6"
+    },
+    {
+      "path": "standards/shared/BOLT-THREAD.md",
+      "driveId": "12025wovehu3iJfwFn1ahrVz0Bu012YWU",
+      "driveMd5": "64bc157424f3051163fc2d91a6703570",
+      "sha256": "d6234dca587cd23348980715e8d3c3a3994065a60d4e056bc3c6dd6d96b7581c"
+    },
+    {
+      "path": "standards/shared/BROWSER-TESTING.md",
+      "driveId": "1ybTQIYPwByHtu7f5oJ5W5Pck-20ZLblO",
+      "driveMd5": "ad623baf2219c81206f6ec2530fd46fe",
+      "sha256": "502d461cd513ea0ffe925a95da5e4c204f03c6b0c3503923c0f604de574acdc1"
+    },
+    {
+      "path": "standards/shared/DECISIONS.md",
+      "driveId": "1Co3MIi96VEhe9IBBlNl1bsD0a1xkmmh7",
+      "driveMd5": "290f09b2827b37f42c25dde370fc2d23",
+      "sha256": "ca1a593f76b3f853d6585b5b936fbb96906d641ee0a9d74db2d3a94d7b08e4d8"
+    },
+    {
+      "path": "standards/shared/EXCHANGE.md",
+      "driveId": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
+      "driveMd5": "274456674f6a3fd9f71efee8568a9037",
+      "sha256": "cde0145ce9f653bd4a82a7e21f3de81d20e42ee805efc4ee6366258afcf4a8ac"
+    },
+    {
+      "path": "standards/shared/FOUNDATION.md",
+      "driveId": "1IWaStgflfI5Llm0hsvoFdy5h38OXLVWE",
+      "driveMd5": "c8aaa1ae859ec7e82fb96d35bf1e851d",
+      "sha256": "c22741a190d5eb88c88f81a0f39570e1f253209dadabecc25aa752582ae0a6ab"
+    },
+    {
+      "path": "standards/shared/IDEAS.md",
+      "driveId": "1dBCtVZ3ctWJsoPLxNPzl96s7lmvSV1Pk",
+      "driveMd5": "bf4e940e70f8c3d0e0faae586827debe",
+      "sha256": "d7432c611d65dd86ddf61d0705e8c3ce8e1c7781a35f4e648db4622aaa515eb3"
+    },
+    {
+      "path": "standards/shared/INTEROPERABILITY.md",
+      "driveId": "1gYt1_OWCCNqJKLQ9eAk5wqmCAHyvPDW_",
+      "driveMd5": "d1db1bb147cbeb99409b43f961632813",
+      "sha256": "858b6a64e1e62117febd9fafe5f9b179a5a1d1e72e2998424d3f9b8e2798062d"
+    },
+    {
+      "path": "standards/shared/MATERIAL-CONFORMANCE.md",
+      "driveId": "1EGA_-Op9p2YNfWFOJu3oaK3oxxvji5gh",
+      "driveMd5": "f18aa9a131606c773245a2d975907cf0",
+      "sha256": "08f4261786d8f56ae0df0104ccf3e11c8d34cddf8e981bd5bb51f1cecde505cf"
+    },
+    {
+      "path": "standards/shared/PARTICIPANTS.md",
+      "driveId": "1SwnjS12KcHUK1FViwCoDjvAubSqCw80e",
+      "driveMd5": "55b4187a8ab106fd56d1c036faea0292",
+      "sha256": "caa955ff1d46aedbb2660c3944163183bba9e5845a1f40b1944812a9287cf468"
+    },
+    {
+      "path": "standards/shared/PRACTICES.md",
+      "driveId": "14qAYEMp-n_a9Kt0VQQfFxlfBMyXPyQWx",
+      "driveMd5": "4f182614457bee5b6db8d289e8deab91",
+      "sha256": "ec5c47e82895ec9f3bf1f7e068c7048a1b6c4f954e452b30df49c027432430f2"
+    },
+    {
+      "path": "standards/shared/PROTO4-PRACTICES.md",
+      "driveId": "1RyTEa8Wm4bWrdKAqZUJfDhS6QHvikCQR",
+      "driveMd5": "7c92ae2f1d998c35f5f7e750634ee8fc",
+      "sha256": "8e770b20ebeef8ca6044d36a8a744e986aac6b6b6dd79a48d76be6744499332b"
+    },
+    {
+      "path": "standards/shared/README.md",
+      "driveId": "1oG-TaUR_KGlam1jGLdEh-H52--CkEKjd",
+      "driveMd5": "168614608aad327b994b54f2d8a4fa06",
+      "sha256": "04f57553a9e0b5ebb87a211591d6afbb7159d784e4db1a24aed904aad419d418"
+    },
+    {
+      "path": "standards/shared/REPOSITORIES-CANDIDATES.md",
+      "driveId": "16Pe4zEgCmR_aeIqAhlGUzpysSFpYsYYc",
+      "driveMd5": "8737d6df94bdb2ac21c0f86e7cad9526",
+      "sha256": "b4344a67838c50d908dcc9a1fe25130a9e22f350a57b8ab720f9dcfe95319fca"
+    },
+    {
+      "path": "standards/shared/REPOSITORIES-USED.md",
+      "driveId": "1rNQAB_MPD7_7XGYEYseNgpyuVSMMQBaW",
+      "driveMd5": "bdafe17056a8de243a87c053ef2aceb2",
+      "sha256": "ad6a60e2ac5d104297829b4badd5bad4486eda5e47dca0578cd6bd5a138ee36d"
+    },
+    {
+      "path": "standards/shared/ROADMAP.md",
+      "driveId": "1aXfrOPt5jN9xMJFaXFBj-iVgCXhbAu36",
+      "driveMd5": "49567907d83a678cb606d8e4bc2f21f1",
+      "sha256": "8bc7c1ded7bf13a5fcdb806521fbb3c2a07d3a2957ab4c10a4ce4173f3dbe8e2"
+    },
+    {
+      "path": "standards/shared/SYNC-TOOL.md",
+      "driveId": "1DZhMLwo0v4qSdcgP1ejEjaGa8znCsDgF",
+      "driveMd5": "f9ddf41f7c2ec820d887e2f6b13d7d47",
+      "sha256": "4a1f9bd1b9a6101838ba601a5b7a739612748fa53c7ca04d2d116d164858ffe9"
+    },
+    {
+      "path": "standards/shared/SYNC.md",
+      "driveId": "1pJwm6_4XLZYBww9Td6QDLcB1v33Ov9f4",
+      "driveMd5": "f5c069b6af5208206a11c5622e9faa8c",
+      "sha256": "71967792b17418e07ee157f90dd318f30f19f27a025a6afb85feaaa0eac8c10f"
+    },
+    {
+      "path": "standards/shared/UI-UX.md",
+      "driveId": "15WhJdkiuNEQ4kFjgESkvLavMzKlTo88l",
+      "driveMd5": "96186c8327f526a11d700a6d3ae8c21d",
+      "sha256": "aa8c782012a237660039a505c837be585870dad0e823174bd81041ea3cbe9d21"
+    },
+    {
+      "path": "standards/shared/URL-STATE.md",
+      "driveId": "1BdMoliQ1sxQR10YHM8lxh5FJGvQkDnkX",
+      "driveMd5": "88af6cf7826017b9ce40e996d78a7077",
+      "sha256": "776f81469d5cca64d34183bb454742944c68298d4937640a91f488c7a0024235"
+    }
+  ],
+  "observedAt": "2026-12-12T19:21:28Z"
+}

@@ -3,8 +3,11 @@
   "group": "fasteners",
   "title": "Винт с цилиндрической головкой и шестигранным углублением",
   "subtitle": "Винт с внутренним шестигранником",
-  "std": "ISO 4762",
-  "eq": ["DIN 912", "ГОСТ Р 52644-2006 (≈)"],
+  "standards": [
+    {"code": "ISO 4762", "rel": "осн."},
+    {"code": "DIN 912", "rel": "≈"},
+    {"code": "ГОСТ 11738-84", "rel": "≈"}
+  ],
   "designation": "Винт {size}×{l} – {grade} ISO 4762",
   "table": "metric",
   "rowParam": "size",
@@ -56,19 +59,19 @@
   ],
   "solids": [
     { "name": "Головка", "op": "csg", "mode": "subtract", "material": "$finish",
-      "a": { "op": "revolve",
+      "a": { "op": "revolve", "surface": "forged",
         "profile": [
           [0, "k"], ["dk/2", "k", "0.07*k"], ["dk/2", 0, "0.03*k"],
           ["d/2", 0, "r"], ["d/2", "zn"], [0, "zn"]
         ] },
-      "b": { "op": "revolve", "clip": { "sides": 6, "af": "s", "n": 10 },
+      "b": { "op": "revolve", "surface": {"all": "forged", "clip": "forged"}, "clip": { "sides": 6, "af": "s", "n": 10 },
         "profile": [[0, "k+1"], ["s", "k+1"], ["s", "k-sd"], [0, "k-sd-0.3*s"]] } },
-    { "name": "Гладкий стержень", "op": "revolve", "material": "$finish", "if": "(l-b) > -zn+0.01",
+    { "name": "Гладкий стержень", "op": "revolve", "surface": "drawn", "material": "$finish", "if": "(l-b) > -zn+0.01",
       "profile": [[0, "zn"], ["d/2", "zn"], ["d/2", "zt1"], [0, "zt1"]] },
     { "name": "Резьба", "op": "csg", "mode": "intersect", "material": "$finish",
-      "a": { "op": "thread", "pitch": "P", "z0": "-l", "z1": "zt1",
+      "a": { "op": "thread", "surface": "rolled", "pitch": "P", "z0": "-l", "z1": "zt1",
         "profile": [[0, "rt"], ["x1", "rt"], ["P/2-P/16", "rmaj"], ["P/2+P/16", "rmaj"], ["P-x1", "rt"]] },
-      "b": { "op": "revolve",
+      "b": { "op": "revolve", "surface": "turned",
         "profile": [[0, "-l"], ["rtip", "-l"], ["renv", "-l+ch"], { "if": "zt1+l > ch+1e-6", "pts": [["renv", "zt1"]] }, [0, "zt1"]] } }
   ]
 }

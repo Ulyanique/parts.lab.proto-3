@@ -12,7 +12,7 @@ describe("filterParts", () => {
   it("ищет по стандарту, аналогам, названию и идентификатору", () => {
     expect(ids(filterParts(parts, "ISO 4014"))).toEqual(["iso4014"]);
     expect(ids(filterParts(parts, "din 931"))).toEqual(["gost7798", "iso4014"]);
-    expect(ids(filterParts(parts, "ГАЙКА"))).toEqual(["gost5915", "iso4032", "iso4035"]);
+    expect(ids(filterParts(parts, "ГАЙКА"))).toEqual(["din934", "gost5915", "iso4032", "iso4035"]);
     expect(ids(filterParts(parts, "iso15_6000"))).toEqual(["iso15_6000"]);
     expect(ids(filterParts(parts, "6205"))).toEqual(["iso15_6000"]);
     expect(ids(filterParts(parts, "NU206"))).toEqual(["iso15_nu"]);

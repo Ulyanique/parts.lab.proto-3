@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { boxGeometry, sphereGeometry } from "@/engine/geometry";
-import { auditMesh } from "@/engine/geometry/topology/audit";
+import { auditMesh, auditMeshData, type MeshAudit } from "@/engine/geometry/topology/audit";
+import fixtures from "../fixtures/topology-fixtures.json";
 import { cleanBooleanResult, cleanRaw } from "@/engine/geometry/topology/clean";
 import { dropDegenerate } from "@/engine/geometry/topology/degenerate";
 import { orientOutward } from "@/engine/geometry/topology/orient";
@@ -106,5 +107,31 @@ describe("cleanRaw и cleanBooleanResult", () => {
     g.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0], 3));
     g.setIndex([0, 1, 2]);
     expect(cleanBooleanResult(g).getAttribute("position").count).toBe(3);
+  });
+});
+
+describe("общие примеры топологии parts.lab (topology-fixtures/v1)", () => {
+  interface Case {
+    id: string;
+    positions: number[];
+    indices: number[];
+    expected: Partial<MeshAudit>;
+    weldedExpected?: Partial<MeshAudit>;
+  }
+  const { schemaVersion, units, cases } = fixtures as { schemaVersion: string; units: string; cases: Case[] };
+
+  it("версия формата и единицы", () => {
+    expect(schemaVersion).toBe("parts.lab.topology-fixtures/v1");
+    expect(units).toBe("mm");
+  });
+
+  it.each(cases.map((c) => [c.id, c] as const))("%s", (_id, c) => {
+    expect(auditMeshData(c.positions, c.indices)).toMatchObject(c.expected);
+    // Объединение вершин по сетке — отдельная диагностика: тонкая, но реальная грань при нём схлопывается.
+    if (c.weldedExpected) expect(auditMeshData(c.positions, c.indices, 1e-4)).toMatchObject(c.weldedExpected);
+  });
+
+  it("отклоняет отрицательный допуск", () => {
+    expect(() => auditMeshData([], [], -1)).toThrow();
   });
 });

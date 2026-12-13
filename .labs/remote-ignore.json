@@ -1,0 +1,261 @@
+{
+  "schema": "labs.remote-ignore/1",
+  "$comment": "Файлы папки arena.ai/LABS, которые proto-3 намеренно не держит в standards/shared/.",
+  "files": [
+    {
+      "driveId": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
+      "name": "2026-12-04-parts-1-4-cross-review.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1mhoJD_Wxq-oqn6hO1gcVC-nqRw9zw1fX",
+      "name": "parts-cage-audit-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "15-yq2DwqBjkgf6QBM713BNtF8gL41L6T",
+      "name": "parts-proto-1-bearing-export-verification.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "18UclGgLVNnkjRKF8ZSTvEuChMyaXrPxE",
+      "name": "parts-proto-1-cage-worker-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1T0N_ptWWpCPt-CijRNPJQTibk_g-oCTf",
+      "name": "parts-proto-1-independent-cage-and-sync.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1DiFhbHbTOpAxJpfS2osljIBBs_cMSm-M",
+      "name": "parts-proto-2-labs-sync-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6",
+      "name": "standards",
+      "reason": "подпапка нормативного пакета: сверяется с standards/ по manifest.json, не с shared/"
+    },
+    {
+      "driveId": "137GKNAT8vWh_RUzbEz5mgk1QbRYWn5A2",
+      "name": "parts-proto-2-independent-bearings-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "17g34A7h7q9j0GzgkWRXu1um4tw-cCnSh",
+      "name": "parts-proto-2-conformance-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1Rt3k8myjbMY0tusasTBagY67C9kfEPGu",
+      "name": "parts-proto-3-assembly-integrity-2026-12-04.md",
+      "reason": "отчёт обмена proto-3 (итерация 15): читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1P5HMh2jHbVtQAMsbDa_d57Hy3Ppd-lEf",
+      "name": "mat-proto-2-part-viewer-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1sfotCuQm1dxRG8nZKcTIYw383sDTTpvZ",
+      "name": "mat-proto-2-partsdef-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1xnS9fZ-IHpy4Y_yoLJ_y0uCXEYR48GF1",
+      "name": "organ-proto-1-labs-onboarding-2026-12-05.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1wC-stQVBmUOMMt-DT5YOfJFxlG57Wf56",
+      "name": "organ-proto-1-patch-envelope-2026-12-05.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1zfxaeXlbAPiecBTnT8IuqZDamPYbOd9u",
+      "name": "organ-proto-2-labs-onboarding-2026-12-05.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "19M45ntNykr4T55wxu7AgBmlnm0RIjXD8",
+      "name": "organ-proto-2-link-codec-2026-12-05.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1Cc0_8J5_cOfTD7RoZ2PLSKRXMW5tTDCD",
+      "name": "organ-proto-2-patch-fragments-2026-12-05.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1yiJrUsdDx7LQ6AeIstb5OYShvWjHT6Mc",
+      "name": "organ-proto-2-patch-schema-2026-12-05.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1kD88atzkC6X6ytctTejNYDf-8eUzU0wu",
+      "name": "parts-proto-1-cage-height-domain-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1mhicYjIhfLhe46vdlgxuBmccmC9BCtnI",
+      "name": "parts-proto-1-cage-hybrid-exact-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1w5Ow3B3Ht1zvMyMAQ1x8nbuvI74rTII1",
+      "name": "parts-proto-1-cage-hybrid-stages-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1cSyU-FChEJrij80BZhcJfjhriWuCX0uu",
+      "name": "parts-proto-1-cage-hybrid-trial-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1FbQfmk8_TeXkNQZGCjZI3LV4Gk1tCZmd",
+      "name": "parts-proto-1-cage-integration-trial.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1dPJjnpvqYE-dXs9Zk-mw5y_EzcMifdBg",
+      "name": "parts-proto-1-cage-pole-height-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1bTScQYgrbqDONJkLr511dm54mhyVNF6q",
+      "name": "parts-proto-1-cage-regeneration-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1cE-ITgCakI17jUUi1UJ5q72j8o_kiRTj",
+      "name": "parts-proto-1-cage-repair-scale-investigation.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1gKORYpxPWM_hSjcT953pcJmMCzz25vtv",
+      "name": "parts-proto-1-cage-ring-trial-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1dZM_SkBSAb9_VPYHANs-jrRfKbJQT0u4",
+      "name": "parts-proto-1-cage-shading-investigation.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1kJdc37c80qHcsBhlPIUFVgn11eg6FNkn",
+      "name": "parts-proto-1-cage-source-normals.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1sc6mikdtvXb7QaI7sFKfFdpRXHgEgTJL",
+      "name": "parts-proto-1-cage-visual-2026-12-03-candidate.png",
+      "reason": "снимок экрана к отчёту: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1hbkILXSh92v5JDNnISjW4oTB_X2vsVW4",
+      "name": "parts-proto-1-cage-visual-2026-12-03-current.png",
+      "reason": "снимок экрана к отчёту: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1kqZ6x0pjwmylkDVV4F_W7U-2h4A1SSU2",
+      "name": "parts-proto-1-cage-visual-2026-12-03-diff.png",
+      "reason": "снимок экрана к отчёту: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1JuTRR6lkmh-_g3NcngigbGzGEHur0l64",
+      "name": "parts-proto-1-cage-visual-comparison.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1-EoofRKTuRfFowA6NNKyISvFPdIoBAHw",
+      "name": "parts-proto-1-cage-web-height-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "12EVKbOxk0yxptMVaHT79oocepZgVmPUq",
+      "name": "parts-proto-1-cage-weld-angle-trial.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1HU0c07dGw_P1kFMrOPXmCjMqYN40iA5I",
+      "name": "parts-proto-1-cage-weld-guard-trial.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1Lw9iusbBUv3PNQjM9WT0QcdUGJwJxpWZ",
+      "name": "parts-proto-1-labs-shared-reconciliation.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1ryHsj7Y_BJhlDfjVg1LAwJ_r-xAl_aw2",
+      "name": "parts-proto-1-labs-snapshot-reconciliation.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1MrCpAAcVNT6efc6xkB8DyNAefRB3cu8i",
+      "name": "parts-proto-1-scene-visibility.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "17UwNNZQBJBkuRcIdtr5mhOMD59Nd43Bj",
+      "name": "parts-proto-1-sparticuz-visual-run.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1SnKp_SS78Xhi4Oxq8tZOPp2QoH-FsPYL",
+      "name": "parts-proto-1-ui-visual-baseline.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1IIRZBj-9gB2Wj4D5VVfwxlUdFiIPvcMQ",
+      "name": "parts-proto-1-worker-timeout-and-wasm-csp.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1WkWcwL20pI3gTvaA8lA0ou3Uqjpzjwj4",
+      "name": "parts-proto-2-catalog-integrity-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1LBfEfbe01tUhqODeBlmt5FqkXiFrc7m2",
+      "name": "parts-proto-1-cage-pole-repair-stages-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md); в списке с итерации 17"
+    },
+    {
+      "driveId": "1U0QQsuVWt2ycKSUlqgiziOLsPp115NeX",
+      "name": "mat-proto-2-density-mass-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "15kOs8lZeQe-VLv6f7Iy34v5wgiiQ47xR",
+      "name": "mat-proto-2-i18n-axe-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "16Ul8zc9L0cpfbeSfVVg5ZdERuHyNCHeB",
+      "name": "parts-proto-1-cage-pole-lineage-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1Dm2A6O17vVgS_15Hi92rRc94ZFGUKeZP",
+      "name": "mat-proto-2-glb-validator-theme-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1QKoD-TSv-RaUvXN6KeSMT9ysvWJ1h-ud",
+      "name": "mat-proto-2-lab-material-conformance-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1tbByWammJRwlt4A4zlvFwpiokRp7EGCL",
+      "name": "parts-proto-1-cage-repair-tolerances-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1EBOKC-FY7oGA9HIEqSBmlwvYSlp1IntL",
+      "name": "parts-proto-1-cage-exact-edge-splits-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    }
+  ]
+}

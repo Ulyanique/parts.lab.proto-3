@@ -1,0 +1,664 @@
+{
+ "schema": "labs.drive-snapshot/1",
+ "folderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
+ "complete": true,
+ "observedAt": "2026-12-13T13:34:00Z",
+ "files": [
+  {
+   "id": "1PL65KmxwSvPuaC6s1-x_SzPvkz4zB9rC",
+   "name": "2026-12-04-parts-1-4-cross-review.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "25a26b89fa8b5b67c80763f450aad1ee",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1J-dw90zHmMEBSjuugVDqIohRwKKLDaIm",
+   "name": "BOLT-EXPERIMENTS.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "ea0f60748ee90a6feb1f2469072dd345",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1yxYXo-J1PhC_b-8uw5uOhAFhkLTcK26K",
+   "name": "BOLT-GEOMETRY.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "c410a4300d3b1e8562ad088df3430b6c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1kBQWJlO2SC0oU6AfpyvIkhczpKYUlvoN",
+   "name": "BOLT-PAIR.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "211043c538edc330af44a339e364829c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "12025wovehu3iJfwFn1ahrVz0Bu012YWU",
+   "name": "BOLT-THREAD.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "64bc157424f3051163fc2d91a6703570",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1ybTQIYPwByHtu7f5oJ5W5Pck-20ZLblO",
+   "name": "BROWSER-TESTING.md",
+   "mimeType": "text/plain",
+   "md5Checksum": "ad623baf2219c81206f6ec2530fd46fe",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Co3MIi96VEhe9IBBlNl1bsD0a1xkmmh7",
+   "name": "DECISIONS.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "290f09b2827b37f42c25dde370fc2d23",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
+   "name": "EXCHANGE.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "274456674f6a3fd9f71efee8568a9037",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1IWaStgflfI5Llm0hsvoFdy5h38OXLVWE",
+   "name": "FOUNDATION.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "c8aaa1ae859ec7e82fb96d35bf1e851d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1dBCtVZ3ctWJsoPLxNPzl96s7lmvSV1Pk",
+   "name": "IDEAS.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "bf4e940e70f8c3d0e0faae586827debe",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1gYt1_OWCCNqJKLQ9eAk5wqmCAHyvPDW_",
+   "name": "INTEROPERABILITY.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "d1db1bb147cbeb99409b43f961632813",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1EGA_-Op9p2YNfWFOJu3oaK3oxxvji5gh",
+   "name": "MATERIAL-CONFORMANCE.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "f18aa9a131606c773245a2d975907cf0",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1SwnjS12KcHUK1FViwCoDjvAubSqCw80e",
+   "name": "PARTICIPANTS.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "55b4187a8ab106fd56d1c036faea0292",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "14qAYEMp-n_a9Kt0VQQfFxlfBMyXPyQWx",
+   "name": "PRACTICES.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "4f182614457bee5b6db8d289e8deab91",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1RyTEa8Wm4bWrdKAqZUJfDhS6QHvikCQR",
+   "name": "PROTO4-PRACTICES.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "7c92ae2f1d998c35f5f7e750634ee8fc",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1oG-TaUR_KGlam1jGLdEh-H52--CkEKjd",
+   "name": "README.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "168614608aad327b994b54f2d8a4fa06",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "16Pe4zEgCmR_aeIqAhlGUzpysSFpYsYYc",
+   "name": "REPOSITORIES-CANDIDATES.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "8737d6df94bdb2ac21c0f86e7cad9526",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1rNQAB_MPD7_7XGYEYseNgpyuVSMMQBaW",
+   "name": "REPOSITORIES-USED.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "bdafe17056a8de243a87c053ef2aceb2",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1aXfrOPt5jN9xMJFaXFBj-iVgCXhbAu36",
+   "name": "ROADMAP.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "49567907d83a678cb606d8e4bc2f21f1",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1DZhMLwo0v4qSdcgP1ejEjaGa8znCsDgF",
+   "name": "SYNC-TOOL.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "f9ddf41f7c2ec820d887e2f6b13d7d47",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1pJwm6_4XLZYBww9Td6QDLcB1v33Ov9f4",
+   "name": "SYNC.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "f5c069b6af5208206a11c5622e9faa8c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "15WhJdkiuNEQ4kFjgESkvLavMzKlTo88l",
+   "name": "UI-UX.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "96186c8327f526a11d700a6d3ae8c21d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1BdMoliQ1sxQR10YHM8lxh5FJGvQkDnkX",
+   "name": "URL-STATE.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "88af6cf7826017b9ce40e996d78a7077",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1U0QQsuVWt2ycKSUlqgiziOLsPp115NeX",
+   "name": "mat-proto-2-density-mass-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "ee8b220ce5583600c69f954f47a46f08",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Dm2A6O17vVgS_15Hi92rRc94ZFGUKeZP",
+   "name": "mat-proto-2-glb-validator-theme-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "e58fb0abf05f2f8be151f317c3496562",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "15kOs8lZeQe-VLv6f7Iy34v5wgiiQ47xR",
+   "name": "mat-proto-2-i18n-axe-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "6abc27b6f50211561bb5df3b738225f1",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1QKoD-TSv-RaUvXN6KeSMT9ysvWJ1h-ud",
+   "name": "mat-proto-2-lab-material-conformance-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "5d79aaf6558ed2436bd01ec60519e171",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1P5HMh2jHbVtQAMsbDa_d57Hy3Ppd-lEf",
+   "name": "mat-proto-2-part-viewer-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "9a3ca28bb3d3135361f1474f061ef557",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1sfotCuQm1dxRG8nZKcTIYw383sDTTpvZ",
+   "name": "mat-proto-2-partsdef-trial-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "6f3a9655d59b13416b12195991c36f47",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1xnS9fZ-IHpy4Y_yoLJ_y0uCXEYR48GF1",
+   "name": "organ-proto-1-labs-onboarding-2026-12-05.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "ed428c615588885efcc5fc8872d5bd9c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1wC-stQVBmUOMMt-DT5YOfJFxlG57Wf56",
+   "name": "organ-proto-1-patch-envelope-2026-12-05.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "640255f0e42a72ba1a20b3513b78873c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1zfxaeXlbAPiecBTnT8IuqZDamPYbOd9u",
+   "name": "organ-proto-2-labs-onboarding-2026-12-05.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "e27d54388efd460f58aa122ba03e2077",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "19M45ntNykr4T55wxu7AgBmlnm0RIjXD8",
+   "name": "organ-proto-2-link-codec-2026-12-05.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "d1bc41aac3e88060dc1637501560ec0e",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Cc0_8J5_cOfTD7RoZ2PLSKRXMW5tTDCD",
+   "name": "organ-proto-2-patch-fragments-2026-12-05.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "eeb873c6ee843cdeda92f2ac1eb762f8",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1yiJrUsdDx7LQ6AeIstb5OYShvWjHT6Mc",
+   "name": "organ-proto-2-patch-schema-2026-12-05.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "a1aecd285992b6e2673324d68d079059",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1mhoJD_Wxq-oqn6hO1gcVC-nqRw9zw1fX",
+   "name": "parts-cage-audit-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "c6a3dffbe1364455294c009accb3b8bf",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "15-yq2DwqBjkgf6QBM713BNtF8gL41L6T",
+   "name": "parts-proto-1-bearing-export-verification.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "dcddebd6df57d0254373ba988631902d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1kD88atzkC6X6ytctTejNYDf-8eUzU0wu",
+   "name": "parts-proto-1-cage-height-domain-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "788c1e053faae92d18186663e5c61e07",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1mhicYjIhfLhe46vdlgxuBmccmC9BCtnI",
+   "name": "parts-proto-1-cage-hybrid-exact-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "20e1172f37eff5e165832eeaeb8db023",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1w5Ow3B3Ht1zvMyMAQ1x8nbuvI74rTII1",
+   "name": "parts-proto-1-cage-hybrid-stages-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "3d5cab53fb837387108a96d02c4ca044",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1cSyU-FChEJrij80BZhcJfjhriWuCX0uu",
+   "name": "parts-proto-1-cage-hybrid-trial-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "12db37d162867424073e545b2cb6d508",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1FbQfmk8_TeXkNQZGCjZI3LV4Gk1tCZmd",
+   "name": "parts-proto-1-cage-integration-trial.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "2ff23d9a126d4c7467724869b388b604",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1dPJjnpvqYE-dXs9Zk-mw5y_EzcMifdBg",
+   "name": "parts-proto-1-cage-pole-height-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "b48b3d6907717b93b02bf1679fd52d6f",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "16Ul8zc9L0cpfbeSfVVg5ZdERuHyNCHeB",
+   "name": "parts-proto-1-cage-pole-lineage-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "072cdef5ddb8ae600e221185c771293c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1LBfEfbe01tUhqODeBlmt5FqkXiFrc7m2",
+   "name": "parts-proto-1-cage-pole-repair-stages-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "0b48324071e3e0b63c711b12ecef9b6b",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1bTScQYgrbqDONJkLr511dm54mhyVNF6q",
+   "name": "parts-proto-1-cage-regeneration-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "d07f838dbaa419755f278150bcbfe192",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1cE-ITgCakI17jUUi1UJ5q72j8o_kiRTj",
+   "name": "parts-proto-1-cage-repair-scale-investigation.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "d03008ccfe54dd67dca89e3405d7b24f",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1tbByWammJRwlt4A4zlvFwpiokRp7EGCL",
+   "name": "parts-proto-1-cage-repair-tolerances-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "e4786ede9cfef58af961e87988921991",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1gKORYpxPWM_hSjcT953pcJmMCzz25vtv",
+   "name": "parts-proto-1-cage-ring-trial-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "d221dbdc544d53bc32ef4e631e937d97",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1dZM_SkBSAb9_VPYHANs-jrRfKbJQT0u4",
+   "name": "parts-proto-1-cage-shading-investigation.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "adb6805eba75e055545665012de38f95",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1kJdc37c80qHcsBhlPIUFVgn11eg6FNkn",
+   "name": "parts-proto-1-cage-source-normals.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "741ab99ebc9390f4d185f28cb96d690b",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1sc6mikdtvXb7QaI7sFKfFdpRXHgEgTJL",
+   "name": "parts-proto-1-cage-visual-2026-12-03-candidate.png",
+   "mimeType": "image/png",
+   "md5Checksum": "ca223776e4a5009a2c78e3fc56962890",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1hbkILXSh92v5JDNnISjW4oTB_X2vsVW4",
+   "name": "parts-proto-1-cage-visual-2026-12-03-current.png",
+   "mimeType": "image/png",
+   "md5Checksum": "7385e35bc01e73332ae5fe30f1e1394b",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1kqZ6x0pjwmylkDVV4F_W7U-2h4A1SSU2",
+   "name": "parts-proto-1-cage-visual-2026-12-03-diff.png",
+   "mimeType": "image/png",
+   "md5Checksum": "88200645da7d2a03bbc195db26f7f34d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1JuTRR6lkmh-_g3NcngigbGzGEHur0l64",
+   "name": "parts-proto-1-cage-visual-comparison.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "9fca42ba2ad1e0416ff86980eed023ca",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1-EoofRKTuRfFowA6NNKyISvFPdIoBAHw",
+   "name": "parts-proto-1-cage-web-height-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "0099986e1c7f652e273bb7d50d4b238d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "12EVKbOxk0yxptMVaHT79oocepZgVmPUq",
+   "name": "parts-proto-1-cage-weld-angle-trial.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "d81dad89a70316c83963a9d84e14c63c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1HU0c07dGw_P1kFMrOPXmCjMqYN40iA5I",
+   "name": "parts-proto-1-cage-weld-guard-trial.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "06eff016ac75ac071f6ee3956ed0efb0",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "18UclGgLVNnkjRKF8ZSTvEuChMyaXrPxE",
+   "name": "parts-proto-1-cage-worker-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "2398a5d66dfb579cc669ab0a27b9140a",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1T0N_ptWWpCPt-CijRNPJQTibk_g-oCTf",
+   "name": "parts-proto-1-independent-cage-and-sync.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "6c7aace940b622131e1d6db11cd9277d",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Lw9iusbBUv3PNQjM9WT0QcdUGJwJxpWZ",
+   "name": "parts-proto-1-labs-shared-reconciliation.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "0da0ca0d95d6448f401f82e6d122e45c",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1ryHsj7Y_BJhlDfjVg1LAwJ_r-xAl_aw2",
+   "name": "parts-proto-1-labs-snapshot-reconciliation.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "45c50edc6b9edfc28666de40d2b305ae",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1MrCpAAcVNT6efc6xkB8DyNAefRB3cu8i",
+   "name": "parts-proto-1-scene-visibility.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "83e8877de2f33b123c486a3542c686e3",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "17UwNNZQBJBkuRcIdtr5mhOMD59Nd43Bj",
+   "name": "parts-proto-1-sparticuz-visual-run.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "4052ef5b40f5f48f5a23b9bf33ea6cd3",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1SnKp_SS78Xhi4Oxq8tZOPp2QoH-FsPYL",
+   "name": "parts-proto-1-ui-visual-baseline.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "7a966955b0a659f9d47745a0b7696588",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1IIRZBj-9gB2Wj4D5VVfwxlUdFiIPvcMQ",
+   "name": "parts-proto-1-worker-timeout-and-wasm-csp.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "7c79ed42fdeee2d03a45e9cea9315b64",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1WkWcwL20pI3gTvaA8lA0ou3Uqjpzjwj4",
+   "name": "parts-proto-2-catalog-integrity-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "46af5e03e58c8a0ddd482681f484189e",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "17g34A7h7q9j0GzgkWRXu1um4tw-cCnSh",
+   "name": "parts-proto-2-conformance-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "f8b7fd7941acb8ea2373343441b12fef",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "137GKNAT8vWh_RUzbEz5mgk1QbRYWn5A2",
+   "name": "parts-proto-2-independent-bearings-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "4caca037444062970f33dee56ca81a69",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1DiFhbHbTOpAxJpfS2osljIBBs_cMSm-M",
+   "name": "parts-proto-2-labs-sync-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "4fff38e5fbd78e2a46e664c1e1a7e578",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Rt3k8myjbMY0tusasTBagY67C9kfEPGu",
+   "name": "parts-proto-3-assembly-integrity-2026-12-04.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "e1b99b8b04207862989f2e466b335baa",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1Ee62ET-SFN_0iYDzfkHz-aOWjBHIslJ6",
+   "name": "standards",
+   "mimeType": "application/vnd.google-apps.folder",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  },
+  {
+   "id": "1EBOKC-FY7oGA9HIEqSBmlwvYSlp1IntL",
+   "name": "parts-proto-1-cage-exact-edge-splits-2026-12-03.md",
+   "mimeType": "text/markdown",
+   "md5Checksum": "94507722642059f2243c8204c27581c3",
+   "parents": [
+    "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz"
+   ]
+  }
+ ]
+}

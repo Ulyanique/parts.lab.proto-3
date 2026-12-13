@@ -1,0 +1,22 @@
+// Генератор фикстур: выполнялся во временном клоне mat.lab.proto-2 @ f60a2ef как src/__probe__/make.test.ts
+// (`npx vitest run src/__probe__/make.test.ts`), карты — из make-maps.py в /tmp/m2png. В их репозиторий не коммитился.
+import { it } from "vitest";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { createMapPackage, readMapPackage } from "../lib/procmat/map-package";
+const P = (f: string) => new Uint8Array(readFileSync(`/tmp/m2png/${f}`));
+it("make fixtures", async () => {
+  mkdirSync("/tmp/m2out", { recursive: true });
+  const jobs: [string, string, Record<string, Uint8Array>][] = [
+    ["metal.galvanized", "metal-galvanized", { basecolor: P("galv-basecolor.png"), roughness: P("galv-roughness.png"), normal: P("flat-normal.png") }],
+    ["wood.oak", "wood-oak", { basecolor: P("oak-basecolor.png"), roughness: P("oak-roughness.png"), normal: P("flat-normal.png"), ao: P("oak-ao.png") }],
+    ["metal.steel", "metal-steel-orm", { basecolor: P("steel-basecolor.png"), orm: P("steel-orm.png") }],
+    ["fire.methane", "fire-methane", { basecolor: P("galv-basecolor.png"), roughness: P("galv-roughness.png") }],
+  ];
+  for (const [id, file, maps] of jobs) {
+    const g = JSON.parse(readFileSync(`materials/${id}.json`, "utf8"));
+    const zip = await createMapPackage(g, 50, 1, maps);
+    writeFileSync(`/tmp/m2out/${file}.zip`, zip);
+    const back = await readMapPackage(zip); // их собственный читатель принимает пакет
+    console.log("OK", file, back.material.density, Object.keys(back.material.maps).join(","));
+  }
+});

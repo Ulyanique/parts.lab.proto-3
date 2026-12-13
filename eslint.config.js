@@ -30,6 +30,11 @@ export default tseslint.config(
     rules: { "react-refresh/only-export-components": "off" },
   },
   {
+    // Инструменты общего стандарта LABS — чистый Node.js без зависимостей.
+    files: ["standards/tools/**/*.mjs", "scripts/labs/**/*.mjs"],
+    languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.node } },
+  },
+  {
     // Тесты и конфигурация сборки выполняются в Node.
     files: ["tests/**/*.{ts,tsx}", "vite.config.ts", "eslint.config.js"],
     languageOptions: { globals: { ...globals.node } },
