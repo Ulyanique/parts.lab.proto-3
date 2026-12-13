@@ -14,6 +14,8 @@ import { buildPart, createManifoldKernel, type BuildDeps, type MaterialDef } fro
  * Фикстуры — настоящие пакеты, собранные `createMapPackage` mat.proto-2 @ f60a2ef из их библиотечных графов
  * и принятые их `readMapPackage` (provenance.json). Карты синтетические с известными средними (make-maps.py),
  * ожидаемые значения посчитаны отдельно на Python, а не нашим кодом. Код mat.proto-2 здесь не исполняется.
+ * `appearance-v1/means/` — те же пакеты, собранные mat.proto-2 @ 49dfcbd с полем `mapMeans` (LABS-017);
+ * их средние совпали с нашими Python-эталонами до знака (means/provenance.json).
  */
 
 const KIT = join(__dirname, "appearance-v1");
@@ -137,6 +139,86 @@ describe("appearance/1 · ZIP mat.proto-2", () => {
     expect(() => zipDirectory(zipSync(many))).toThrow(/слишком много файлов/);
     const big = zipSync({ "material.json": new Uint8Array(5_000_001), "graph.json": strToU8("{}") });
     expect(() => zipDirectory(big)).toThrow(/JSON больше 5 МБ/);
+  });
+});
+
+describe("appearance/1 · mapMeans (mat.proto-2 49dfcbd, LABS-017)", () => {
+  const means = JSON.parse(readFileSync(join(KIT, "means", "provenance.json"), "utf8"));
+  const M = (name: string) => `means/${name}`;
+  const materialText = (name: string) => new TextDecoder().decode(unzipSync(zip(M(name)))["material.json"]);
+  const editMeans = (name: string, edit: (m: Record<string, unknown>) => void) => repack(M(name), (f) => editMaterial(f, edit));
+
+  it("пакеты побайтно совпадают с записанными sha256 и собраны ревизией с mapMeans", () => {
+    for (const [file, sha] of Object.entries(means.outputs as Record<string, string>))
+      expect(createHash("sha256").update(readFileSync(join(KIT, "means", file))).digest("hex"), file).toBe(sha);
+    expect(means.revision).toMatch(/^49dfcbd[0-9a-f]{33}$/);
+    expect(JSON.parse(materialText("metal-galvanized.zip")).mapMeans).toEqual({ baseColor: "#a5a8b1", roughness: 0.353 });
+  });
+
+  // Ожидания — те же независимые (Python) средние, что для пакетов без mapMeans: значения обязаны совпасть.
+  it.each([
+    ["metal-galvanized.zip", { color: "#a5a8b1", roughness: 0.353, metalness: 1, density: 7850 }],
+    ["wood-oak.zip", { color: "#98673b", roughness: 0.632, metalness: 0, density: 720, clearcoat: 0.3 }],
+    ["metal-steel-orm.zip", { color: "#bec0c4", roughness: 0.333, metalness: 1, density: 7900 }],
+  ])("%s: значения mapMeans совпадают с нашими средними карт, расхождений нет", (name, expected) => {
+    const r = inspectMaterialFile(zip(M(name)));
+    expect(r.ok, r.ok ? "" : r.error).toBe(true);
+    if (!r.ok) return;
+    expect(r.def).toMatchObject(expected);
+    expect(r.def).toEqual((inspectMaterialFile(zip(name)) as { def: MaterialDef }).def);
+    expect(r.derived.filter((d) => d.includes("mapMeans пакета")).every((d) => d.includes("совпадает со средним карты"))).toBe(true);
+    expect(r.derived.some((d) => d.includes("mapMeans пакета"))).toBe(true);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it("дуб: затенение mapMeans.ao названо в «Не переносится»", () => {
+    const r = inspectMaterialFile(zip(M("wood-oak.zip")));
+    expect(r.ok && r.ignored).toContain("затенение mapMeans.ao 0.902 не переносится");
+  });
+
+  it("отдельный material.json с mapMeans принимается без ZIP — значения те же", () => {
+    const r = inspectMaterialText(materialText("metal-galvanized.zip"));
+    expect(r).toMatchObject({ ok: true, format: "appearance/1 · material.json", key: "user.metal.galvanized" });
+    expect(r.ok && r.def).toEqual((inspectMaterialFile(zip("metal-galvanized.zip")) as { def: MaterialDef }).def);
+    expect(r.ok && r.derived.join(" ")).not.toContain("совпадает");
+    expect(r.ok && r.ignored.join(" ")).toContain("карты сведены к средним значениям");
+    expect(r.ok && r.ignored.join(" ")).toContain("карты не накладываются на деталь: normal");
+  });
+
+  it("пламя с mapMeans, но без плотности по-прежнему не принимается", () => {
+    const r = inspectMaterialFile(zip(M("fire-methane.zip")));
+    expect(!r.ok && r.error).toContain("нет плотности");
+  });
+
+  it("mapMeans расходится с картой: берётся значение пакета, расхождение — в замечаниях", () => {
+    const r = inspectMaterialFile(editMeans("metal-galvanized.zip", (m) => ((m.mapMeans as Record<string, unknown>).roughness = 0.9)));
+    expect(r.ok && r.def.roughness).toBe(0.9);
+    expect(r.ok && r.warnings).toContain("mapMeans.roughness 0.9 расходится со средним карты roughness 0.353 — взято значение пакета");
+    const c = inspectMaterialFile(editMeans("metal-galvanized.zip", (m) => ((m.mapMeans as Record<string, unknown>).baseColor = "#A5A8B3")));
+    expect(c.ok && c.def.color).toBe("#a5a8b3");
+    expect(c.ok && c.warnings.join(" ")).toContain("mapMeans.baseColor #a5a8b3 расходится со средним карты basecolor #a5a8b1");
+    // Разница в пределах округления (1/255 цвета) — не расхождение.
+    const near = inspectMaterialFile(editMeans("metal-galvanized.zip", (m) => ((m.mapMeans as Record<string, unknown>).baseColor = "#a5a8b2")));
+    expect(near.ok && near.warnings).toEqual([]);
+  });
+
+  it("лак, заданный картой, переносится из mapMeans.clearcoat", () => {
+    const r = inspectMaterialText(
+      JSON.stringify({ ...JSON.parse(materialText("wood-oak.zip")), clearcoat: undefined, mapMeans: { baseColor: "#98673b", roughness: 0.632, clearcoat: 0.4 } }),
+    );
+    expect(r.ok && r.def.clearcoat).toBe(0.4);
+    expect(r.ok && r.derived).toContain("лак 0.4 — mapMeans пакета");
+  });
+
+  it.each([
+    ["значение вне 0…1", (m: Record<string, unknown>) => ((m.mapMeans as Record<string, unknown>).roughness = 1.5)],
+    ["неизвестный ключ", (m: Record<string, unknown>) => ((m.mapMeans as Record<string, unknown>).normal = 0.5)],
+    ["цвет не #rrggbb", (m: Record<string, unknown>) => ((m.mapMeans as Record<string, unknown>).baseColor = "grey")],
+    ["не объект", (m: Record<string, unknown>) => (m.mapMeans = [0.5])],
+  ])("некорректный mapMeans отклоняет пакет, как readMapPackage: %s", (_, edit) => {
+    const r = inspectMaterialFile(editMeans("metal-galvanized.zip", edit));
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.error).toContain("некорректное поле mapMeans");
   });
 });
 

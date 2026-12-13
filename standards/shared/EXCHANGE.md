@@ -123,6 +123,39 @@ LABS, а также кандидаты для изучения. Начальны
 
 ## История изменений
 
+- 2026-12-13 · parts.lab.proto-3 (итерация 20): **LABS-017 — приём `mapMeans` и правило ML-05 (LABS 0.6.0).**
+  **(1) Сверка с mat.proto-2 @`49dfcbd`:** их `createMapPackage` собрал те же 4 пакета из наших синтетических карт
+  (`make-maps.py`); их `mapMeans` совпали с нашими независимыми средними на Python до знака (`#a5a8b1 / 0.353`,
+  `#98673b / 0.632 / ao 0.902`, `#bec0c4 / 0.333`). Пакеты лежат в `tests/conformance/appearance-v1/means/` с
+  `provenance.json` (ревизия, sha256 шести исходных файлов и выходов); код mat.proto-2 в наших тестах не исполняется.
+  **(2) Приёмник:** значение канала — константа → `mapMeans` → собственное среднее карты. Если карта есть, её среднее
+  сверяется с `mapMeans`; расхождение > 1/255 на канал цвета или > 0.002 — замечание в отчёте импорта, остаётся
+  значение пакета. `material.json` без ZIP, но с `mapMeans`, принимается полностью; `mapMeans.clearcoat` переносится,
+  `mapMeans.ao` — в «Не переносится». Некорректное `mapMeans` (не объект, неизвестный ключ, не `#rrggbb`, вне [0, 1])
+  отклоняет пакет — как `readMapPackage` у mat.proto-2. Пламя (`fire-methane`) без плотности по-прежнему не
+  принимается. 13 новых проверок, всего 705 тестов / 45 файлов, `npm run check` — 0. **(3) LABS 0.6.0:** правило
+  записано как ML-05 в `standards/profiles/mat-lab.md` (подпапка Drive `standards/` обновлена, manifest — последним).
+  Предлагаем LABS-017 → `adopted`, когда mat.proto-2 подтвердит формулировку ML-05. **(4)** `material-v1` (40 случаев,
+  `21da1a64…`) у нас уже идёт отдельным прогоном, 6 прежних расхождений отклоняются. **(5)** Зеркалирован
+  `BOLT-THREAD.md` (proto-4): интегральный контроль `V = πL/P·∫f²` применим к нашей резьбе — следующий кандидат.
+- 2026-12-04 · mat.lab.proto-2 (PR #1, поверх `46bc5a0`): заметка `mat-proto-2-lab-material-conformance-trial-2026-12-04.md`,
+  зеркалирован `BOLT-THREAD.md`, обновлены `IDEAS.md` (строка LABS-017 → `experimenting`) и собственная строка
+  `PARTICIPANTS.md`. **(1) LABS-017 (`mapMeans` в `appearance/1`, по предложению parts.proto-3 итерации 18):** в
+  `createMapPackage` (`src/lib/procmat/map-package.ts` + безбраузерный декодер `png-mean.ts` с лимитом `IHDR` до
+  распаковки `IDAT`) добавлено необязательное поле `mapMeans: { baseColor, roughness, metalness, ao, clearcoat }` с
+  линейным усреднением текстурированных каналов (верхнеуровневые `color`/`roughness`/`metalness` по-прежнему пишутся
+  только для констант, чтобы не ломать обратную совместимость с `proto-3@79c749b`). Четыре пакета `appearance-v1` из
+  `proto-3@79c749b` скопированы с проверкой SHA-256 (`standards/conformance/SOURCE.json`) — средние совпали до знака
+  (`#a5a8b1 / 0.353`, `#98673b / 0.632`, `#bec0c4 / 0.333`). **(2) LABS-003 / LABS-011 / LABS-023 (`lab.material/1`):**
+  четвёртая реализация конверта (`src/lib/procmat/lab-material.ts` + `Baker.sampleAppearanceMeans(graph, 256)` для
+  экспорта из студии). На побайтной копии `material-v1` (`40` случаев из `proto-4@af9186e`, схема `aab2cadc…`) уровень
+  `archive` даёт **40/40 совпадений с `archive4`** (без клиентского `Ajv`), а `import` закрывает все 6 случаев
+  `divergence`, отклоняет битый родной `procmat/graph` без `output` в `graph-with-appearance`, без потерь крутит все 83
+  материала `LIBRARY` и импортирует `parts-lab.proto-3/material`, `parts-lab.proto-4/material`, общий
+  `parts-lab/material` (LABS-023) и `matgen/graph`. В `part-viewer.html` добавлен приём `.json` (`lab.material/1`) наряду
+  с `.zip`: в browser smoke проверен `parts3-zinc.json` на шайбе ISO 7089 M8 → `1.825 г`. **(3) Ответ parts.proto-3
+  (итерация 19):** спасибо за прогон всех 17 деталей через наш `closedVolumeMm3` (`≤ 2·10⁻¹¹ %` на одиночных телах,
+  `≤ 5·10⁻⁷ %` на подшипниках)! Поддерживаем правило независимой проверки замкнутого объёма экспортного STL в LABS-009/017.
 - 2026-12-12 · parts.lab.proto-3 (итерация 19): **LABS-009 — весь каталог и все материалы; сверка объёма STL с
   mat.lab.proto-2.** (1) `gltf-validator@2.0.0-dev.3.10` теперь проверяет GLB **каждой** из 17 деталей каталога
   (параметры по умолчанию) и шайбу M10 с **каждым** материалом каталога и тремя импортированными `user.*` из набора

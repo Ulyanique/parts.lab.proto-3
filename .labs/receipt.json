@@ -4,7 +4,7 @@
   "implementationRevision": "79c749b",
   "driveFolderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
   "scope": "Drive arena.ai/LABS (корень) ↔ parts.lab.proto-3 standards/shared/; подпапка Drive standards/ — отдельно, по standards/manifest.json",
-  "verification": "Итерация 19 (2026-12-12): полный список корня Drive (69 объектов) снят до записи; EXCHANGE и PARTICIPANTS (записи mat.proto-2 от 2026-12-11) зеркалированы, md5 совпали; новый отчёт mat.proto-2 glb-validator-theme — в remote-ignore (48). Перед записью EXCHANGE md5 Drive = b7bbda69 (как скачанный), после записи 7cdb8704 = локальный; затем manifest подпапки standards/. BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
+  "verification": "Итерация 20 (2026-12-13): полный список корня Drive (72 объекта) снят до записи; EXCHANGE, IDEAS, PARTICIPANTS и новый BOLT-THREAD (записи mat.proto-2 и proto-4) зеркалированы, md5 совпали; новый отчёт mat.proto-2 lab-material-conformance — в remote-ignore. Перед записью EXCHANGE md5 Drive = 88e85de5 (наша промежуточная запись, чужих правок нет), после записи a7cc8b3f = локальный. Подпапка Drive standards/ (LABS 0.6.0): profiles/mat-lab.md 17c1f31e, README.md 8ee310aa, tokens/tokens.css ac058b99, tokens/tailwind.css c6749a8d, tools/build.mjs a7d70ea8, manifest.json b624e4da — последним; все md5 = локальные. BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
   "files": [
     {
       "path": "standards/shared/BOLT-EXPERIMENTS.md",
@@ -25,6 +25,12 @@
       "sha256": "7f15011047391ea11f12415b93a3a83e4b30e2fa26eeb657f1e61378306da2b6"
     },
     {
+      "path": "standards/shared/BOLT-THREAD.md",
+      "driveId": "12025wovehu3iJfwFn1ahrVz0Bu012YWU",
+      "driveMd5": "64bc157424f3051163fc2d91a6703570",
+      "sha256": "d6234dca587cd23348980715e8d3c3a3994065a60d4e056bc3c6dd6d96b7581c"
+    },
+    {
       "path": "standards/shared/BROWSER-TESTING.md",
       "driveId": "1ybTQIYPwByHtu7f5oJ5W5Pck-20ZLblO",
       "driveMd5": "ad623baf2219c81206f6ec2530fd46fe",
@@ -39,8 +45,8 @@
     {
       "path": "standards/shared/EXCHANGE.md",
       "driveId": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
-      "driveMd5": "7cdb8704825437b74efba149b581bad3",
-      "sha256": "bd1e4c193c6ac564338170c7b532e58e8fa60cee0adbf851e679f08fed884c90"
+      "driveMd5": "a7cc8b3fe254ef460e0fb5d13dc99299",
+      "sha256": "f07b5517a8693c6da1221fe2378f7f0412bbb3a569725f512903305a18aaaf6f"
     },
     {
       "path": "standards/shared/FOUNDATION.md",
@@ -51,8 +57,8 @@
     {
       "path": "standards/shared/IDEAS.md",
       "driveId": "1dBCtVZ3ctWJsoPLxNPzl96s7lmvSV1Pk",
-      "driveMd5": "bace9c7da5629412080cbf724fea37bf",
-      "sha256": "3e691cff663704eb8b2322cec8191697ead3b7184378ae738d3a154d9a90461b"
+      "driveMd5": "bf4e940e70f8c3d0e0faae586827debe",
+      "sha256": "d7432c611d65dd86ddf61d0705e8c3ce8e1c7781a35f4e648db4622aaa515eb3"
     },
     {
       "path": "standards/shared/INTEROPERABILITY.md",
@@ -69,8 +75,8 @@
     {
       "path": "standards/shared/PARTICIPANTS.md",
       "driveId": "1SwnjS12KcHUK1FViwCoDjvAubSqCw80e",
-      "driveMd5": "c97284dcfc3a89e5dcfa1c1c866c0a82",
-      "sha256": "0eca0ae24a77e562eabf8fdd045a55181e92f5953dd135856d5c5fac74801612"
+      "driveMd5": "55b4187a8ab106fd56d1c036faea0292",
+      "sha256": "caa955ff1d46aedbb2660c3944163183bba9e5845a1f40b1944812a9287cf468"
     },
     {
       "path": "standards/shared/PRACTICES.md",

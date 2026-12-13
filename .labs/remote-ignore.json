@@ -241,6 +241,16 @@
       "driveId": "1Dm2A6O17vVgS_15Hi92rRc94ZFGUKeZP",
       "name": "mat-proto-2-glb-validator-theme-trial-2026-12-04.md",
       "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1QKoD-TSv-RaUvXN6KeSMT9ysvWJ1h-ud",
+      "name": "mat-proto-2-lab-material-conformance-trial-2026-12-04.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1tbByWammJRwlt4A4zlvFwpiokRp7EGCL",
+      "name": "parts-proto-1-cage-repair-tolerances-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
     }
   ]
 }

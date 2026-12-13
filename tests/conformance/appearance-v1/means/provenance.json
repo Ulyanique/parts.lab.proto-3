@@ -1,0 +1,23 @@
+{
+  "schema": "labs.conformance-source/1",
+  "repository": "https://github.com/Ulyanique/mat.lab.proto-2",
+  "revision": "49dfcbd8a9c53b1abc5e299fb797f51b5035b842",
+  "branch": "arena/0a4cc008-mat-lab-proto-2",
+  "date": "2026-12-13",
+  "files": {
+    "src/lib/procmat/map-package.ts": "c1c8b97a3ab2a391d7ed33a344e33bca8b36dec57852e415e6afba4c1ce7bb7b",
+    "src/lib/procmat/png-mean.ts": "54bad50a061d58c95eea660c203ad612cce6d5f7f7f0b4a45452752b2fe7c525",
+    "materials/metal.galvanized.json": "aab23f0b75e0e139d5588a809f45aeb8d3a6f016714a8f1a6f2543cca5d1d877",
+    "materials/wood.oak.json": "8760ec61617e8bb7146db2c8eec0c604a399d249e1fde57c20e7d2ad0b71069f",
+    "materials/metal.steel.json": "27a09f44116fd2a7e5665795e92b1ab8da2287d54ce81f23c55b65b35964b529",
+    "materials/fire.methane.json": "420f9f03729b86513792b77b4b22c05abee48fa0a507563a1e2a434c5d66c99b"
+  },
+  "outputs": {
+    "fire-methane.zip": "647b966029c395f383ab41391821803de46ac4083d4c6e3d6c5a69330c6cb9f1",
+    "metal-galvanized.zip": "8b08f65ea14e047c064102e61626f3f39abe0b7404760f54e9b523c2ee27d6c3",
+    "metal-steel-orm.zip": "0374207e66ff4fa8e6d49e0bab616f8868697177425831438b325cffeb09ad69",
+    "wood-oak.zip": "50c118a34c9ede435c15a04b98259a52df9f2f4ed759f490193c8c08c0cc5023"
+  },
+  "license": "MIT, Ulyanique (../LICENSE.mat-proto-2)",
+  "use": "Те же графы и синтетические карты (../make-maps.py), что в ../, но собраны createMapPackage mat.lab.proto-2 @49dfcbd: в material.json есть необязательное поле mapMeans (LABS-017). Генератор — ../generator.mat-proto-2.ts.txt с этой ревизией; их readMapPackage пакеты принимает. Наш читатель их код не исполняет; тест — tests/conformance/appearanceImport.test.ts."
+}

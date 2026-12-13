@@ -9,13 +9,21 @@ import { linearToSrgb, pngMean } from "./png";
  * Принимаются:
  * - `lab.material/1` (JSON, общий конверт proto-4; разбор — `@/catalog/labMaterial`);
  * - `appearance/1` mat.lab.proto-2: ZIP-пакет карт (`material.json` + `graph.json` + `maps/*.png`)
- *   или отдельный `material.json`. Правила чтения повторяют `readMapPackage` mat.proto-2 (f60a2ef):
+ *   или отдельный `material.json`. Правила чтения повторяют `readMapPackage` mat.proto-2 (f60a2ef, 49dfcbd):
  *   каталог ZIP проверяется до распаковки, неописанные файлы и `critical` отклоняются, граф и
  *   `material.json` должны совпадать по id, name, tiling и плотности.
  *
  * Чего нет и что сообщается явно: карты на деталь не накладываются (у деталей нет UV в мм, это
- * следующий шаг). Если канал задан картой, а не числом, берётся среднее значение карты: цвет —
- * среднее в линейном пространстве, шероховатость и металличность — среднее карты (данные, не sRGB).
+ * следующий шаг). Значение канала берётся по приоритету:
+ *   1) верхнеуровневая константа `material.json` (`color`, `roughness`, `metalness`, `clearcoat`);
+ *   2) `mapMeans` (mat.proto-2 49dfcbd, LABS-017) — линейные средние текстурированных каналов. Если карта
+ *      лежит в пакете, её среднее считается и сверяется: расхождение больше допуска (`MEAN_TOLERANCE`:
+ *      1/255 на канал цвета, 0.002 для чисел) — предупреждение, но берётся значение пакета (не подменяем
+ *      данные автора). `material.json` без ZIP с `mapMeans` принимается без карт;
+ *   3) собственное среднее карты: цвет — среднее в линейном пространстве, шероховатость и металличность —
+ *      среднее карты (данные, не sRGB); ORM — каналы G и B.
+ * Некорректное `mapMeans` (не объект, неизвестный ключ, не `#rrggbb`, число вне [0, 1]) отклоняет пакет,
+ * как и `readMapPackage` mat.proto-2.
  * Граф `procmat/1` не исполняется. Без плотности материал не принимается: масса детали считалась
  * бы по стали, и это была бы скрытая подмена (DECISIONS D-4).
  */
@@ -141,10 +149,16 @@ const KNOWN = new Set([
   "maps",
   "critical",
   "iridescenceThickness",
+  "mapMeans",
   ...UNIT,
   ...HEX,
   ...POSITIVE,
 ]);
+
+/** Ключи `mapMeans` (mat.proto-2 49dfcbd): линейные средние текстурированных каналов, LABS-017. */
+const MAP_MEAN_KEYS = ["baseColor", "roughness", "metalness", "ao", "clearcoat"];
+/** Допуск сверки `mapMeans` со средними карт: 1/255 по каналу цвета, 0,002 для чисел (округление до 3 знаков). */
+const MEAN_TOLERANCE = { color: 1, unit: 0.002 } as const;
 
 /** Проверки `material.json` в объёме `readMapPackage` mat.proto-2. Возвращает текст ошибки или null. */
 function checkAppearance(m: Record<string, unknown>): string | null {
@@ -175,6 +189,15 @@ function checkAppearance(m: Record<string, unknown>): string | null {
     (!Array.isArray(t) || t.length !== 2 || t.some((v) => typeof v !== "number" || !Number.isFinite(v) || v < 0) || t[0] > t[1])
   )
     return "некорректное поле iridescenceThickness";
+  if (m.mapMeans !== undefined) {
+    // Как readMapPackage 49dfcbd: неизвестный ключ или значение вне диапазона — отказ всего пакета.
+    if (!isRecord(m.mapMeans)) return "некорректное поле mapMeans";
+    for (const [k, v] of Object.entries(m.mapMeans)) {
+      if (!MAP_MEAN_KEYS.includes(k)) return "некорректное поле mapMeans";
+      if (k === "baseColor" ? typeof v !== "string" || !/^#[0-9a-fA-F]{6}$/.test(v) : typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 1)
+        return "некорректное поле mapMeans";
+    }
+  }
   if (m.graph !== "graph.json") return "некорректная ссылка на граф";
   if (m.maps !== undefined && !isRecord(m.maps)) return "некорректный список карт";
   for (const [name, path] of Object.entries(isRecord(m.maps) ? m.maps : {}))
@@ -207,6 +230,10 @@ function fromAppearance(m: Record<string, unknown>, maps: Record<string, Uint8Ar
   const ignored: string[] = [];
   if (density.converted) derived.push(`плотность ${String(m.density)} принята как кг/дм³ → ${density.value} кг/м³ (PR-12)`);
   const listed = Object.keys(isRecord(m.maps) ? m.maps : {});
+  /** Средние, объявленные производителем; при наличии карт сверяются с нашим расчётом. */
+  const declared: Record<string, unknown> = isRecord(m.mapMeans) ? m.mapMeans : {};
+  const mismatches: string[] = [];
+  let averaged = false;
 
   const mean = (name: string) => {
     const bytes = maps?.[name];
@@ -223,11 +250,21 @@ function fromAppearance(m: Record<string, unknown>, maps: Record<string, Uint8Ar
   const used = new Set<string>();
   try {
     if (typeof m.color === "string") def.color = m.color.toLowerCase();
-    else {
+    else if (typeof declared.baseColor === "string") {
+      def.color = declared.baseColor.toLowerCase();
+      averaged = true;
+      used.add("basecolor");
+      const c = mean("basecolor");
+      const ours = c ? hex(c.linearMean.map(linearToSrgb)) : null;
+      derived.push(`цвет ${def.color} — mapMeans пакета${ours === def.color ? " (совпадает со средним карты basecolor)" : ""}`);
+      if (ours && hexDistance(ours, def.color) > MEAN_TOLERANCE.color)
+        mismatches.push(`mapMeans.baseColor ${def.color} расходится со средним карты basecolor ${ours} — взято значение пакета`);
+    } else {
       const c = mean("basecolor");
       if (!c) return fail("appearance/1: цвет задан картой, а карты basecolor нет" + (maps ? "" : " — нужен ZIP-пакет"), format);
       def.color = hex(c.linearMean.map(linearToSrgb));
       used.add("basecolor");
+      averaged = true;
       derived.push(`цвет ${def.color} — среднее карты basecolor ${c.width}×${c.height} (в линейном пространстве)`);
     }
     for (const [key, file, ormChannel] of [
@@ -239,11 +276,25 @@ function fromAppearance(m: Record<string, unknown>, maps: Record<string, Uint8Ar
         def[key] = v;
         continue;
       }
+      const d = declared[key];
+      if (typeof d === "number") {
+        def[key] = d;
+        averaged = true;
+        const own = mean(file);
+        const orm = own ? null : mean("orm");
+        const ours = own ? round(own.mean[0]) : orm ? round(orm.mean[ormChannel]) : null;
+        used.add(own || listed.includes(file) ? file : listed.includes("orm") ? "orm" : file);
+        derived.push(`${key} ${d} — mapMeans пакета${ours === d ? " (совпадает со средним карты)" : ""}`);
+        if (ours !== null && Math.abs(ours - d) > MEAN_TOLERANCE.unit)
+          mismatches.push(`mapMeans.${key} ${d} расходится со средним карты ${own ? file : "orm"} ${ours} — взято значение пакета`);
+        continue;
+      }
       const own = mean(file);
       const orm = own ? null : mean("orm");
       const src = own ?? orm;
       if (!src) return fail(`appearance/1: ${key} задан картой, а карты ${file} (или orm) нет` + (maps ? "" : " — нужен ZIP-пакет"), format);
       def[key] = round(own ? own.mean[0] : src.mean[ormChannel]);
+      averaged = true;
       used.add(own ? file : "orm");
       derived.push(`${key} ${def[key]} — среднее карты ${own ? file : `orm (канал ${"RGB"[ormChannel]})`} ${src.width}×${src.height}`);
     }
@@ -251,7 +302,13 @@ function fromAppearance(m: Record<string, unknown>, maps: Record<string, Uint8Ar
     return fail(`appearance/1: ${(e as Error).message}`, format);
   }
   if (typeof m.clearcoat === "number") def.clearcoat = m.clearcoat;
-  else if (listed.includes("clearcoat")) ignored.push("лак задан картой clearcoat — не перенесён");
+  else if (typeof declared.clearcoat === "number") {
+    def.clearcoat = declared.clearcoat;
+    averaged = true;
+    used.add("clearcoat");
+    derived.push(`лак ${declared.clearcoat} — mapMeans пакета`);
+  } else if (listed.includes("clearcoat")) ignored.push("лак задан картой clearcoat — не перенесён");
+  if (typeof declared.ao === "number") ignored.push(`затенение mapMeans.ao ${declared.ao} не переносится`);
   if (typeof m.clearcoatRoughness === "number") def.clearcoatRoughness = m.clearcoatRoughness;
   if (typeof m.iridescence === "number") def.iridescence = m.iridescence;
   if (typeof m.iridescenceIOR === "number" && m.iridescenceIOR >= 1) def.iridescenceIOR = m.iridescenceIOR;
@@ -259,7 +316,7 @@ function fromAppearance(m: Record<string, unknown>, maps: Record<string, Uint8Ar
 
   const unused = listed.filter((n) => !used.has(n) && n !== "clearcoat");
   if (unused.length) ignored.push(`карты не накладываются на деталь: ${unused.join(", ")}`);
-  if (used.size) ignored.push(`scaleMm ${String(m.scaleMm)} и tiling ${String(m.tiling)} — карты сведены к средним значениям`);
+  if (averaged) ignored.push(`scaleMm ${String(m.scaleMm)} и tiling ${String(m.tiling)} — карты сведены к средним значениям`);
   if ((m.transmission as number) > 0) ignored.push(`прозрачность ${String(m.transmission)} не поддерживается`);
   if ((m.sheen as number) > 0) ignored.push(`sheen ${String(m.sheen)} не поддерживается`);
   if (typeof m.ior === "number" && m.ior !== 1.5) ignored.push(`ior ${m.ior} — вьюер считает 1,5`);
@@ -275,8 +332,15 @@ function fromAppearance(m: Record<string, unknown>, maps: Record<string, Uint8Ar
     def,
     derived,
     ignored,
-    warnings: physicalWarnings(def),
+    warnings: [...mismatches, ...physicalWarnings(def)],
   };
+}
+
+/** Наибольшая разница каналов двух цветов `#rrggbb` в единицах 1/255. */
+function hexDistance(a: string, b: string): number {
+  let max = 0;
+  for (let i = 1; i < 7; i += 2) max = Math.max(max, Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)));
+  return max;
 }
 
 // ───────────────────────── ZIP ─────────────────────────
