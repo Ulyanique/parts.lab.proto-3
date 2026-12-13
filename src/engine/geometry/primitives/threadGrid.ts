@@ -55,6 +55,12 @@ export function threadPositions(N: number, K: number, rowR: Float64Array, rowZ: 
 /**
  * Индексы винтовой сетки. Соседний столбец смещён по строкам на шаг резьбы:
  * при замыкании окружности последний столбец переходит на один профиль вверх.
+ *
+ * Четырёхугольник сетки на боковой стороне витка не плоский: столбец поднимается на P/N.
+ * Если всегда делить его одной диагональю, каждый добавляет тетраэдр одного знака — объём
+ * смещается на величину первого порядка по 1/N (у M10 при N = 64 это +0,017 % объёма резьбы). Поэтому в нечётных столбцах
+ * диагональ другая: при чётном N смещения взаимно уничтожаются, и объём витка сетки равен
+ * точному интегралу, умноженному на sin(2π/N)/(2π/N) (см. threadVolume.ts).
  */
 export function threadIndices(N: number, K: number, m: number): Uint32Array {
   const perColumn = (K - 1) * 6;
@@ -71,12 +77,21 @@ export function threadIndices(N: number, K: number, m: number): Uint32Array {
         B = colB + k + shift,
         C = B + 1,
         D = A + 1;
-      index[o++] = A;
-      index[o++] = B;
-      index[o++] = C;
-      index[o++] = A;
-      index[o++] = C;
-      index[o++] = D;
+      if (j % 2 === 0) {
+        index[o++] = A;
+        index[o++] = B;
+        index[o++] = C;
+        index[o++] = A;
+        index[o++] = C;
+        index[o++] = D;
+      } else {
+        index[o++] = A;
+        index[o++] = B;
+        index[o++] = D;
+        index[o++] = B;
+        index[o++] = C;
+        index[o++] = D;
+      }
     }
   }
   return o === index.length ? index : index.slice(0, o);

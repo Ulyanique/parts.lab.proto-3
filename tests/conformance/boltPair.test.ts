@@ -310,13 +310,21 @@ describe("labs.bolt-pair/1 — масса и объём (наблюдение pr
   const build = (l: number) =>
     buildPart(def!, { ...PROTO3, l }, BASE_CATALOG, deps);
 
-  it("наш движок даёт ровно записанные proto-4 объём и массу (тот же снимок геометрии)", async () => {
+  it("наш движок отличается от записи proto-4 (снимок fe773e6) только поправкой диагоналей резьбы", async () => {
     deps = { boolean: await createManifoldKernel() };
     const r = build(40);
     expect(browser.peer.params).toEqual(PROTO3);
-    expect(r.volume).toBeCloseTo(browser.peer.volumeMm3, 6);
-    expect(r.mass).toBeCloseTo(browser.peer.massG, 6);
-    expect(r.triangles).toBe(browser.peer.triangles);
+    // Итерация 21: четырёхугольники винтовой сетки в нечётных столбцах делятся другой диагональю
+    // (tests/engine/threadVolume.test.ts). Это убирает смещение +0,017 % объёма резьбы при N = 64:
+    // −0,415 мм³ у M10×40. Запись proto-4 остаётся как есть — это наблюдение прежнего снимка.
+    const diagonalShift = r.volume - browser.peer.volumeMm3;
+    expect(diagonalShift).toBeLessThan(-0.4);
+    expect(diagonalShift).toBeGreaterThan(-0.43);
+    expect(r.volume).toBeCloseTo(3989.716084, 5);
+    expect(r.mass).toBeCloseTo(31.319271, 5);
+    expect(r.mass - browser.peer.massG).toBeCloseTo((diagonalShift * BOLT_PAIR.densityKgM3) / 1e6, 9);
+    expect(r.triangles).toBe(19906);
+    expect(browser.peer.triangles).toBe(19914);
     // Плотность из массы и объёма — та же, что в профиле (7850 кг/м³).
     expect((r.mass / r.volume) * 1e6).toBeCloseTo(BOLT_PAIR.densityKgM3, 6);
   });

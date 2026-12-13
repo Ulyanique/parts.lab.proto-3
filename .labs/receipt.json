@@ -1,10 +1,10 @@
 {
   "schema": "labs.docs-receipt/1",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "implementationRevision": "79c749b",
   "driveFolderId": "1daRiBsZ4jsiunRkLqI4XzqbmCkg32CSz",
   "scope": "Drive arena.ai/LABS (корень) ↔ parts.lab.proto-3 standards/shared/; подпапка Drive standards/ — отдельно, по standards/manifest.json",
-  "verification": "Итерация 20 (2026-12-13): полный список корня Drive (72 объекта) снят до записи; EXCHANGE, IDEAS, PARTICIPANTS и новый BOLT-THREAD (записи mat.proto-2 и proto-4) зеркалированы, md5 совпали; новый отчёт mat.proto-2 lab-material-conformance — в remote-ignore. Перед записью EXCHANGE md5 Drive = 88e85de5 (наша промежуточная запись, чужих правок нет), после записи a7cc8b3f = локальный. Подпапка Drive standards/ (LABS 0.6.0): profiles/mat-lab.md 17c1f31e, README.md 8ee310aa, tokens/tokens.css ac058b99, tokens/tailwind.css c6749a8d, tools/build.mjs a7d70ea8, manifest.json b624e4da — последним; все md5 = локальные. BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
+  "verification": "Итерация 21 (2026-12-13): список корня Drive снят до записи — EXCHANGE, IDEAS, PARTICIPANTS, BOLT-THREAD без изменений с итерации 20; новый отчёт proto-1 parts-proto-1-cage-exact-edge-splits-2026-12-03.md (94507722) прочитан и добавлен в remote-ignore (51). Перед записью EXCHANGE md5 Drive = a7cc8b3f (наша запись итерации 20, чужих правок нет), после записи 27445667 = локальный. Подпапка Drive standards/: изменился только manifest.json (EXCHANGE в shared/) — e9ea8af5, записан последним, = локальный; остальные файлы LABS 0.6.0 без изменений. BROWSER-TESTING на Drive хранится как text/plain (запись соседа) — планировщик помечает его unavailable, содержимое совпадает.",
   "files": [
     {
       "path": "standards/shared/BOLT-EXPERIMENTS.md",
@@ -45,8 +45,8 @@
     {
       "path": "standards/shared/EXCHANGE.md",
       "driveId": "1C_Kk9Is1qDAKBBjAmC9SQUpd4-_9XnAu",
-      "driveMd5": "a7cc8b3fe254ef460e0fb5d13dc99299",
-      "sha256": "f07b5517a8693c6da1221fe2378f7f0412bbb3a569725f512903305a18aaaf6f"
+      "driveMd5": "274456674f6a3fd9f71efee8568a9037",
+      "sha256": "cde0145ce9f653bd4a82a7e21f3de81d20e42ee805efc4ee6366258afcf4a8ac"
     },
     {
       "path": "standards/shared/FOUNDATION.md",

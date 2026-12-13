@@ -251,6 +251,11 @@
       "driveId": "1tbByWammJRwlt4A4zlvFwpiokRp7EGCL",
       "name": "parts-proto-1-cage-repair-tolerances-2026-12-03.md",
       "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
+    },
+    {
+      "driveId": "1EBOKC-FY7oGA9HIEqSBmlwvYSlp1IntL",
+      "name": "parts-proto-1-cage-exact-edge-splits-2026-12-03.md",
+      "reason": "отчёт обмена: читается, но не зеркалируется (standards/README.md)"
     }
   ]
 }
